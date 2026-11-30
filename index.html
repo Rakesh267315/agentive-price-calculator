@@ -257,7 +257,7 @@ a.btn{text-decoration:none}
 .present-x{display:none}
 body.present{background:#eef2f7}
 body.present .top,body.present .hero,body.present .builder,body.present .share,body.present .mbar{display:none!important}
-body.present .layout{display:block;max-width:520px;padding-block:20px 40px}
+body.present .layout{display:block;max-width:520px;padding-block:calc(64px + env(safe-area-inset-top,0px)) 40px}
 body.present .side{position:static;max-height:none;overflow:visible;margin:0;padding:0}
 body.present .present-x{display:grid;place-items:center;position:fixed;top:calc(12px + env(safe-area-inset-top,0px));right:calc(12px + env(safe-area-inset-right,0px));z-index:40;width:40px;height:40px;border-radius:999px;background:rgba(15,23,42,.75);color:#fff;font:400 24px/1 var(--head);opacity:.45}
 body.present .present-x:hover{opacity:1}
@@ -591,7 +591,7 @@ body.present .present-x:hover{opacity:1}
     <section class="card" aria-labelledby="h-client">
       <div class="sec-head">
         <span class="num">5</span>
-        <div><h2 id="h-client">Quote details</h2><p>Optional. These show on the quote image.</p></div>
+        <div><h2 id="h-client">Quote details</h2><p>Optional. Client name, Prepared by and validity show on the quote. The number is only used for Send as text.</p></div>
       </div>
       <div class="grid2">
         <label class="field"><span>Client or business name</span><input type="text" maxlength="60" id="f-client" data-key="client" placeholder="e.g. Sharma Traders" autocomplete="off"></label>
@@ -833,7 +833,7 @@ body.present .present-x:hover{opacity:1}
     }
     if (sel.chat) {
       items.push({ name: 'AI Chat Agent · wallet', d1: '~' + P.chat[S.chatAmt] + ' AI replies · website + WhatsApp', d2: 'Pay as you use · balance never expires', amt: S.chatAmt });
-      perks.push({ t: '30-min onboarding call for the AI chat agent' });
+      perks.push({ t: '30-min onboarding call with the first chat recharge' });
     }
     if (sel.broadcast) {
       var b = P.broadcast[S.bcTier], bq = S.bcQty;
@@ -964,7 +964,9 @@ body.present .present-x:hover{opacity:1}
     setCalc('dialer', inr(P.autoDialer) + '/month × ' + months(m) + ' = <b>' + inr(P.autoDialer * m) + '</b>');
     var paid = Math.max(0, S.crmIntQty - c.crmFree);
     setCalc('crmInt', c.crmFree
-      ? '<span class="free">1 free with your plan</span> · ' + paid + ' paid = <b>' + inr(paid * P.crmIntegration * m) + '</b>'
+      ? (paid > 0
+        ? '<span class="free">1 free with your plan</span> + ' + paid + ' × ' + inr(P.crmIntegration) + '/month × ' + months(m) + ' = <b>' + inr(paid * P.crmIntegration * m) + '</b>'
+        : '<span class="free">1 integration is free with your plan</span>')
       : inr(P.crmIntegration) + '/month × ' + months(m) + ' each = <b>' + inr(S.crmIntQty * P.crmIntegration * m) + '</b>');
     setCalc('pitch', num(S.pitchMin) + ' min × ' + inr(P.pitchPerMin) + ' = <b>' + inr(S.pitchMin * P.pitchPerMin) + '</b>');
 
@@ -1042,7 +1044,17 @@ body.present .present-x:hover{opacity:1}
     $('#quote').innerHTML = h;
   }
 
+  /* A tab left open on a phone must not show yesterday's date or quote number. */
+  function refreshDate() {
+    var now = new Date();
+    if (now.toDateString() !== today.toDateString()) {
+      today = now;
+      quoteNo = makeQuoteNo();
+    }
+  }
+
   function update() {
+    refreshDate();
     sanitize();
     calc = compute();
     save();
@@ -1342,6 +1354,7 @@ body.present .present-x:hover{opacity:1}
     if (!c.items.length) return 'https://wa.me/';
     var d = String(S.clientPhone || '').replace(/\D/g, '');
     if (d.length === 11 && d.charAt(0) === '0') d = d.slice(1);
+    if (d.length === 13 && d.indexOf('910') === 0) d = '91' + d.slice(3);
     if (d.length === 10) d = '91' + d;
     return 'https://wa.me/' + (d.length >= 11 && d.length <= 15 ? d : '') + '?text=' + encodeURIComponent(waText(c));
   }
@@ -1374,6 +1387,9 @@ body.present .present-x:hover{opacity:1}
     window.scrollTo({ top: 0, behavior: 'smooth' });
     toast('New quote started');
   });
+
+  document.addEventListener('visibilitychange', function () { if (!document.hidden) update(); });
+  window.addEventListener('pageshow', function (e) { if (e.persisted) update(); });
 
   update();
   getDownloads().then(function (ns) { downloadsNs = ns; });
