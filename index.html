@@ -216,10 +216,9 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .q-save-ic{flex:none;width:30px;height:30px;border-radius:50%;background:var(--green);color:#fff;font:700 15px/30px var(--head);text-align:center}
 .q-save b{display:block;font:700 15px/1.2 var(--head);color:var(--green)}
 .q-save small{display:block;font-size:12px;line-height:1.35;color:#0b6b4c;margin-top:2px}
-.q-per{margin-top:12px;text-align:center;font-size:13px;line-height:1.4;color:var(--muted)}
-.q-per b{font:700 15px/1.4 var(--head);color:var(--blue-800)}
-.q-per s{color:var(--muted-2)}
-.q-per .dot{margin:0 6px;color:#93c5fd}
+.q-per{margin-top:12px;text-align:center;line-height:1.4}
+.q-per b{display:block;font:600 14px/1.4 var(--head);color:var(--blue-800)}
+.q-per span{display:block;font-size:12.5px;color:var(--muted);margin-top:2px}
 .q-f{display:flex;align-items:flex-start;gap:8px;padding:4px 0;font-size:13px;line-height:1.4;color:var(--ink-2)}
 .q-f .ck{flex:none;width:17px;height:17px;margin-top:1px;border-radius:50%;background:var(--green);color:#fff;font:700 10px/17px var(--head);text-align:center}
 .q-f .t{flex:1;min-width:0}
@@ -571,7 +570,7 @@ body.present .present-x:hover{opacity:1}
     <section class="card" aria-labelledby="h-discount">
       <div class="sec-head">
         <span class="num">4</span>
-        <div><h2 id="h-discount">Discount and GST</h2><p>The discount comes off the whole quote, before GST.</p></div>
+        <div><h2 id="h-discount">Discount and GST</h2><p>A one-time discount on this bill only, taken off before GST. Renewals stay at standard prices.</p></div>
       </div>
       <div class="seg2" data-key="discType">
         <button type="button" data-val="pct">% Percent</button>
@@ -764,7 +763,7 @@ body.present .present-x:hover{opacity:1}
   function validTill() { var d = new Date(today); d.setDate(d.getDate() + (Number(S.validDays) || 7)); return d; }
   function discLabel() {
     var base = (S.discLabel || '').trim() || 'Special discount';
-    return S.discType === 'pct' ? base + ' (' + r2(S.discVal) + '%)' : base;
+    return S.discType === 'pct' ? base + ' (' + r2(S.discVal) + '%, one time)' : base + ' (one time)';
   }
 
   /* ---------- state rules ---------- */
@@ -790,30 +789,37 @@ body.present .present-x:hover{opacity:1}
     var cyc = P.cycles[S.cycle];
     var m = cyc.months;
     var items = [], perks = [], notes = [];
-    var planCost = 0;
+    var summary = null;
 
+    // Line items follow the bill on agentive.co.in/buy: plan for the term, then
+    // each add-on × count for the same months.
     if (plan) {
       var pl = P.plans[plan];
-      var calling = S.cycle === 'q' ? 'Outgoing 2 hrs/day, incoming unlimited' : 'Unlimited calling';
-      var amt = pl.monthly * m;
-      planCost += amt;
-      items.push({ name: pl.name, d1: cyc.label + ' · ' + cyc.days + ' days · ' + pl.users + ' users · 1 number', d2: inr(pl.monthly) + '/month × ' + months(m) + ' · ' + calling, amt: amt });
+      var calling = S.cycle === 'q' ? 'outgoing 2 hrs/day, incoming unlimited' : 'unlimited calling';
+      var period = S.cycle === 'm1' ? '1st month' : cyc.label;
+      items.push({ name: pl.name + ', ' + period + ' (' + pl.users + ' users)', d1: inr(pl.monthly) + '/month × ' + months(m) + ' · ' + cyc.days + ' days', d2: '1 number · ' + calling, amt: pl.monthly * m });
       if (S.extraUsers > 0) {
-        var eu = S.extraUsers * pl.extraUser * m;
-        planCost += eu;
-        items.push({ name: 'Extra users × ' + S.extraUsers, d1: inr(pl.extraUser) + '/user/month × ' + months(m), amt: eu });
+        items.push({ name: 'Extra user × ' + S.extraUsers + ' (' + months(m) + ')', d1: inr(pl.extraUser) + ' per user / month', amt: S.extraUsers * pl.extraUser * m });
       }
       if (S.extraNumbers > 0) {
-        items.push({ name: 'Extra virtual number' + (S.extraNumbers > 1 ? 's' : '') + ' × ' + S.extraNumbers, d1: inr(P.extraNumber) + '/month × ' + months(m), amt: S.extraNumbers * P.extraNumber * m });
+        items.push({ name: 'Extra virtual number × ' + S.extraNumbers + ' (' + months(m) + ')', d1: inr(P.extraNumber) + ' per number / month', amt: S.extraNumbers * P.extraNumber * m });
       }
-      perks.push({ t: 'Onboarding + 1:1 expert setup', w: P.onboardingWorth });
+      perks.push({ t: 'Onboarding + 1:1 expert setup, one time', w: P.onboardingWorth });
+      // Standard prices only: never per-user figures worked out after a discount.
+      summary = {
+        users: pl.users + S.extraUsers,
+        numbers: 1 + S.extraNumbers,
+        calling: S.cycle === 'q' ? '2 hrs/day outgoing' : 'unlimited calling',
+        perUser: Math.round(pl.monthly / pl.users),
+        extraUser: S.extraUsers > 0 ? pl.extraUser : 0
+      };
     }
 
     var waFree = plan === 'crm' || (plan === 'phone' && S.cycle === 'y');
     if (waFree) perks.push({ t: 'WhatsApp Business API · ' + months(m), w: P.whatsapp * m });
-    else if (sel.wa) items.push({ name: 'WhatsApp Business API', d1: inr(P.whatsapp) + '/month × ' + months(m), d2: 'Official API · team inbox · campaigns', amt: P.whatsapp * m });
+    else if (sel.wa) items.push({ name: 'WhatsApp Business API (' + months(m) + ')', d1: inr(P.whatsapp) + ' per month', d2: 'Official API · team inbox · campaigns', amt: P.whatsapp * m });
 
-    if (sel.dialer) items.push({ name: 'Auto dialer', d1: inr(P.autoDialer) + '/month × ' + months(m) + ' · whole account', amt: P.autoDialer * m });
+    if (sel.dialer) items.push({ name: 'Auto dialer (' + months(m) + ')', d1: inr(P.autoDialer) + ' per month · whole account', amt: P.autoDialer * m });
 
     var crmFree = (plan === 'crm' && (S.cycle === 'h' || S.cycle === 'y')) ? 1 : 0;
     if (crmFree) {
@@ -823,7 +829,7 @@ body.present .present-x:hover{opacity:1}
     }
     if (sel.crmInt) {
       var paid = Math.max(0, S.crmIntQty - crmFree);
-      if (paid > 0) items.push({ name: 'CRM integration × ' + paid, d1: inr(P.crmIntegration) + '/month each × ' + months(m), d2: crmFree ? 'Plus 1 included free with your plan' : '', amt: paid * P.crmIntegration * m });
+      if (paid > 0) items.push({ name: 'CRM integration × ' + paid + ' (' + months(m) + ')', d1: inr(P.crmIntegration) + ' per integration / month', d2: crmFree ? 'Plus 1 included free with your plan' : '', amt: paid * P.crmIntegration * m });
     }
 
     if (sel.aiVoice) {
@@ -863,15 +869,8 @@ body.present .present-x:hover{opacity:1}
     var gst = S.gst ? r2(taxable * P.gst) : 0;
     var total = r2(taxable + gst);
     var freeWorth = perks.reduce(function (s, p) { return s + (p.w || 0); }, 0);
-    var ratio = subtotal > 0 ? taxable / subtotal : 1;
-    var perUser = null, perUserList = null, perDay = null;
-    if (plan) {
-      var users = P.plans[plan].users + S.extraUsers;
-      perUserList = planCost / (users * m);
-      perUser = perUserList * ratio;
-      perDay = planCost * ratio / cyc.days;
-    }
-    return { plan: plan, cyc: cyc, m: m, items: items, perks: perks, notes: notes, subtotal: subtotal, discount: discount, taxable: taxable, gst: gst, total: total, freeWorth: freeWorth, perUser: perUser, perUserList: perUserList, perDay: perDay, waFree: waFree, crmFree: crmFree };
+    if (discount > 0) notes.unshift('The discount is one time, on this bill only. Renewals are billed at standard prices.');
+    return { plan: plan, cyc: cyc, m: m, items: items, perks: perks, notes: notes, subtotal: subtotal, discount: discount, taxable: taxable, gst: gst, total: total, freeWorth: freeWorth, summary: summary, waFree: waFree, crmFree: crmFree };
   }
 
   /* ---------- builder UI ---------- */
@@ -1022,14 +1021,15 @@ body.present .present-x:hover{opacity:1}
     var saved = r2(c.discount + c.freeWorth);
     if (saved > 0) {
       var parts = [];
-      if (c.discount > 0) parts.push(inr(c.discount) + ' discount');
+      if (c.discount > 0) parts.push(inr(c.discount) + ' one-time discount');
       if (c.freeWorth > 0) parts.push(inr(c.freeWorth) + ' in free benefits');
-      h += '<div class="q-save"><div class="q-save-ic">₹</div><div><b>You save ' + inr(saved) + '</b><small>' + parts.join(' + ') + '</small></div></div>';
+      h += '<div class="q-save"><div class="q-save-ic">₹</div><div><b>You save ' + inr(saved) + ' on this bill</b><small>' + parts.join(' + ') + '</small></div></div>';
     }
 
-    if (c.perUser != null) {
-      var pu = Math.round(c.perUser), pl = Math.round(c.perUserList);
-      h += '<div class="q-per">That’s just <b>' + inr(pu) + '</b>' + (pl > pu ? ' <s>' + inr(pl) + '</s>' : '') + ' per user / month<span class="dot">·</span>≈ ' + inr(Math.round(c.perDay)) + ' a day</div>';
+    if (c.summary) {
+      var s = c.summary;
+      h += '<div class="q-per"><b>' + s.users + ' users · ' + s.numbers + ' number' + (s.numbers > 1 ? 's' : '') + ' · ' + s.calling + '</b>' +
+        '<span>Plan price ' + inr(s.perUser) + ' per user / month' + (s.extraUser ? ' · extra user ' + inr(s.extraUser) + ' / month' : '') + '</span></div>';
     }
 
     if (c.perks.length) {
@@ -1344,7 +1344,8 @@ body.present .present-x:hover{opacity:1}
       c.perks.forEach(function (p) { L.push('✅ ' + p.t + (p.w ? ' (worth ' + inr(p.w) + ')' : '')); });
     }
     var saved = r2(c.discount + c.freeWorth);
-    if (saved > 0) { L.push(''); L.push('*You save ' + inr(saved) + '*'); }
+    if (saved > 0) { L.push(''); L.push('*You save ' + inr(saved) + ' on this bill*'); }
+    if (c.discount > 0) L.push('_Discount is one time. Renewals are at standard prices._');
     L.push('');
     L.push('Valid till ' + fmtDate(validTill()));
     L.push('📞 ' + CONTACT.phone + ' · ' + CONTACT.web);
