@@ -1,0 +1,1384 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Agentive Price Calculator</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="Build an Agentive price quote with discount and share it on WhatsApp.">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#155dfc">
+<link rel="icon" type="image/png" href="data:image/png;base64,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">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap">
+<style>
+:root{
+  --blue:#155dfc;--blue-700:#1447e6;--blue-800:#193cb8;--blue-900:#1c398e;
+  --blue-50:#eff6ff;--blue-100:#dbeafe;--blue-200:#bedbff;
+  --green:#007a55;--green-50:#ecfdf5;--green-200:#a4f4cf;
+  --amber:#e17100;--amber-50:#fffbeb;
+  --ink:#171717;--ink-2:#262626;--text:#0f172a;--muted:#525252;--muted-2:#737373;
+  --line:#e5e5e5;--line-2:#e2e8f0;--page:#f8fafc;
+  --r:14px;--r-lg:18px;
+  --head:"Geist","Inter",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;
+  --body:"Inter","Geist",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--page);color:var(--text);font:15px/1.5 var(--body);-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
+h1,h2,h3{margin:0;font-family:var(--head);color:var(--ink);letter-spacing:-.02em}
+p{margin:0}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;margin:0;cursor:pointer;-webkit-tap-highlight-color:transparent}
+button:disabled{cursor:not-allowed}
+input,select{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+[hidden]{display:none!important}
+svg{display:block}
+.noscroll{overflow:hidden}
+
+/* ---------- Top bar ---------- */
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:21;background:#fff}
+.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:rgba(255,255,255,.88);-webkit-backdrop-filter:saturate(180%) blur(12px);backdrop-filter:saturate(180%) blur(12px);border-bottom:1px solid var(--line-2)}
+.top-in{max-width:1200px;margin:0 auto;height:64px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:flex;align-items:center;gap:12px}
+.brand{display:flex;align-items:center;gap:10px;color:#000;text-decoration:none}
+.logo-mark{display:block;flex:none;width:36px;height:36px;border-radius:8px;background:#155dfc url("data:image/png;base64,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") center/30px 30px no-repeat;box-shadow:0 10px 15px -3px rgba(21,93,252,.2),0 4px 6px -4px rgba(21,93,252,.2)}
+.brand-name{font:700 20px/1 var(--head);letter-spacing:-.025em}
+.top-tag{font:600 12px/1 var(--head);color:var(--blue-800);background:var(--blue-50);border:1px solid var(--blue-200);padding:6px 10px;border-radius:999px;white-space:nowrap}
+.top-right{margin-left:auto;display:flex;align-items:center;gap:8px}
+.pill-btn{display:inline-flex;align-items:center;gap:6px;font:600 13.5px/1 var(--head);color:var(--muted);background:#fff;border:1px solid var(--line);border-radius:999px;padding:9px 14px;transition:color .15s,border-color .15s}
+.pill-btn:hover{color:var(--ink);border-color:#d4d4d4}
+.pill-btn svg{width:15px;height:15px}
+
+/* ---------- Hero ---------- */
+.hero{max-width:1200px;margin:0 auto;padding-block:32px 4px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.eyebrow{font:600 12px/1 var(--head);letter-spacing:.2em;text-transform:uppercase;color:var(--blue);margin-bottom:12px}
+.hero h1{font-size:clamp(28px,3.6vw,42px);line-height:1.08;font-weight:600;letter-spacing:-.025em}
+.hero .lead{margin-top:10px;color:var(--muted);font-size:16px;max-width:640px}
+.hero .facts{margin-top:14px;font:600 11.5px/1.6 var(--head);letter-spacing:.12em;text-transform:uppercase;color:var(--muted-2)}
+.hero .facts i{font-style:normal;color:var(--blue);margin:0 8px}
+
+/* ---------- Layout ---------- */
+.layout{max-width:1200px;margin:0 auto;padding-block:22px 64px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:grid;grid-template-columns:minmax(0,1fr) 460px;gap:28px;align-items:start}
+.builder{display:flex;flex-direction:column;gap:16px;min-width:0}
+.card{background:#fff;border:1px solid var(--line-2);border-radius:var(--r-lg);padding:20px;box-shadow:0 1px 2px rgba(15,23,42,.04)}
+.sec-head{display:flex;gap:12px;align-items:flex-start;margin-bottom:16px}
+.num{flex:none;width:28px;height:28px;border-radius:999px;background:var(--blue-50);border:1px solid var(--blue-200);color:var(--blue-800);font:700 13px/26px var(--head);text-align:center}
+.sec-head h2{font-size:18px;font-weight:600;line-height:1.3}
+.sec-head p{margin-top:2px;color:var(--muted-2);font-size:13.5px}
+.mt{margin-top:14px}
+.hint{margin-top:12px;font-size:12.5px;color:var(--muted-2)}
+.src-note{font-size:12px;color:var(--muted-2);text-align:center;padding:2px 0}
+.src-note a{color:var(--blue-800)}
+
+/* ---------- Product tiles ---------- */
+.group-lbl{font:600 11px/1 var(--head);letter-spacing:.14em;text-transform:uppercase;color:var(--muted-2);margin:18px 0 8px}
+.group-lbl.first{margin-top:0}
+.tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.tile{position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:10px;text-align:left;background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:14px 32px 14px 14px;transition:border-color .15s,background-color .15s,box-shadow .15s}
+.tile:hover{border-color:var(--blue-200)}
+.tile-ic{flex:none;width:38px;height:38px;border-radius:10px;background:var(--blue-50);color:var(--blue);display:grid;place-items:center;transition:background-color .15s,color .15s}
+.tile-ic svg{width:20px;height:20px}
+.tile-txt{display:flex;flex-direction:column;min-width:0}
+.tile-name{font:600 14.5px/1.25 var(--head);color:var(--ink)}
+.tile-price{font-size:12.5px;line-height:1.35;color:var(--muted-2);margin-top:2px}
+.tile-check{position:absolute;top:10px;right:10px;width:18px;height:18px;border-radius:999px;border:1.5px solid #d4d4d4;background:#fff no-repeat center/11px 11px}
+.tile[aria-pressed="true"]{border-color:var(--blue);background:var(--blue-50);box-shadow:0 0 0 3px rgba(21,93,252,.12)}
+.tile[aria-pressed="true"] .tile-ic{background:var(--blue);color:#fff}
+.tile[aria-pressed="true"] .tile-check{border-color:var(--blue);background-color:var(--blue);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 6 9 17l-5-5'/%3E%3C/svg%3E")}
+.tile.included{border-color:var(--green-200);background:var(--green-50);box-shadow:none}
+.tile.included .tile-ic{background:var(--green);color:#fff}
+.tile.included .tile-check{border-color:var(--green);background-color:var(--green)}
+.tile.included .tile-price{color:var(--green);font-weight:600}
+
+/* ---------- Duration ---------- */
+.cycles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;padding-top:8px}
+.cyc{position:relative;display:flex;flex-direction:column;gap:3px;text-align:left;background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:16px 14px 14px;min-height:150px;transition:border-color .15s,box-shadow .15s}
+.cyc:hover:not(:disabled){border-color:var(--blue-200)}
+.cyc.c-m1{background:var(--amber-50)}
+.cyc.c-h{background:var(--green-50);border-color:#c6f6e1}
+.cyc.c-y{background:linear-gradient(180deg,var(--blue-50),#fff)}
+.cyc.on{border-color:var(--blue);box-shadow:0 0 0 3px rgba(21,93,252,.14)}
+.cyc:disabled{opacity:.45}
+.cyc-badge{position:absolute;top:-9px;right:10px;font:800 10px/1 var(--head);letter-spacing:.6px;text-transform:uppercase;color:#fff;background:var(--blue);padding:5px 8px;border-radius:999px;box-shadow:0 4px 6px -1px rgba(0,0,0,.1)}
+.cyc-badge.b-green{background:var(--green)}
+.cyc-badge.b-amber{background:var(--amber)}
+.cyc-title{font:700 16px/1.2 var(--head);color:var(--ink);margin-bottom:4px}
+.cyc-title small{display:block;font:500 12px/1.3 var(--head);color:var(--muted-2);margin-top:2px}
+.cyc-line{font:700 12.5px/1.35 var(--head);color:var(--blue)}
+.cyc-line.in{color:var(--green)}
+.cyc-line.cap{color:var(--muted);font-weight:600}
+.cyc-price{margin-top:auto;padding-top:10px;display:flex;flex-wrap:wrap;align-items:baseline;gap:0 3px}
+.cyc-price b{font:600 18px/1.1 var(--head);color:var(--ink-2)}
+.cyc-price span{font-size:12px;color:var(--muted-2)}
+.cyc-price em{flex-basis:100%;font-style:normal;font-size:12px;line-height:1.35;color:var(--muted);margin-top:2px}
+
+/* ---------- Options ---------- */
+.cfg{border:1px solid var(--line-2);border-radius:var(--r);padding:14px 16px}
+.cfg+.cfg{margin-top:10px}
+.cfg-head{display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;gap:2px 12px;margin-bottom:12px}
+.cfg-title{font:600 15.5px/1.3 var(--head);color:var(--ink)}
+.cfg-sub{font-size:12.5px;color:var(--muted-2)}
+.cfg-empty{color:var(--muted-2);font-size:14px;padding:18px;text-align:center;border:1px dashed var(--line);border-radius:var(--r)}
+.feat{list-style:none;margin:0 0 4px;padding:0;display:flex;flex-wrap:wrap;gap:6px}
+.feat li{font-size:12.5px;line-height:1.2;color:var(--blue-800);background:var(--blue-50);border:1px solid var(--blue-100);border-radius:999px;padding:5px 10px}
+.row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-top:12px;margin-top:12px;border-top:1px dashed var(--line-2)}
+.row.first{border-top:0;margin-top:0;padding-top:0}
+.row-l{display:flex;flex-direction:column;min-width:0}
+.row-l>b{font:600 14px/1.3 var(--head);color:var(--ink-2)}
+.row-l>span{font-size:12.5px;color:var(--muted-2)}
+.step{flex:none;display:inline-flex;align-items:center;border:1px solid var(--line);border-radius:12px;background:#fff;overflow:hidden}
+.step button{width:40px;height:40px;font:500 20px/1 var(--head);color:var(--blue);display:grid;place-items:center}
+.step button:hover:not(:disabled){background:var(--blue-50)}
+.step button:disabled{color:#d4d4d4}
+.step input{width:52px;height:40px;border:0;border-left:1px solid var(--line);border-right:1px solid var(--line);border-radius:0;text-align:center;font:600 15px/1 var(--head);color:var(--ink);background:#fff;-moz-appearance:textfield;appearance:textfield;outline:none}
+.step input:focus{background:var(--blue-50)}
+.step input::-webkit-outer-spin-button,.step input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+.step.wide input{width:76px}
+.opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.opts.four{grid-template-columns:repeat(4,minmax(0,1fr))}
+.opts button{position:relative;display:flex;flex-direction:column;gap:2px;text-align:left;border:1px solid var(--line);border-radius:12px;padding:10px 12px;background:#fff;transition:border-color .15s,background-color .15s,box-shadow .15s}
+.opts button:hover{border-color:var(--blue-200)}
+.opts button b{font:600 14.5px/1.25 var(--head);color:var(--ink)}
+.opts button span{font-size:12px;line-height:1.35;color:var(--muted-2)}
+.opts button i{font:700 10px/1.2 var(--head);font-style:normal;letter-spacing:.5px;text-transform:uppercase;color:var(--green);margin-top:3px}
+.opts button.on{border-color:var(--blue);background:var(--blue-50);box-shadow:0 0 0 3px rgba(21,93,252,.12)}
+.calc{font-size:13px;line-height:1.45;color:var(--muted)}
+.calc b{font-family:var(--head);font-weight:600;color:var(--ink-2)}
+.calc .free{color:var(--green);font-weight:600}
+
+/* ---------- Discount + fields ---------- */
+.seg2{display:inline-flex;gap:4px;padding:4px;background:#f1f5f9;border-radius:999px}
+.seg2 button{padding:9px 16px;border-radius:999px;font:600 13.5px/1 var(--head);color:var(--muted);transition:background-color .15s,color .15s}
+.seg2 button.on{background:#fff;color:var(--blue-800);box-shadow:0 1px 3px rgba(15,23,42,.12)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips button{border:1px solid var(--line);background:#fff;border-radius:999px;padding:9px 15px;font:600 13.5px/1 var(--head);color:var(--muted);transition:background-color .15s,border-color .15s,color .15s}
+.chips button:hover{color:var(--ink);border-color:#d4d4d4}
+.chips button.on{background:var(--blue-50);border-color:var(--blue-200);color:var(--blue-800);box-shadow:0 2px 0 0 var(--blue-200)}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.field{display:flex;flex-direction:column;gap:6px;min-width:0}
+.field>span{font:600 12.5px/1.2 var(--head);color:var(--muted)}
+.field input,.field select{width:100%;height:44px;border:1px solid var(--line);border-radius:12px;padding:0 12px;background:#fff;outline:none;transition:border-color .15s,box-shadow .15s}
+.field select{-webkit-appearance:none;appearance:none;padding-right:34px;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23737373' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") right 12px center/14px no-repeat}
+.field input:focus,.field select:focus{border-color:var(--blue);box-shadow:0 0 0 3px rgba(21,93,252,.15)}
+.inp-wrap{position:relative}
+.inp-wrap .affix{position:absolute;top:50%;left:13px;transform:translateY(-50%);font:600 14px/1 var(--head);color:var(--muted-2);pointer-events:none}
+.inp-wrap input{padding-left:30px}
+.inp-wrap.pct .affix{left:auto;right:13px}
+.inp-wrap.pct input{padding-left:12px;padding-right:32px}
+.switch{display:inline-flex;align-items:center;gap:10px;cursor:pointer;font:600 14px/1.3 var(--head);color:var(--ink-2);-webkit-user-select:none;user-select:none}
+.switch input{position:absolute;opacity:0;width:1px;height:1px;pointer-events:none}
+.sw{position:relative;flex:none;width:42px;height:24px;border-radius:999px;background:#d4d4d4;transition:background-color .15s}
+.sw::after{content:"";position:absolute;top:3px;left:3px;width:18px;height:18px;border-radius:50%;background:#fff;box-shadow:0 1px 2px rgba(0,0,0,.2);transition:transform .15s}
+.switch input:checked+.sw{background:var(--blue)}
+.switch input:checked+.sw::after{transform:translateX(18px)}
+.switch input:focus-visible+.sw{outline:2px solid var(--blue);outline-offset:2px}
+
+/* ---------- Quote card (this is what gets shared) ---------- */
+.side{position:sticky;top:80px;max-height:calc(100vh - 92px);overflow:auto;padding:4px;margin:-4px;scrollbar-width:thin}
+#quoteShell{scroll-margin-top:80px}
+.quote{background:#fff;border:2px solid var(--blue);border-radius:18px;box-shadow:0 18px 40px -22px rgba(37,99,235,.45);color:var(--ink);font-family:var(--body)}
+.q-body{padding:20px 20px 16px;border-radius:16px 16px 0 0;background:linear-gradient(180deg,#eff6ff 0px,#ffffff 150px)}
+.q-top{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+.q-brand{display:flex;align-items:center;gap:10px;min-width:0}
+.q-name{font:700 19px/1.1 var(--head);letter-spacing:-.02em;color:#000}
+.q-tag{font-size:11.5px;line-height:1.3;color:var(--muted-2);margin-top:3px}
+.q-meta{text-align:right;flex:none}
+.q-kicker{font:600 11px/1 var(--head);letter-spacing:.2em;text-transform:uppercase;color:var(--blue)}
+.q-no{font:600 13px/1.2 var(--head);color:var(--ink-2);margin-top:7px}
+.q-date{font-size:12px;line-height:1.3;color:var(--muted-2);margin-top:2px}
+.q-for{display:flex;gap:10px;margin-top:16px;padding:11px 14px;background:#fff;border:1px solid var(--blue-100);border-radius:12px}
+.q-for>div{flex:1;min-width:0}
+.q-for>div+div{border-left:1px solid var(--blue-100);padding-left:10px}
+.q-lbl{font:600 10px/1.2 var(--head);letter-spacing:.12em;text-transform:uppercase;color:var(--muted-2)}
+.q-val{font:600 14px/1.3 var(--head);color:var(--ink);margin-top:4px;overflow-wrap:anywhere}
+.q-sec{display:flex;align-items:center;gap:10px;margin:18px 0 6px;font:600 10.5px/1 var(--head);letter-spacing:.16em;text-transform:uppercase;color:var(--blue-800);white-space:nowrap}
+.q-sec span{flex:1;height:0;border-top:1px dashed var(--blue-200)}
+.q-item{display:flex;justify-content:space-between;align-items:flex-start;gap:14px;padding:10px 0;border-bottom:1px solid #eef2f7}
+.q-item:last-child{border-bottom:0}
+.q-il{min-width:0}
+.it-n{font:600 14.5px/1.3 var(--head);color:var(--ink)}
+.it-d{font-size:12.5px;line-height:1.4;color:var(--muted);margin-top:2px}
+.it-d2{font-size:12px;line-height:1.4;color:var(--muted-2);margin-top:1px}
+.it-a{flex:none;font:600 15px/1.3 var(--head);color:var(--ink);white-space:nowrap}
+.q-tot{margin-top:4px;padding-top:10px;border-top:1px dashed var(--blue-200)}
+.q-row{display:flex;justify-content:space-between;gap:12px;padding:3px 0;font-size:13.5px;line-height:1.4;color:var(--muted)}
+.q-row b{font:600 14px/1.4 var(--head);color:var(--ink-2);white-space:nowrap}
+.q-row.disc,.q-row.disc b{color:var(--green)}
+.q-grand{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:10px;padding:14px 16px;border-radius:14px;background:var(--blue);color:#fff;box-shadow:0 8px 18px -10px rgba(21,93,252,.6)}
+.q-gl{font:600 14px/1.2 var(--head);color:#fff}
+.q-gs{font-size:11.5px;line-height:1.3;color:#dbeafe;margin-top:3px}
+.q-gv{font:700 28px/1 var(--head);letter-spacing:-.02em;white-space:nowrap;color:#fff}
+.q-save{display:flex;align-items:center;gap:10px;margin-top:10px;padding:10px 12px;border-radius:12px;background:var(--green-50);border:1px solid var(--green-200)}
+.q-save-ic{flex:none;width:30px;height:30px;border-radius:50%;background:var(--green);color:#fff;font:700 15px/30px var(--head);text-align:center}
+.q-save b{display:block;font:700 15px/1.2 var(--head);color:var(--green)}
+.q-save small{display:block;font-size:12px;line-height:1.35;color:#0b6b4c;margin-top:2px}
+.q-per{margin-top:12px;text-align:center;font-size:13px;line-height:1.4;color:var(--muted)}
+.q-per b{font:700 15px/1.4 var(--head);color:var(--blue-800)}
+.q-per s{color:var(--muted-2)}
+.q-per .dot{margin:0 6px;color:#93c5fd}
+.q-f{display:flex;align-items:flex-start;gap:8px;padding:4px 0;font-size:13px;line-height:1.4;color:var(--ink-2)}
+.q-f .ck{flex:none;width:17px;height:17px;margin-top:1px;border-radius:50%;background:var(--green);color:#fff;font:700 10px/17px var(--head);text-align:center}
+.q-f .t{flex:1;min-width:0}
+.q-f .w{flex:none;font:600 12.5px/1.4 var(--head);color:var(--green);white-space:nowrap}
+.q-notes{margin-top:12px;padding-top:10px;border-top:1px solid #eef2f7;font-size:11.5px;line-height:1.5;color:var(--muted-2)}
+.q-foot{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px 20px;border-radius:0 0 16px 16px;background:linear-gradient(135deg,#171717 0%,#1c398e 100%);color:#e2e8f0;font-size:12px;line-height:1.45}
+.q-foot b{display:block;font:700 15px/1.3 var(--head);color:#fff;letter-spacing:.01em}
+.q-foot .f-l{font:600 10px/1.2 var(--head);letter-spacing:.12em;text-transform:uppercase;color:#93c5fd}
+.q-foot .f-s{color:#cbd5e1;font-size:11.5px}
+.q-foot .r{text-align:right}
+.q-empty{display:flex;flex-direction:column;align-items:center;gap:4px;text-align:center;padding:36px 10px 26px;color:var(--muted-2);font-size:13px}
+.q-empty-ic{width:44px;height:44px;border-radius:12px;background:var(--blue-50);color:var(--blue);font:700 20px/44px var(--head);margin-bottom:8px}
+.q-empty b{font:600 15px/1.3 var(--head);color:var(--ink)}
+#quoteShell.capturing{width:480px;max-width:none;margin:0;padding:20px;background:#f1f5f9}
+
+/* ---------- Share ---------- */
+.share{display:grid;gap:8px;margin-top:14px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:48px;padding:0 16px;border-radius:14px;font:600 15px/1 var(--head);white-space:nowrap;transition:background-color .15s,border-color .15s,color .15s}
+.btn svg{width:18px;height:18px;flex:none}
+.btn-primary{background:var(--blue);color:#fff;box-shadow:0 4px 6px -1px rgba(21,93,252,.2),0 2px 4px -2px rgba(21,93,252,.2)}
+.btn-primary:hover:not(:disabled){background:var(--blue-700)}
+.btn-soft{background:#fff;color:var(--ink-2);border:1px solid var(--line)}
+.btn-soft:hover:not(:disabled){border-color:var(--blue-200);color:var(--blue-800)}
+.btn .wa{color:#1da851}
+a.btn{text-decoration:none}
+.btn:disabled,.btn[aria-disabled="true"]{opacity:.5}
+.btn[aria-disabled="true"]{pointer-events:none}
+.btn-row{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.share-hint{font-size:12px;line-height:1.45;color:var(--muted-2);text-align:center;margin-top:2px}
+
+/* ---------- Mobile total bar ---------- */
+.mbar{display:none}
+
+/* ---------- Screenshot view ---------- */
+.present-x{display:none}
+body.present{background:#eef2f7}
+body.present .top,body.present .hero,body.present .builder,body.present .share,body.present .mbar{display:none!important}
+body.present .layout{display:block;max-width:520px;padding-block:20px 40px}
+body.present .side{position:static;max-height:none;overflow:visible;margin:0;padding:0}
+body.present .present-x{display:grid;place-items:center;position:fixed;top:calc(12px + env(safe-area-inset-top,0px));right:calc(12px + env(safe-area-inset-right,0px));z-index:40;width:40px;height:40px;border-radius:999px;background:rgba(15,23,42,.75);color:#fff;font:400 24px/1 var(--head);opacity:.45}
+body.present .present-x:hover{opacity:1}
+
+/* ---------- Image sheet ---------- */
+.sheet{position:fixed;inset:0;z-index:50;display:flex;align-items:center;justify-content:center;padding:16px}
+.sheet-bg{position:absolute;inset:0;background:rgba(15,23,42,.55)}
+.sheet-card{position:relative;display:flex;flex-direction:column;width:min(540px,100%);max-height:calc(100vh - 32px);max-height:calc(100dvh - 32px);background:#fff;border-radius:20px;overflow:hidden;box-shadow:0 30px 60px -20px rgba(0,0,0,.45)}
+.sheet-head{flex:none;display:flex;align-items:center;justify-content:space-between;padding:10px 10px 10px 18px;border-bottom:1px solid var(--line-2)}
+.sheet-head h3{font-size:16px;font-weight:600}
+.x{width:38px;height:38px;border-radius:999px;font:400 24px/1 var(--head);color:var(--muted)}
+.x:hover{background:#f1f5f9;color:var(--ink)}
+.sheet-body{flex:1;min-height:220px;overflow:auto;display:flex;align-items:flex-start;justify-content:center;padding:16px;background:#e2e8f0}
+.sheet-body img{display:none;width:100%;max-width:400px;height:auto;border-radius:12px;box-shadow:0 10px 30px -12px rgba(15,23,42,.35)}
+.sheet-body.ready img{display:block}
+.sheet-body.ready .spinner{display:none}
+.spinner{width:30px;height:30px;margin:auto;border-radius:50%;border:3px solid var(--blue-100);border-top-color:var(--blue);animation:spin .8s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.sheet-actions{flex:none;display:flex;gap:8px;padding:12px 14px 6px}
+.sheet-actions .btn{flex:1 1 0;min-width:0}
+.sheet-hint{flex:none;padding:4px 16px 14px;font-size:12px;line-height:1.45;color:var(--muted-2);text-align:center}
+
+/* ---------- Toast ---------- */
+#toast{position:fixed;left:50%;bottom:calc(28px + env(safe-area-inset-bottom,0px));z-index:70;max-width:min(92vw,440px);padding:12px 16px;border-radius:12px;background:#171717;color:#fff;font-size:14px;line-height:1.4;text-align:center;box-shadow:0 12px 30px -10px rgba(0,0,0,.4);opacity:0;pointer-events:none;transform:translate(-50%,12px);transition:opacity .2s,transform .2s}
+#toast.show{opacity:1;transform:translate(-50%,0)}
+
+/* ---------- Responsive ---------- */
+@media (max-width:1000px){
+  .layout{grid-template-columns:minmax(0,1fr);padding-bottom:110px}
+  .side{position:static;max-height:none;overflow:visible;margin:0;padding:0}
+  #quoteShell,.share{max-width:520px;width:100%;margin-left:auto;margin-right:auto}
+  .mbar{display:flex;align-items:center;gap:10px;position:fixed;left:0;right:0;bottom:0;z-index:30;padding-top:10px;padding-bottom:calc(10px + env(safe-area-inset-bottom,0px));padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));background:rgba(255,255,255,.95);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border-top:1px solid var(--line-2);box-shadow:0 -8px 24px -12px rgba(15,23,42,.18)}
+  .mbar-t{flex:1;min-width:0;display:flex;flex-direction:column}
+  .mbar-t span{font:600 10.5px/1.2 var(--head);letter-spacing:.12em;text-transform:uppercase;color:var(--muted-2)}
+  .mbar-t b{font:700 20px/1.2 var(--head);color:var(--ink)}
+  .mbar-t small{font-size:11.5px;color:var(--muted-2)}
+  .mbar .btn{height:44px;padding:0 14px;font-size:14px}
+  #toast{bottom:calc(92px + env(safe-area-inset-bottom,0px))}
+}
+@media (max-width:720px){
+  .tiles{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .cycles{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:16px}
+  .opts.four{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:560px){
+  .top-in{gap:8px}
+  .top-tag{font-size:11px;padding:5px 8px}
+  .pill-btn{padding:8px 11px}
+  .hero{padding-block:22px 0}
+  .hero .lead{font-size:15px}
+  .layout{padding-block:16px 110px;gap:16px}
+  .card{padding:16px 14px;border-radius:16px}
+  .tile{gap:8px;padding:12px 30px 12px 12px}
+  .grid2{grid-template-columns:minmax(0,1fr)}
+  .cyc{min-height:0}
+  .sheet{align-items:flex-end;padding:0}
+  .sheet-card{width:100%;border-radius:20px 20px 0 0;max-height:92vh;max-height:92dvh}
+  .sheet-actions{flex-direction:column}
+  .sheet-actions .btn{flex:none;width:100%}
+  .sheet-hint{padding-bottom:calc(14px + env(safe-area-inset-bottom))}
+}
+@media (max-width:380px){
+  .top-tag{display:none}
+}
+@media (prefers-reduced-motion:reduce){
+  *{transition:none!important}
+}
+@media print{
+  .top,.hero,.builder,.share,.mbar,.present-x,#toast,.sheet{display:none!important}
+  body{background:#fff}
+  .layout{display:block;padding:0}
+  .side{position:static;max-height:none;overflow:visible;margin:0;padding:0}
+  #quoteShell{max-width:480px;margin:0 auto}
+  .quote{box-shadow:none}
+  *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="top-in">
+    <a class="brand" href="https://agentive.co.in" target="_blank" rel="noopener">
+      <span class="logo-mark" aria-hidden="true"></span>
+      <span class="brand-name">Agentive</span>
+    </a>
+    <span class="top-tag">Price Calculator</span>
+    <div class="top-right">
+      <button type="button" class="pill-btn" id="resetBtn" title="Clear everything and start a new quote">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg>
+        New quote
+      </button>
+    </div>
+  </div>
+</header>
+
+<section class="hero">
+  <p class="eyebrow">Plans and pricing</p>
+  <h1>Build a client quote in seconds.</h1>
+  <p class="lead">Choose the products and how long the client needs them, add a discount, then share a branded quote on WhatsApp.</p>
+  <p class="facts">₹0 setup fee<i>·</i>Free ₹5,000 onboarding<i>·</i>Live in 10 minutes</p>
+</section>
+
+<main class="layout">
+  <div class="builder">
+
+    <!-- 1. Products -->
+    <section class="card" aria-labelledby="h-products">
+      <div class="sec-head">
+        <span class="num">1</span>
+        <div><h2 id="h-products">Choose products</h2><p>Tap to add. Business Phone and Phone + CRM are either/or.</p></div>
+      </div>
+
+      <div class="group-lbl first">Phone plans</div>
+      <div class="tiles">
+        <button type="button" class="tile" data-prod="phone" aria-pressed="false">
+          <span class="tile-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg></span>
+          <span class="tile-txt"><span class="tile-name">Business Phone</span><span class="tile-price">₹999/mo · 3 users</span></span>
+          <span class="tile-check" aria-hidden="true"></span>
+        </button>
+        <button type="button" class="tile" data-prod="crm" aria-pressed="false">
+          <span class="tile-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></span>
+          <span class="tile-txt"><span class="tile-name">Phone + CRM</span><span class="tile-price">₹1,999/mo · 3 users</span></span>
+          <span class="tile-check" aria-hidden="true"></span>
+        </button>
+      </div>
+
+      <div class="group-lbl">AI agents</div>
+      <div class="tiles">
+        <button type="button" class="tile" data-prod="aiVoice" aria-pressed="false">
+          <span class="tile-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 10v3"/><path d="M6 6v11"/><path d="M10 3v18"/><path d="M14 8v7"/><path d="M18 5v13"/><path d="M22 10v3"/></svg></span>
+          <span class="tile-txt"><span class="tile-name">AI Voice Agent</span><span class="tile-price">From ₹1,999 · prepaid</span></span>
+          <span class="tile-check" aria-hidden="true"></span>
+        </button>
+        <button type="button" class="tile" data-prod="chat" aria-pressed="false">
+          <span class="tile-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><path d="M13 8H7"/><path d="M17 12H7"/></svg></span>
+          <span class="tile-txt"><span class="tile-name">AI Chat Agent</span><span class="tile-price">From ₹1,000 wallet</span></span>
+          <span class="tile-check" aria-hidden="true"></span>
+        </button>
+      </div>
+
+      <div class="group-lbl">Messaging and campaigns</div>
+      <div class="tiles">
+        <button type="button" class="tile" data-prod="wa" aria-pressed="false">
+          <span class="tile-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg></span>
+          <span class="tile-txt"><span class="tile-name">WhatsApp Business API</span><span class="tile-price" id="waTilePrice">₹997/mo</span></span>
+          <span class="tile-check" aria-hidden="true"></span>
+        </button>
+        <button type="button" class="tile" data-prod="broadcast" aria-pressed="false">
+          <span class="tile-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 11 18-5v12L3 14v-3z"/><path d="M11.6 16.8a3 3 0 1 1-5.8-1.6"/></svg></span>
+          <span class="tile-txt"><span class="tile-name">Voice Broadcast</span><span class="tile-price">From ₹1,999 · prepaid</span></span>
+          <span class="tile-check" aria-hidden="true"></span>
+        </button>
+        <button type="button" class="tile" data-prod="sms" aria-pressed="false">
+          <span class="tile-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="20" x="5" y="2" rx="2" ry="2"/><path d="M12 18h.01"/></svg></span>
+          <span class="tile-txt"><span class="tile-name">Bulk SMS</span><span class="tile-price">₹0.11/SMS · ₹5,000 pack</span></span>
+          <span class="tile-check" aria-hidden="true"></span>
+        </button>
+      </div>
+
+      <div class="group-lbl">Add-ons</div>
+      <div class="tiles">
+        <button type="button" class="tile" data-prod="dialer" aria-pressed="false">
+          <span class="tile-ic"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="5" cy="5" r="1.8"/><circle cx="12" cy="5" r="1.8"/><circle cx="19" cy="5" r="1.8"/><circle cx="5" cy="12" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="19" cy="12" r="1.8"/><circle cx="5" cy="19" r="1.8"/><circle cx="12" cy="19" r="1.8"/><circle cx="19" cy="19" r="1.8"/></svg></span>
+          <span class="tile-txt"><span class="tile-name">Auto Dialer</span><span class="tile-price">₹1,497/mo · whole account</span></span>
+          <span class="tile-check" aria-hidden="true"></span>
+        </button>
+        <button type="button" class="tile" data-prod="crmInt" aria-pressed="false">
+          <span class="tile-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></span>
+          <span class="tile-txt"><span class="tile-name">CRM Integration</span><span class="tile-price">₹749/mo each</span></span>
+          <span class="tile-check" aria-hidden="true"></span>
+        </button>
+        <button type="button" class="tile" data-prod="pitch" aria-pressed="false">
+          <span class="tile-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18"/><path d="m19 9-5 5-4-4-3 3"/></svg></span>
+          <span class="tile-txt"><span class="tile-name">AI Pitch Analysis</span><span class="tile-price">₹5/min of calls</span></span>
+          <span class="tile-check" aria-hidden="true"></span>
+        </button>
+      </div>
+    </section>
+
+    <!-- 2. Duration -->
+    <section class="card" aria-labelledby="h-duration">
+      <div class="sec-head">
+        <span class="num">2</span>
+        <div><h2 id="h-duration">How long do they need it?</h2><p>Phone plans and monthly add-ons are billed for the whole period.</p></div>
+      </div>
+      <div class="cycles">
+        <button type="button" class="cyc c-m1" data-cycle="m1" aria-pressed="false">
+          <span class="cyc-badge b-amber">Limited offer</span>
+          <span class="cyc-title">1 Month<small>30 days</small></span>
+          <span class="cyc-line">↗ Unlimited outgoing</span>
+          <span class="cyc-line in">↙ Unlimited incoming</span>
+          <span class="cyc-price"></span>
+        </button>
+        <button type="button" class="cyc" data-cycle="q" aria-pressed="false">
+          <span class="cyc-title">Quarterly<small>90 days</small></span>
+          <span class="cyc-line cap">↗ 2 hrs/day outgoing*</span>
+          <span class="cyc-line in">↙ Unlimited incoming</span>
+          <span class="cyc-price"></span>
+        </button>
+        <button type="button" class="cyc c-h" data-cycle="h" aria-pressed="false">
+          <span class="cyc-badge b-green">Unlimited calling</span>
+          <span class="cyc-title">Half-Yearly<small>180 days</small></span>
+          <span class="cyc-line">↗ Unlimited outgoing</span>
+          <span class="cyc-line in">↙ Unlimited incoming</span>
+          <span class="cyc-price"></span>
+        </button>
+        <button type="button" class="cyc c-y" data-cycle="y" aria-pressed="false">
+          <span class="cyc-badge">Best value</span>
+          <span class="cyc-title">Yearly<small>365 days</small></span>
+          <span class="cyc-line">↗ Unlimited outgoing</span>
+          <span class="cyc-line in">↙ Unlimited incoming</span>
+          <span class="cyc-price"></span>
+        </button>
+      </div>
+      <p class="hint">1 Month is for Business Phone only. *Quarterly outgoing is 2 hrs/day for the whole account, top-up ₹20/hr. Prepaid packs keep their own validity.</p>
+    </section>
+
+    <!-- 3. Options -->
+    <section class="card" aria-labelledby="h-options">
+      <div class="sec-head">
+        <span class="num">3</span>
+        <div><h2 id="h-options">Users, packs and quantities</h2><p>Only the products you picked show up here.</p></div>
+      </div>
+
+      <p class="cfg-empty" id="cfgEmpty">Pick a product above to see its options.</p>
+
+      <div class="cfg" data-for="plan" hidden>
+        <div class="cfg-head"><span class="cfg-title" id="planTitle">Business Phone Plan</span><span class="cfg-sub" id="planSub"></span></div>
+        <ul class="feat" id="planFeat"></ul>
+        <div class="row">
+          <div class="row-l"><b>Extra users</b><span id="euPrice">₹349 per user / month</span></div>
+          <div class="step" data-key="extraUsers" data-min="0" data-max="500"><button type="button" data-d="-1" aria-label="One less user">−</button><input type="number" inputmode="numeric" id="f-extraUsers" data-key="extraUsers" aria-label="Extra users"><button type="button" data-d="1" aria-label="One more user">+</button></div>
+        </div>
+        <div class="row">
+          <div class="row-l"><b>Extra virtual numbers</b><span>₹450 per number / month</span></div>
+          <div class="step" data-key="extraNumbers" data-min="0" data-max="100"><button type="button" data-d="-1" aria-label="One less number">−</button><input type="number" inputmode="numeric" id="f-extraNumbers" data-key="extraNumbers" aria-label="Extra virtual numbers"><button type="button" data-d="1" aria-label="One more number">+</button></div>
+        </div>
+      </div>
+
+      <div class="cfg" data-for="aiVoice" hidden>
+        <div class="cfg-head"><span class="cfg-title">AI Voice Agent</span><span class="cfg-sub">Prepaid AI talk time · works with any plan</span></div>
+        <div class="opts" data-key="aiVoiceTier">
+          <button type="button" data-val="starter"><b>AI Starter</b><span>₹1,999 · 333 min · 90 days</span></button>
+          <button type="button" data-val="growth"><b>AI Growth</b><span>₹4,999 · 1,000 min · 180 days</span><i>Setup free · worth ₹4,999</i></button>
+        </div>
+        <div class="row">
+          <div class="row-l"><b>Recharges</b><span class="calc" data-calc="aiVoice"></span></div>
+          <div class="step" data-key="aiVoiceQty" data-min="1" data-max="50"><button type="button" data-d="-1" aria-label="One less recharge">−</button><input type="number" inputmode="numeric" id="f-aiVoiceQty" data-key="aiVoiceQty" aria-label="AI voice recharges"><button type="button" data-d="1" aria-label="One more recharge">+</button></div>
+        </div>
+      </div>
+
+      <div class="cfg" data-for="chat" hidden>
+        <div class="cfg-head"><span class="cfg-title">AI Chat Agent</span><span class="cfg-sub">Wallet recharge · website + WhatsApp · never expires</span></div>
+        <div class="opts four" data-key="chatAmt">
+          <button type="button" data-val="1000"><b>₹1,000</b><span>~3,000+ replies</span></button>
+          <button type="button" data-val="2000"><b>₹2,000</b><span>~6,500+ replies</span></button>
+          <button type="button" data-val="5000"><b>₹5,000</b><span>~16,000+ replies</span><i>Popular</i></button>
+          <button type="button" data-val="10000"><b>₹10,000</b><span>~33,000+ replies</span></button>
+        </div>
+      </div>
+
+      <div class="cfg" data-for="wa" hidden>
+        <div class="cfg-head"><span class="cfg-title">WhatsApp Business API</span><span class="cfg-sub">Official API · team inbox · campaigns</span></div>
+        <p class="calc" data-calc="wa"></p>
+      </div>
+
+      <div class="cfg" data-for="broadcast" hidden>
+        <div class="cfg-head"><span class="cfg-title">Voice Broadcast</span><span class="cfg-sub">Prepaid minutes · press-1 leads · live reports</span></div>
+        <div class="opts" data-key="bcTier">
+          <button type="button" data-val="blast"><b>Blast</b><span>₹1,999 · ≈ 2,020 min · ₹0.99/min · 90 days</span></button>
+          <button type="button" data-val="mega"><b>Mega Blast</b><span>₹4,999 · ≈ 5,615 min · ₹0.89/min · 180 days</span><i>Setup free</i></button>
+        </div>
+        <div class="row">
+          <div class="row-l"><b>Recharges</b><span class="calc" data-calc="broadcast"></span></div>
+          <div class="step" data-key="bcQty" data-min="1" data-max="50"><button type="button" data-d="-1" aria-label="One less recharge">−</button><input type="number" inputmode="numeric" id="f-bcQty" data-key="bcQty" aria-label="Broadcast recharges"><button type="button" data-d="1" aria-label="One more recharge">+</button></div>
+        </div>
+      </div>
+
+      <div class="cfg" data-for="sms" hidden>
+        <div class="cfg-head"><span class="cfg-title">Bulk SMS</span><span class="cfg-sub">₹5,000 pack · ₹0.11 per SMS · credits never expire</span></div>
+        <div class="row first">
+          <div class="row-l"><b>Packs</b><span class="calc" data-calc="sms"></span></div>
+          <div class="step" data-key="smsQty" data-min="1" data-max="100"><button type="button" data-d="-1" aria-label="One less pack">−</button><input type="number" inputmode="numeric" id="f-smsQty" data-key="smsQty" aria-label="SMS packs"><button type="button" data-d="1" aria-label="One more pack">+</button></div>
+        </div>
+      </div>
+
+      <div class="cfg" data-for="dialer" hidden>
+        <div class="cfg-head"><span class="cfg-title">Auto Dialer</span><span class="cfg-sub">One price for the whole account</span></div>
+        <p class="calc" data-calc="dialer"></p>
+      </div>
+
+      <div class="cfg" data-for="crmInt" hidden>
+        <div class="cfg-head"><span class="cfg-title">CRM Integration</span><span class="cfg-sub">Zoho, HubSpot, Salesforce and more</span></div>
+        <div class="row first">
+          <div class="row-l"><b>Integrations</b><span class="calc" data-calc="crmInt"></span></div>
+          <div class="step" data-key="crmIntQty" data-min="1" data-max="20"><button type="button" data-d="-1" aria-label="One less integration">−</button><input type="number" inputmode="numeric" id="f-crmIntQty" data-key="crmIntQty" aria-label="CRM integrations"><button type="button" data-d="1" aria-label="One more integration">+</button></div>
+        </div>
+      </div>
+
+      <div class="cfg" data-for="pitch" hidden>
+        <div class="cfg-head"><span class="cfg-title">AI Pitch Analysis</span><span class="cfg-sub">AI scores sales calls and suggests improvements</span></div>
+        <div class="row first">
+          <div class="row-l"><b>Call minutes</b><span class="calc" data-calc="pitch"></span></div>
+          <div class="step wide" data-key="pitchMin" data-min="0" data-max="100000" data-step="50"><button type="button" data-d="-1" aria-label="50 minutes less">−</button><input type="number" inputmode="numeric" id="f-pitchMin" data-key="pitchMin" aria-label="Minutes to analyse"><button type="button" data-d="1" aria-label="50 minutes more">+</button></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. Discount -->
+    <section class="card" aria-labelledby="h-discount">
+      <div class="sec-head">
+        <span class="num">4</span>
+        <div><h2 id="h-discount">Discount and GST</h2><p>The discount comes off the whole quote, before GST.</p></div>
+      </div>
+      <div class="seg2" data-key="discType">
+        <button type="button" data-val="pct">% Percent</button>
+        <button type="button" data-val="flat">₹ Flat amount</button>
+      </div>
+      <div class="chips mt" data-key="discVal" id="discChips"></div>
+      <div class="grid2 mt">
+        <label class="field"><span>Custom discount</span>
+          <span class="inp-wrap pct" id="discWrap"><span class="affix" id="discAffix">%</span><input type="number" inputmode="decimal" min="0" step="any" id="f-discVal" data-key="discVal" placeholder="0" aria-label="Custom discount"></span>
+        </label>
+        <label class="field"><span>Offer name on the quote</span><input type="text" maxlength="40" id="f-discLabel" data-key="discLabel" placeholder="Special discount"></label>
+      </div>
+      <label class="switch mt"><input type="checkbox" id="f-gst" data-key="gst"><span class="sw" aria-hidden="true"></span><span>Add 18% GST to the total</span></label>
+    </section>
+
+    <!-- 5. Client -->
+    <section class="card" aria-labelledby="h-client">
+      <div class="sec-head">
+        <span class="num">5</span>
+        <div><h2 id="h-client">Quote details</h2><p>Optional. These show on the quote image.</p></div>
+      </div>
+      <div class="grid2">
+        <label class="field"><span>Client or business name</span><input type="text" maxlength="60" id="f-client" data-key="client" placeholder="e.g. Sharma Traders" autocomplete="off"></label>
+        <label class="field"><span>Client WhatsApp number</span><input type="tel" maxlength="16" id="f-clientPhone" data-key="clientPhone" placeholder="10-digit mobile" autocomplete="off"></label>
+        <label class="field"><span>Prepared by</span><input type="text" maxlength="40" id="f-rep" data-key="rep" placeholder="Your name"></label>
+        <label class="field"><span>Quote valid for</span>
+          <select id="f-validDays" data-key="validDays"><option value="3">3 days</option><option value="7">7 days</option><option value="15">15 days</option><option value="30">30 days</option></select>
+        </label>
+      </div>
+    </section>
+
+    <p class="src-note">Prices as listed on <a href="https://agentive.co.in/business-phone#plans" target="_blank" rel="noopener">agentive.co.in</a>, checked 1 Dec 2026. All prices exclude GST.</p>
+  </div>
+
+  <aside class="side" aria-label="Quote preview">
+    <div id="quoteShell"><article class="quote" id="quote"></article></div>
+    <div class="share">
+      <button type="button" class="btn btn-primary needs-items" id="shareBtn">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="18" x="3" y="3" rx="2" ry="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"/></svg>
+        Share quote image
+      </button>
+      <div class="btn-row">
+        <a class="btn btn-soft needs-items" id="waBtn" href="https://wa.me/" target="_blank" rel="noopener">
+          <svg class="wa" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg>
+          Send as text
+        </a>
+        <button type="button" class="btn btn-soft" id="presentBtn">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3H5a2 2 0 0 0-2 2v3"/><path d="M21 8V5a2 2 0 0 0-2-2h-3"/><path d="M3 16v3a2 2 0 0 0 2 2h3"/><path d="M16 21h3a2 2 0 0 0 2-2v-3"/></svg>
+          Screenshot view
+        </button>
+      </div>
+      <p class="share-hint">Makes a clean image of this quote to send on WhatsApp. Send as text opens WhatsApp with the quote typed out.</p>
+    </div>
+  </aside>
+</main>
+
+<div class="mbar">
+  <div class="mbar-t"><span>Total</span><b id="mTotal">₹0</b><small id="mGst">incl. 18% GST</small></div>
+  <button type="button" class="btn btn-soft" id="mView">View quote</button>
+  <button type="button" class="btn btn-primary needs-items" id="mShare">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" x2="15.42" y1="13.51" y2="17.49"/><line x1="15.41" x2="8.59" y1="6.51" y2="10.49"/></svg>
+    Share
+  </button>
+</div>
+
+<button type="button" class="present-x" id="presentX" aria-label="Exit screenshot view">×</button>
+
+<div class="sheet" id="sheet" hidden>
+  <div class="sheet-bg" id="sheetBg"></div>
+  <div class="sheet-card" role="dialog" aria-modal="true" aria-labelledby="sheetTitle">
+    <div class="sheet-head"><h3 id="sheetTitle">Quote image</h3><button type="button" class="x" id="sheetX" aria-label="Close">×</button></div>
+    <div class="sheet-body" id="sheetBody"><div class="spinner" role="status" aria-label="Preparing image"></div><img id="sheetImg" alt="Quote image preview"></div>
+    <div class="sheet-actions" id="sheetActions">
+      <button type="button" class="btn btn-primary" id="doShare">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" x2="15.42" y1="13.51" y2="17.49"/><line x1="15.41" x2="8.59" y1="6.51" y2="10.49"/></svg>
+        Share
+      </button>
+      <button type="button" class="btn btn-soft" id="doCopy">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>
+        Copy image
+      </button>
+      <button type="button" class="btn btn-soft" id="doDownload">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/></svg>
+        Save image
+      </button>
+    </div>
+    <p class="sheet-hint" id="sheetHint"></p>
+  </div>
+</div>
+
+<div id="toast" role="status" aria-live="polite"></div>
+
+<noscript><p style="padding:16px;text-align:center">Please turn on JavaScript to use the price calculator.</p></noscript>
+
+<script>
+(function () {
+  'use strict';
+
+  /* =====================================================================
+     PRICES: from agentive.co.in, checked 1 Dec 2026. All exclude GST.
+     When a price changes on the website, change it here.
+     ===================================================================== */
+  var P = {
+    gst: 0.18,
+    onboardingWorth: 5000,
+    cycles: {
+      m1: { label: '1 Month', days: 30, months: 1 },
+      q:  { label: 'Quarterly', days: 90, months: 3 },
+      h:  { label: 'Half-Yearly', days: 180, months: 6 },
+      y:  { label: 'Yearly', days: 365, months: 12 }
+    },
+    plans: {
+      phone: { name: 'Business Phone Plan', monthly: 999, users: 3, extraUser: 349 },
+      crm:   { name: 'All-in-One Phone + CRM Plan', monthly: 1999, users: 3, extraUser: 549 }
+    },
+    extraNumber: 450,
+    whatsapp: 997,
+    autoDialer: 1497,
+    crmIntegration: 749,
+    premiumCrmYearlyWorth: 8988,
+    pitchPerMin: 5,
+    aiVoice: {
+      starter: { name: 'AI Starter', price: 1999, minutes: 333, validity: 90 },
+      growth:  { name: 'AI Growth', price: 4999, minutes: 1000, validity: 180, setupWorth: 4999 }
+    },
+    broadcast: {
+      blast: { name: 'Blast', price: 1999, minutes: 2020, rate: 0.99, validity: 90 },
+      mega:  { name: 'Mega Blast', price: 4999, minutes: 5615, rate: 0.89, validity: 180 }
+    },
+    sms: { price: 5000, count: 45454, rate: 0.11, onboardingWorth: 5000 },
+    chat: { 1000: '3,000+', 2000: '6,500+', 5000: '16,000+', 10000: '33,000+' }
+  };
+  var CONTACT = { phone: '80056 80053', web: 'agentive.co.in', hours: 'Mon–Sat, 10am–7pm' };
+  var KEY = 'agentive-price-calc-v1';
+
+  var DEFAULTS = {
+    sel: { phone: true, crm: false, aiVoice: false, chat: false, wa: false, broadcast: false, sms: false, dialer: false, crmInt: false, pitch: false },
+    cycle: 'm1',
+    extraUsers: 0, extraNumbers: 0,
+    aiVoiceTier: 'starter', aiVoiceQty: 1,
+    bcTier: 'blast', bcQty: 1,
+    smsQty: 1, chatAmt: 5000, crmIntQty: 1, pitchMin: 100,
+    discType: 'pct', discVal: 0, discLabel: '',
+    gst: true,
+    client: '', clientPhone: '', rep: '', validDays: 7
+  };
+
+  function $(s, r) { return (r || document).querySelector(s); }
+  function $$(s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); }
+  function clone(o) { return JSON.parse(JSON.stringify(o)); }
+
+  var S = load();
+  var today = new Date();
+  var quoteNo = makeQuoteNo();
+  var calc = null;
+
+  function makeQuoteNo() {
+    var d = new Date();
+    var p = function (n) { return String(n).padStart(2, '0'); };
+    return 'AGV-' + String(d.getFullYear()).slice(2) + p(d.getMonth() + 1) + p(d.getDate()) + '-' + p(d.getHours()) + p(d.getMinutes());
+  }
+  function load() {
+    try {
+      var raw = JSON.parse(localStorage.getItem(KEY) || 'null');
+      if (raw && typeof raw === 'object') {
+        var s = Object.assign(clone(DEFAULTS), raw);
+        s.sel = Object.assign(clone(DEFAULTS.sel), raw.sel || {});
+        return s;
+      }
+    } catch (e) {}
+    return clone(DEFAULTS);
+  }
+  function save() { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} }
+
+  /* ---------- formatting ---------- */
+  function r2(n) { return Math.round((Number(n) + Number.EPSILON) * 100) / 100; }
+  function inr(n) {
+    n = r2(n);
+    var frac = Math.abs(n - Math.trunc(n)) > 0.004;
+    return '₹' + n.toLocaleString('en-IN', { minimumFractionDigits: frac ? 2 : 0, maximumFractionDigits: 2 });
+  }
+  function num(n) { return Math.round(n).toLocaleString('en-IN'); }
+  function fmtDate(d) { return d.toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' }); }
+  function months(m) { return m + ' month' + (m > 1 ? 's' : ''); }
+  function esc(s) {
+    return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+    });
+  }
+  function validTill() { var d = new Date(today); d.setDate(d.getDate() + (Number(S.validDays) || 7)); return d; }
+  function discLabel() {
+    var base = (S.discLabel || '').trim() || 'Special discount';
+    return S.discType === 'pct' ? base + ' (' + r2(S.discVal) + '%)' : base;
+  }
+
+  /* ---------- state rules ---------- */
+  function sanitize() {
+    if (!P.cycles[S.cycle]) S.cycle = 'm1';
+    if (S.sel.phone && S.sel.crm) S.sel.crm = false;
+    if (S.sel.crm && S.cycle === 'm1') S.cycle = 'q';
+    if (!P.aiVoice[S.aiVoiceTier]) S.aiVoiceTier = 'starter';
+    if (!P.broadcast[S.bcTier]) S.bcTier = 'blast';
+    if (!P.chat[S.chatAmt]) S.chatAmt = 5000;
+    if (S.discType !== 'pct' && S.discType !== 'flat') S.discType = 'pct';
+    S.discVal = Math.max(0, Number(S.discVal) || 0);
+    if (S.discType === 'pct') S.discVal = Math.min(100, S.discVal);
+    ['extraUsers', 'extraNumbers', 'pitchMin'].forEach(function (k) { S[k] = Math.max(0, Math.round(Number(S[k]) || 0)); });
+    ['aiVoiceQty', 'bcQty', 'smsQty', 'crmIntQty'].forEach(function (k) { S[k] = Math.max(1, Math.round(Number(S[k]) || 1)); });
+    ['client', 'clientPhone', 'rep', 'discLabel'].forEach(function (k) { if (typeof S[k] !== 'string') S[k] = ''; });
+  }
+
+  /* ---------- pricing ---------- */
+  function compute() {
+    var sel = S.sel;
+    var plan = sel.phone ? 'phone' : (sel.crm ? 'crm' : null);
+    var cyc = P.cycles[S.cycle];
+    var m = cyc.months;
+    var items = [], perks = [], notes = [];
+    var planCost = 0;
+
+    if (plan) {
+      var pl = P.plans[plan];
+      var calling = S.cycle === 'q' ? 'Outgoing 2 hrs/day, incoming unlimited' : 'Unlimited calling';
+      var amt = pl.monthly * m;
+      planCost += amt;
+      items.push({ name: pl.name, d1: cyc.label + ' · ' + cyc.days + ' days · ' + pl.users + ' users · 1 number', d2: inr(pl.monthly) + '/month × ' + months(m) + ' · ' + calling, amt: amt });
+      if (S.extraUsers > 0) {
+        var eu = S.extraUsers * pl.extraUser * m;
+        planCost += eu;
+        items.push({ name: 'Extra users × ' + S.extraUsers, d1: inr(pl.extraUser) + '/user/month × ' + months(m), amt: eu });
+      }
+      if (S.extraNumbers > 0) {
+        items.push({ name: 'Extra virtual number' + (S.extraNumbers > 1 ? 's' : '') + ' × ' + S.extraNumbers, d1: inr(P.extraNumber) + '/month × ' + months(m), amt: S.extraNumbers * P.extraNumber * m });
+      }
+      perks.push({ t: 'Onboarding + 1:1 expert setup', w: P.onboardingWorth });
+    }
+
+    var waFree = plan === 'crm' || (plan === 'phone' && S.cycle === 'y');
+    if (waFree) perks.push({ t: 'WhatsApp Business API · ' + months(m), w: P.whatsapp * m });
+    else if (sel.wa) items.push({ name: 'WhatsApp Business API', d1: inr(P.whatsapp) + '/month × ' + months(m), d2: 'Official API · team inbox · campaigns', amt: P.whatsapp * m });
+
+    if (sel.dialer) items.push({ name: 'Auto dialer', d1: inr(P.autoDialer) + '/month × ' + months(m) + ' · whole account', amt: P.autoDialer * m });
+
+    var crmFree = (plan === 'crm' && (S.cycle === 'h' || S.cycle === 'y')) ? 1 : 0;
+    if (crmFree) {
+      perks.push(S.cycle === 'y'
+        ? { t: 'Premium CRM integration · 12 months', w: P.premiumCrmYearlyWorth }
+        : { t: 'CRM integration · 6 months', w: P.crmIntegration * 6 });
+    }
+    if (sel.crmInt) {
+      var paid = Math.max(0, S.crmIntQty - crmFree);
+      if (paid > 0) items.push({ name: 'CRM integration × ' + paid, d1: inr(P.crmIntegration) + '/month each × ' + months(m), d2: crmFree ? 'Plus 1 included free with your plan' : '', amt: paid * P.crmIntegration * m });
+    }
+
+    if (sel.aiVoice) {
+      var a = P.aiVoice[S.aiVoiceTier], aq = S.aiVoiceQty;
+      items.push({ name: 'AI Voice Agent · ' + a.name + (aq > 1 ? ' × ' + aq : ''), d1: num(a.minutes * aq) + ' min of AI talk time · valid ' + a.validity + ' days', d2: '≈ ' + inr(a.price / a.minutes) + '/min · Hindi, English + regional languages', amt: a.price * aq });
+      if (a.setupWorth) perks.push({ t: 'AI voice agent build + onboarding', w: a.setupWorth });
+    }
+    if (sel.chat) {
+      items.push({ name: 'AI Chat Agent · wallet', d1: '~' + P.chat[S.chatAmt] + ' AI replies · website + WhatsApp', d2: 'Pay as you use · balance never expires', amt: S.chatAmt });
+      perks.push({ t: '30-min onboarding call for the AI chat agent' });
+    }
+    if (sel.broadcast) {
+      var b = P.broadcast[S.bcTier], bq = S.bcQty;
+      items.push({ name: 'Voice Broadcast · ' + b.name + (bq > 1 ? ' × ' + bq : ''), d1: '≈ ' + num(b.minutes * bq) + ' min at ' + inr(b.rate) + '/min · valid ' + b.validity + ' days', d2: 'Press-1 leads, surveys, live reports', amt: b.price * bq });
+      if (S.bcTier === 'mega') perks.push({ t: 'Campaign setup + onboarding' });
+    }
+    if (sel.sms) {
+      var sq = S.smsQty;
+      items.push({ name: 'Bulk SMS' + (sq > 1 ? ' × ' + sq + ' packs' : ''), d1: '≈ ' + num(P.sms.count * sq) + ' SMS at ' + inr(P.sms.rate) + '/SMS', d2: 'Credits never expire · no monthly fee', amt: P.sms.price * sq });
+      perks.push({ t: 'DLT application, sender ID, templates + onboarding', w: P.sms.onboardingWorth });
+    }
+    if (sel.pitch && S.pitchMin > 0) {
+      items.push({ name: 'AI pitch analysis', d1: num(S.pitchMin) + ' min × ' + inr(P.pitchPerMin) + '/min', d2: 'AI scores sales calls and suggests fixes', amt: S.pitchMin * P.pitchPerMin });
+    }
+
+    if (plan === 'phone' && S.cycle === 'm1') notes.push('1-month plan is a limited period offer. Extend later on a quarterly, half-yearly or yearly cycle at the same monthly price.');
+    if (plan && S.cycle === 'q') notes.push('Quarterly: outgoing 2 hrs/day for the whole account (resets at midnight), top-up ₹20/hr. Incoming is unlimited.');
+    if (plan) notes.push('14-day money-back guarantee on the plan fee.');
+    if (waFree || sel.wa) notes.push('WhatsApp template charges are billed by Meta at official rates, with zero markup.');
+    if (sel.sms) notes.push('DLT has a one-time telecom fee, paid directly to the operator.');
+    if (!S.gst) notes.push('All prices exclude 18% GST.');
+
+    var subtotal = r2(items.reduce(function (s, i) { return s + i.amt; }, 0));
+    var discount = S.discType === 'pct' ? subtotal * S.discVal / 100 : S.discVal;
+    discount = r2(Math.min(discount, subtotal));
+    var taxable = r2(subtotal - discount);
+    var gst = S.gst ? r2(taxable * P.gst) : 0;
+    var total = r2(taxable + gst);
+    var freeWorth = perks.reduce(function (s, p) { return s + (p.w || 0); }, 0);
+    var ratio = subtotal > 0 ? taxable / subtotal : 1;
+    var perUser = null, perUserList = null, perDay = null;
+    if (plan) {
+      var users = P.plans[plan].users + S.extraUsers;
+      perUserList = planCost / (users * m);
+      perUser = perUserList * ratio;
+      perDay = planCost * ratio / cyc.days;
+    }
+    return { plan: plan, cyc: cyc, m: m, items: items, perks: perks, notes: notes, subtotal: subtotal, discount: discount, taxable: taxable, gst: gst, total: total, freeWorth: freeWorth, perUser: perUser, perUserList: perUserList, perDay: perDay, waFree: waFree, crmFree: crmFree };
+  }
+
+  /* ---------- builder UI ---------- */
+  function setCalc(k, html) { var el = $('[data-calc="' + k + '"]'); if (el) el.innerHTML = html; }
+
+  function syncUI(c) {
+    $$('.tile[data-prod]').forEach(function (b) {
+      var k = b.dataset.prod, inc = (k === 'wa' && c.waFree);
+      b.classList.toggle('included', inc);
+      b.setAttribute('aria-pressed', String(!!S.sel[k] || inc));
+    });
+    $('#waTilePrice').textContent = c.waFree ? 'Free with your plan' : '₹997/mo';
+
+    $$('.cyc[data-cycle]').forEach(function (b) {
+      var k = b.dataset.cycle, cy = P.cycles[k], dis = (k === 'm1' && c.plan === 'crm'), on = S.cycle === k;
+      b.disabled = dis;
+      b.classList.toggle('on', on);
+      b.setAttribute('aria-pressed', String(on));
+      var pe = $('.cyc-price', b);
+      if (c.plan) {
+        var pl = P.plans[c.plan];
+        pe.innerHTML = dis ? '<em>Phone + CRM starts quarterly</em>' : '<b>' + inr(pl.monthly) + '</b><span>/month</span><em>Billed ' + inr(pl.monthly * cy.months) + ' + GST</em>';
+      } else {
+        pe.innerHTML = '<em>' + months(cy.months) + ' of monthly add-ons</em>';
+      }
+    });
+
+    var vis = { plan: !!c.plan, aiVoice: S.sel.aiVoice, chat: S.sel.chat, wa: S.sel.wa, broadcast: S.sel.broadcast, sms: S.sel.sms, dialer: S.sel.dialer, crmInt: S.sel.crmInt, pitch: S.sel.pitch };
+    var any = false;
+    $$('.cfg[data-for]').forEach(function (p) { var on = !!vis[p.dataset.for]; p.hidden = !on; if (on) any = true; });
+    $('#cfgEmpty').hidden = any;
+
+    if (c.plan) {
+      var pl = P.plans[c.plan];
+      $('#planTitle').textContent = pl.name;
+      $('#planSub').textContent = inr(pl.monthly) + '/month · ' + c.cyc.label;
+      $('#euPrice').textContent = inr(pl.extraUser) + ' per user / month';
+      var calling = S.cycle === 'q' ? '2 hrs/day outgoing' : 'Unlimited calling';
+      var feats = c.plan === 'phone'
+        ? ['1 virtual number', '3 users incl. owner', calling, 'IVR + greeting', 'Call recordings', 'iOS, Android + web']
+        : ['Everything in Business Phone', 'Built-in CRM · 10,000 leads', 'WhatsApp Business API', 'Multi-level IVR', 'Live call listening', calling];
+      $('#planFeat').innerHTML = feats.map(function (f) { return '<li>' + esc(f) + '</li>'; }).join('');
+    }
+
+    var ch = $('#discChips');
+    if (ch.dataset.sig !== S.discType) {
+      var vals = S.discType === 'pct' ? [0, 5, 10, 15, 20] : [0, 500, 1000, 2000, 5000];
+      ch.innerHTML = vals.map(function (v) {
+        return '<button type="button" data-val="' + v + '">' + (v === 0 ? 'No discount' : (S.discType === 'pct' ? v + '%' : inr(v))) + '</button>';
+      }).join('');
+      ch.dataset.sig = S.discType;
+    }
+    $('#discWrap').classList.toggle('pct', S.discType === 'pct');
+    $('#discAffix').textContent = S.discType === 'pct' ? '%' : '₹';
+
+    $$('[data-key] > button[data-val]').forEach(function (b) {
+      var on = String(S[b.parentElement.dataset.key]) === b.dataset.val;
+      b.classList.toggle('on', on);
+      b.setAttribute('aria-pressed', String(on));
+    });
+
+    $$('.step[data-key]').forEach(function (st) {
+      var k = st.dataset.key, v = Number(S[k]) || 0, inp = $('input', st);
+      var typed = parseFloat(inp.value);
+      if (inp !== document.activeElement || (isFinite(typed) && typed > Number(st.dataset.max))) inp.value = v;
+      $('[data-d="-1"]', st).disabled = v <= Number(st.dataset.min);
+      $('[data-d="1"]', st).disabled = v >= Number(st.dataset.max);
+    });
+
+    $$('input[data-key], select[data-key]').forEach(function (el) {
+      if (el.closest('.step')) return;
+      var k = el.dataset.key;
+      if (el === document.activeElement) {
+        if (k === 'discVal' && S.discType === 'pct' && parseFloat(el.value) > 100) el.value = S.discVal;
+        return;
+      }
+      if (el.type === 'checkbox') el.checked = !!S[k];
+      else el.value = (k === 'discVal' && !S[k]) ? '' : S[k];
+    });
+
+    var m = c.m;
+    var a = P.aiVoice[S.aiVoiceTier];
+    setCalc('aiVoice', '<b>' + num(a.minutes * S.aiVoiceQty) + ' min</b> · ' + inr(a.price * S.aiVoiceQty));
+    var bc = P.broadcast[S.bcTier];
+    setCalc('broadcast', '<b>≈ ' + num(bc.minutes * S.bcQty) + ' min</b> · ' + inr(bc.price * S.bcQty));
+    setCalc('sms', '<b>≈ ' + num(P.sms.count * S.smsQty) + ' SMS</b> · ' + inr(P.sms.price * S.smsQty));
+    setCalc('wa', c.waFree
+      ? '<span class="free">Included free with ' + (c.plan === 'crm' ? 'Phone + CRM' : 'the Yearly plan') + '</span> · worth ' + inr(P.whatsapp * m)
+      : inr(P.whatsapp) + '/month × ' + months(m) + ' = <b>' + inr(P.whatsapp * m) + '</b>');
+    setCalc('dialer', inr(P.autoDialer) + '/month × ' + months(m) + ' = <b>' + inr(P.autoDialer * m) + '</b>');
+    var paid = Math.max(0, S.crmIntQty - c.crmFree);
+    setCalc('crmInt', c.crmFree
+      ? '<span class="free">1 free with your plan</span> · ' + paid + ' paid = <b>' + inr(paid * P.crmIntegration * m) + '</b>'
+      : inr(P.crmIntegration) + '/month × ' + months(m) + ' each = <b>' + inr(S.crmIntQty * P.crmIntegration * m) + '</b>');
+    setCalc('pitch', num(S.pitchMin) + ' min × ' + inr(P.pitchPerMin) + ' = <b>' + inr(S.pitchMin * P.pitchPerMin) + '</b>');
+
+    $('#mTotal').textContent = inr(c.total);
+    $('#mGst').textContent = S.gst ? 'incl. 18% GST' : '+ GST';
+    $$('.needs-items').forEach(function (b) {
+      if (b.tagName === 'A') {
+        b.setAttribute('aria-disabled', String(!c.items.length));
+        b.tabIndex = c.items.length ? 0 : -1;
+      } else {
+        b.disabled = !c.items.length;
+      }
+    });
+    $('#waBtn').href = waUrl(c);
+  }
+
+  /* ---------- quote card ---------- */
+  function renderQuote(c) {
+    var top = '<div class="q-top"><div class="q-brand"><span class="logo-mark"></span><div><div class="q-name">Agentive</div><div class="q-tag">Calls, WhatsApp and AI on one platform</div></div></div>' +
+      '<div class="q-meta"><div class="q-kicker">Quotation</div><div class="q-no">' + quoteNo + '</div><div class="q-date">' + fmtDate(today) + '</div></div></div>';
+    var rep = (S.rep || '').trim();
+    var foot = '<div class="q-foot"><div><div class="f-l">Call or WhatsApp</div><b>' + CONTACT.phone + '</b><div class="f-s">' + CONTACT.web + ' · ' + CONTACT.hours + '</div></div>' +
+      (rep ? '<div class="r"><div class="f-l">Prepared by</div><b>' + esc(rep) + '</b></div>' : '') + '</div>';
+
+    if (!c.items.length) {
+      $('#quote').innerHTML = '<div class="q-body">' + top + '<div class="q-empty"><div class="q-empty-ic">₹</div><b>Pick a product to start</b><span>The quote updates as you choose.</span></div></div>' + foot;
+      return;
+    }
+
+    var cols = [];
+    var client = (S.client || '').trim();
+    if (client) cols.push(['Prepared for', esc(client)]);
+    if (c.plan) cols.push(['Duration', c.cyc.days + ' days']);
+    cols.push(['Valid till', fmtDate(validTill())]);
+
+    var h = '<div class="q-body">' + top;
+    h += '<div class="q-for">' + cols.map(function (x) { return '<div><div class="q-lbl">' + x[0] + '</div><div class="q-val">' + x[1] + '</div></div>'; }).join('') + '</div>';
+    h += '<div class="q-sec"><span></span>Quote details<span></span></div>';
+    h += c.items.map(function (i) {
+      return '<div class="q-item"><div class="q-il"><div class="it-n">' + esc(i.name) + '</div>' +
+        (i.d1 ? '<div class="it-d">' + esc(i.d1) + '</div>' : '') +
+        (i.d2 ? '<div class="it-d2">' + esc(i.d2) + '</div>' : '') +
+        '</div><div class="it-a">' + inr(i.amt) + '</div></div>';
+    }).join('');
+
+    h += '<div class="q-tot">';
+    if (c.discount > 0 || S.gst) h += '<div class="q-row"><span>Subtotal</span><b>' + inr(c.subtotal) + '</b></div>';
+    if (c.discount > 0) h += '<div class="q-row disc"><span>' + esc(discLabel()) + '</span><b>− ' + inr(c.discount) + '</b></div>';
+    if (S.gst) h += '<div class="q-row"><span>GST @ 18%</span><b>' + inr(c.gst) + '</b></div>';
+    h += '<div class="q-grand"><div><div class="q-gl">' + (S.gst ? 'Total payable' : 'Total') + '</div><div class="q-gs">' + (S.gst ? 'Including 18% GST' : 'Plus 18% GST') + '</div></div><div class="q-gv">' + inr(c.total) + '</div></div>';
+    h += '</div>';
+
+    var saved = r2(c.discount + c.freeWorth);
+    if (saved > 0) {
+      var parts = [];
+      if (c.discount > 0) parts.push(inr(c.discount) + ' discount');
+      if (c.freeWorth > 0) parts.push(inr(c.freeWorth) + ' in free benefits');
+      h += '<div class="q-save"><div class="q-save-ic">₹</div><div><b>You save ' + inr(saved) + '</b><small>' + parts.join(' + ') + '</small></div></div>';
+    }
+
+    if (c.perUser != null) {
+      var pu = Math.round(c.perUser), pl = Math.round(c.perUserList);
+      h += '<div class="q-per">That’s just <b>' + inr(pu) + '</b>' + (pl > pu ? ' <s>' + inr(pl) + '</s>' : '') + ' per user / month<span class="dot">·</span>≈ ' + inr(Math.round(c.perDay)) + ' a day</div>';
+    }
+
+    if (c.perks.length) {
+      h += '<div class="q-sec"><span></span>Included free<span></span></div>';
+      h += c.perks.map(function (p) {
+        return '<div class="q-f"><span class="ck">✓</span><span class="t">' + esc(p.t) + '</span>' + (p.w ? '<span class="w">worth ' + inr(p.w) + '</span>' : '') + '</div>';
+      }).join('');
+    }
+
+    if (c.notes.length) h += '<div class="q-notes">' + c.notes.map(function (n) { return '<div>• ' + esc(n) + '</div>'; }).join('') + '</div>';
+    h += '</div>' + foot;
+    $('#quote').innerHTML = h;
+  }
+
+  function update() {
+    sanitize();
+    calc = compute();
+    save();
+    syncUI(calc);
+    renderQuote(calc);
+  }
+
+  /* ---------- events ---------- */
+  function toggleProd(k) {
+    if (k === 'wa' && !S.sel.wa && (S.sel.crm || (S.sel.phone && S.cycle === 'y'))) {
+      toast('WhatsApp Business API is already free with this plan');
+      return;
+    }
+    S.sel[k] = !S.sel[k];
+    if (S.sel[k] && k === 'phone') S.sel.crm = false;
+    if (S.sel[k] && k === 'crm') {
+      S.sel.phone = false;
+      if (S.cycle === 'm1') { S.cycle = 'q'; toast('Phone + CRM starts quarterly, so the duration moved to 90 days'); }
+    }
+  }
+
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest('button');
+    if (!b || b.disabled) return;
+    if (b.dataset.prod) { toggleProd(b.dataset.prod); update(); return; }
+    if (b.dataset.cycle) { S.cycle = b.dataset.cycle; update(); return; }
+    if (b.dataset.d) {
+      var st = b.closest('.step'), k = st.dataset.key, by = Number(st.dataset.step || 1);
+      var v = (Number(S[k]) || 0) + Number(b.dataset.d) * by;
+      S[k] = Math.min(Number(st.dataset.max), Math.max(Number(st.dataset.min), v));
+      update();
+      return;
+    }
+    if (b.dataset.val !== undefined && b.parentElement && b.parentElement.dataset.key) {
+      var key = b.parentElement.dataset.key, raw = b.dataset.val;
+      var val = (raw !== '' && !isNaN(raw)) ? Number(raw) : raw;
+      if (key === 'discType' && val !== S.discType) S.discVal = 0;
+      S[key] = val;
+      update();
+    }
+  });
+
+  function onField(e) {
+    var el = e.target, k = el.dataset && el.dataset.key;
+    if (!k) return;
+    if (el.type === 'checkbox') {
+      S[k] = el.checked;
+    } else if (el.type === 'number') {
+      var v = parseFloat(el.value);
+      if (!isFinite(v)) v = 0;
+      var st = el.closest('.step');
+      if (st) v = Math.min(Number(st.dataset.max), Math.max(Number(st.dataset.min), Math.round(v)));
+      S[k] = v;
+    } else if (el.tagName === 'SELECT') {
+      S[k] = isNaN(el.value) ? el.value : Number(el.value);
+    } else {
+      S[k] = el.value;
+    }
+    update();
+  }
+  document.addEventListener('input', onField);
+  document.addEventListener('change', onField);
+  document.addEventListener('focusout', function (e) {
+    if (e.target.matches && e.target.matches('input[type="number"]')) setTimeout(function () { syncUI(calc); }, 0);
+  });
+
+  /* ---------- toast ---------- */
+  var toastTimer;
+  function toast(msg, ms) {
+    var t = $('#toast');
+    t.textContent = msg;
+    t.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { t.classList.remove('show'); }, ms || 2600);
+  }
+
+  /* ---------- image ---------- */
+  var h2cPromise = null;
+  function loadH2C() {
+    if (window.html2canvas) return Promise.resolve(window.html2canvas);
+    if (!h2cPromise) {
+      h2cPromise = new Promise(function (resolve, reject) {
+        var s = document.createElement('script');
+        s.src = 'https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js';
+        s.async = true;
+        s.onload = function () { window.html2canvas ? resolve(window.html2canvas) : reject(new Error('load')); };
+        s.onerror = function () { h2cPromise = null; s.remove(); reject(new Error('load')); };
+        document.head.appendChild(s);
+      });
+    }
+    return h2cPromise;
+  }
+
+  function makeBlob() {
+    return loadH2C().then(function (h2c) {
+      var fontsReady = (document.fonts && document.fonts.ready) ? document.fonts.ready.catch(function () {}) : Promise.resolve();
+      return fontsReady.then(function () {
+        return h2c($('#quoteShell'), {
+          scale: 3,
+          backgroundColor: '#f1f5f9',
+          logging: false,
+          useCORS: true,
+          scrollX: 0,
+          scrollY: 0,
+          windowWidth: 640,
+          onclone: function (doc) {
+            // Keep only the quote card in the copy. Style and font tags stay,
+            // because in the published artifact they sit inside <body>.
+            var sh = doc.getElementById('quoteShell');
+            sh.classList.add('capturing');
+            doc.body.className = '';
+            doc.body.style.cssText = 'margin:0;padding:0;background:#f1f5f9;';
+            doc.body.insertBefore(sh, doc.body.firstChild);
+            Array.prototype.slice.call(doc.body.children).forEach(function (el) {
+              if (el !== sh && !/^(STYLE|LINK|SCRIPT|META|TITLE|NOSCRIPT)$/.test(el.tagName)) el.remove();
+            });
+            doc.documentElement.style.cssText = '';
+          }
+        });
+      });
+    }).then(function (canvas) {
+      return new Promise(function (resolve, reject) {
+        canvas.toBlob(function (blob) { blob ? resolve(blob) : reject(new Error('blob')); }, 'image/png');
+      });
+    });
+  }
+
+  function fileName() {
+    var base = ((S.client || '').trim() || quoteNo).replace(/[^\w\-]+/g, '-').replace(/-+/g, '-').replace(/^-|-$/g, '').slice(0, 40) || 'quote';
+    return 'Agentive-Quote-' + base + '.png';
+  }
+  function download(blob) {
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement('a');
+    a.href = url;
+    a.download = fileName();
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(function () { URL.revokeObjectURL(url); }, 5000);
+  }
+
+  var coarse = !!(window.matchMedia && window.matchMedia('(pointer: coarse)').matches);
+
+  /* Inside the Claude artifact viewer, files are saved through the
+     `downloads` capability; Web Share and direct downloads are blocked there. */
+  function inViewer() { return !!(window.claude && typeof window.claude.use === 'function'); }
+  var dlPromise = null, downloadsNs = null;
+  function getDownloads() {
+    if (!inViewer()) return Promise.resolve(null);
+    if (!dlPromise) {
+      dlPromise = Promise.resolve()
+        .then(function () { return window.claude.use('downloads'); })
+        .then(function (ns) { return ns || null; }, function () { return null; });
+    }
+    return dlPromise;
+  }
+  function canShareFiles() {
+    if (inViewer()) return false;
+    try { return !!(navigator.canShare && navigator.canShare({ files: [new File(['x'], 'q.png', { type: 'image/png' })] })); }
+    catch (e) { return false; }
+  }
+  function canCopyImage() { return !!(window.isSecureContext && navigator.clipboard && navigator.clipboard.write && window.ClipboardItem); }
+
+  var sheetBlob = null, sheetUrl = null;
+  function setSheetButtons(ready) {
+    var share = canShareFiles(), copy = canCopyImage(), save = inViewer() ? !!downloadsNs : true;
+    var avail = { doShare: share, doCopy: copy, doDownload: save };
+    var order = coarse ? ['doShare', 'doDownload', 'doCopy'] : ['doCopy', 'doDownload', 'doShare'];
+    var primary = null;
+    order.forEach(function (id) { if (!primary && avail[id]) primary = id; });
+    var box = $('#sheetActions');
+    order.forEach(function (id) {
+      var btn = $('#' + id);
+      btn.hidden = !avail[id];
+      btn.disabled = !ready;
+      btn.classList.toggle('btn-primary', id === primary);
+      btn.classList.toggle('btn-soft', id !== primary);
+      box.appendChild(btn);
+    });
+    var hint;
+    if (coarse) {
+      hint = share ? 'Tap Share and pick WhatsApp. You can also long-press the image to save it.'
+        : save ? 'Tap Save image, then send it on WhatsApp. You can also long-press the image to save or share it.'
+        : 'Long-press the image to save or share it, then send it on WhatsApp.';
+    } else {
+      hint = copy ? 'Copy the image, then paste it into WhatsApp Web with Ctrl+V (Cmd+V on Mac). You can also right-click the image.'
+        : 'Right-click the image to copy or save it, then send it on WhatsApp.';
+    }
+    $('#sheetHint').textContent = hint;
+  }
+
+  function openSheet() {
+    if (!calc || !calc.items.length) { toast('Pick a product first'); return; }
+    var sheet = $('#sheet'), body = $('#sheetBody'), img = $('#sheetImg');
+    sheetBlob = null;
+    body.classList.remove('ready');
+    setSheetButtons(false);
+    sheet.hidden = false;
+    document.body.classList.add('noscroll');
+
+    getDownloads().then(function (ns) {
+      downloadsNs = ns;
+      if (!sheet.hidden) setSheetButtons(!!sheetBlob);
+    });
+
+    makeBlob().then(function (blob) {
+      if (sheet.hidden) return;
+      sheetBlob = blob;
+      if (sheetUrl) URL.revokeObjectURL(sheetUrl);
+      sheetUrl = URL.createObjectURL(blob);
+      img.onerror = function () {
+        img.onerror = null;
+        var fr = new FileReader();
+        fr.onload = function () { img.src = fr.result; };
+        fr.readAsDataURL(blob);
+      };
+      img.src = sheetUrl;
+      body.classList.add('ready');
+      setSheetButtons(true);
+    }).catch(function (err) {
+      if (window.console) console.error(err);
+      closeSheet();
+      toast(err && err.message === 'load'
+        ? 'The image tool needs internet. Use Screenshot view instead.'
+        : 'Could not make the image here. Use Screenshot view instead.', 4200);
+    });
+  }
+  function closeSheet() { $('#sheet').hidden = true; document.body.classList.remove('noscroll'); }
+
+  $('#doShare').addEventListener('click', function () {
+    if (!sheetBlob) return;
+    var file = new File([sheetBlob], fileName(), { type: 'image/png' });
+    navigator.share({ files: [file], title: 'Agentive quotation' }).catch(function (err) {
+      if (err && err.name !== 'AbortError') toast('Sharing is blocked here. Use Download instead.');
+    });
+  });
+  $('#doCopy').addEventListener('click', function () {
+    if (!sheetBlob) return;
+    navigator.clipboard.write([new ClipboardItem({ 'image/png': sheetBlob })]).then(function () {
+      toast('Image copied. Paste it in WhatsApp.');
+    }).catch(function () {
+      toast('Copying is blocked here. Right-click or long-press the image instead.', 3600);
+    });
+  });
+  $('#doDownload').addEventListener('click', function () {
+    if (!sheetBlob) return;
+    if (!inViewer()) { download(sheetBlob); return; }
+    if (!downloadsNs) { toast('Saving is not available here. Right-click or long-press the image instead.', 3600); return; }
+    downloadsNs.save({ filename: fileName(), data: sheetBlob }).then(function (r) {
+      if (r && r.status === 'saved') toast('Image saved');
+    }).catch(function (err) {
+      var code = err && err.code;
+      if (code === 'declined') return;
+      if (code === 'rate_limited') { toast('A save is already waiting for you. Try again in a moment.'); return; }
+      toast(code === 'host_unavailable'
+        ? 'This app cannot save files. Open the link in a browser to save the image.'
+        : 'Saving is not available here. Right-click or long-press the image instead.', 3600);
+      downloadsNs = null;
+      setSheetButtons(true);
+    });
+  });
+  $('#sheetX').addEventListener('click', closeSheet);
+  $('#sheetBg').addEventListener('click', closeSheet);
+
+  /* ---------- WhatsApp text ---------- */
+  function waText(c) {
+    var L = [];
+    L.push('*Agentive · Quotation*');
+    L.push(quoteNo + ' · ' + fmtDate(today));
+    if ((S.client || '').trim()) L.push('For: ' + S.client.trim());
+    if (c.plan) L.push('Duration: ' + c.cyc.label + ' (' + c.cyc.days + ' days)');
+    L.push('');
+    c.items.forEach(function (i) {
+      L.push('• *' + i.name + '*: ' + inr(i.amt));
+      if (i.d1) L.push('   ' + i.d1);
+    });
+    L.push('');
+    if (c.discount > 0 || S.gst) L.push('Subtotal: ' + inr(c.subtotal));
+    if (c.discount > 0) L.push(discLabel() + ': −' + inr(c.discount));
+    if (S.gst) L.push('GST @ 18%: ' + inr(c.gst));
+    L.push('*Total: ' + inr(c.total) + (S.gst ? '' : ' + GST') + '*');
+    if (c.perks.length) {
+      L.push('');
+      L.push('*Included free*');
+      c.perks.forEach(function (p) { L.push('✅ ' + p.t + (p.w ? ' (worth ' + inr(p.w) + ')' : '')); });
+    }
+    var saved = r2(c.discount + c.freeWorth);
+    if (saved > 0) { L.push(''); L.push('*You save ' + inr(saved) + '*'); }
+    L.push('');
+    L.push('Valid till ' + fmtDate(validTill()));
+    L.push('📞 ' + CONTACT.phone + ' · ' + CONTACT.web);
+    if ((S.rep || '').trim()) L.push('— ' + S.rep.trim() + ', Agentive');
+    return L.join('\n');
+  }
+  function waUrl(c) {
+    if (!c.items.length) return 'https://wa.me/';
+    var d = String(S.clientPhone || '').replace(/\D/g, '');
+    if (d.length === 11 && d.charAt(0) === '0') d = d.slice(1);
+    if (d.length === 10) d = '91' + d;
+    return 'https://wa.me/' + (d.length >= 11 && d.length <= 15 ? d : '') + '?text=' + encodeURIComponent(waText(c));
+  }
+
+  /* ---------- screenshot view, reset, mobile bar ---------- */
+  function present(on) {
+    document.body.classList.toggle('present', on);
+    window.scrollTo(0, 0);
+    if (on) toast('Take your screenshot now. Tap × to go back.', 2200);
+  }
+  $('#presentBtn').addEventListener('click', function () { present(true); });
+  $('#presentX').addEventListener('click', function () { present(false); });
+  document.addEventListener('keydown', function (e) {
+    if (e.key !== 'Escape') return;
+    if (!$('#sheet').hidden) closeSheet();
+    else if (document.body.classList.contains('present')) present(false);
+  });
+
+  $('#shareBtn').addEventListener('click', openSheet);
+  $('#mShare').addEventListener('click', openSheet);
+  $('#mView').addEventListener('click', function () { $('#quoteShell').scrollIntoView({ behavior: 'smooth', block: 'start' }); });
+
+  $('#resetBtn').addEventListener('click', function () {
+    var rep = S.rep;
+    S = clone(DEFAULTS);
+    S.rep = rep;
+    today = new Date();
+    quoteNo = makeQuoteNo();
+    update();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+    toast('New quote started');
+  });
+
+  update();
+  getDownloads().then(function (ns) { downloadsNs = ns; });
+  (window.requestIdleCallback || function (fn) { setTimeout(fn, 1500); })(function () { loadH2C().catch(function () {}); });
+})();
+</script>
+</body>
+</html>
