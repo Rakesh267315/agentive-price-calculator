@@ -1248,6 +1248,7 @@ body.present .present-x:hover{opacity:1}
   }
 
   function openSheet() {
+    update();
     if (!calc || !calc.items.length) { toast('Pick a product first'); return; }
     var sheet = $('#sheet'), body = $('#sheetBody'), img = $('#sheetImg');
     sheetBlob = null;
@@ -1390,6 +1391,9 @@ body.present .present-x:hover{opacity:1}
 
   document.addEventListener('visibilitychange', function () { if (!document.hidden) update(); });
   window.addEventListener('pageshow', function (e) { if (e.persisted) update(); });
+  window.addEventListener('focus', function () { update(); });
+  // Runs before the link opens, so the WhatsApp text carries today's date.
+  $('#waBtn').addEventListener('click', function () { update(); });
 
   update();
   getDownloads().then(function (ns) { downloadsNs = ns; });
