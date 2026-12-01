@@ -176,22 +176,6 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .switch input:checked+.sw{background:var(--blue)}
 .switch input:checked+.sw::after{transform:translateX(18px)}
 .switch input:focus-visible+.sw{outline:2px solid var(--blue);outline-offset:2px}
-.coupon-form{display:flex;align-items:flex-end;gap:10px}
-.coupon-field{flex:1;min-width:0}
-.coupon-field input{text-transform:uppercase;letter-spacing:.06em;font-weight:600;-webkit-text-security:disc}
-.coupon-field input::placeholder{text-transform:none;letter-spacing:0;font-weight:400}
-.coupon-form .btn{flex:none;height:44px}
-.coupon-on{display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:12px;background:var(--green-50);border:1px solid var(--green-200)}
-.coupon-tick{flex:none;width:28px;height:28px;border-radius:50%;background:var(--green);color:#fff;font:700 14px/28px var(--head);text-align:center}
-.coupon-txt{flex:1;min-width:0;display:flex;flex-direction:column}
-.coupon-txt b{font:700 15px/1.25 var(--head);letter-spacing:.06em;color:var(--green)}
-.coupon-txt span{font-size:12.5px;line-height:1.35;color:#0b6b4c}
-.coupon-x{flex:none;font:600 13px/1 var(--head);color:var(--green);padding:9px 10px;border-radius:8px}
-.coupon-x:hover{background:#d0fae5}
-.coupon-msg{margin-top:8px;font-size:13px;line-height:1.4}
-.coupon-msg:empty{display:none}
-.coupon-msg.err{color:#c10007}
-.coupon-msg.ok{color:var(--green)}
 
 /* ---------- Quote card (this is what gets shared) ---------- */
 .side{position:sticky;top:80px;max-height:calc(100vh - 92px);overflow:auto;padding:4px;margin:-4px;scrollbar-width:thin}
@@ -582,22 +566,23 @@ body.present .present-x:hover{opacity:1}
       </div>
     </section>
 
-    <!-- 4. Coupon -->
+    <!-- 4. Discount -->
     <section class="card" aria-labelledby="h-discount">
       <div class="sec-head">
         <span class="num">4</span>
-        <div><h2 id="h-discount">Coupon and GST</h2><p>Enter the team coupon code. The quote shows only the discount, never the code. A coupon is one time and never more than 10%.</p></div>
+        <div><h2 id="h-discount">Discount and GST</h2><p>A one-time discount on this bill only, taken off before GST. Renewals stay at standard prices.</p></div>
       </div>
-      <div class="coupon-form" id="couponForm">
-        <label class="field coupon-field"><span>Coupon code</span><input type="text" id="f-coupon" maxlength="24" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="Enter coupon code"></label>
-        <button type="button" class="btn btn-soft" id="couponApply">Apply</button>
+      <div class="seg2" data-key="discType">
+        <button type="button" data-val="pct">% Percent</button>
+        <button type="button" data-val="flat">₹ Flat amount</button>
       </div>
-      <div class="coupon-on" id="couponOn" hidden>
-        <span class="coupon-tick" aria-hidden="true">✓</span>
-        <div class="coupon-txt"><b id="couponName"></b><span id="couponDesc"></span></div>
-        <button type="button" class="coupon-x" id="couponRemove">Remove</button>
+      <div class="chips mt" data-key="discVal" id="discChips"></div>
+      <div class="grid2 mt">
+        <label class="field"><span>Custom discount</span>
+          <span class="inp-wrap pct" id="discWrap"><span class="affix" id="discAffix">%</span><input type="number" inputmode="decimal" min="0" step="any" id="f-discVal" data-key="discVal" placeholder="0" aria-label="Custom discount"></span>
+        </label>
+        <label class="field"><span>Offer name on the quote</span><input type="text" maxlength="40" id="f-discLabel" data-key="discLabel" placeholder="Special discount"></label>
       </div>
-      <p class="coupon-msg" id="couponMsg" role="status" aria-live="polite"></p>
       <label class="switch mt"><input type="checkbox" id="f-gst" data-key="gst"><span class="sw" aria-hidden="true"></span><span>Add 18% GST to the total</span></label>
     </section>
 
@@ -719,10 +704,7 @@ body.present .present-x:hover{opacity:1}
       mega:  { name: 'Mega Blast', price: 4999, minutes: 5615, rate: 0.89, validity: 180 }
     },
     sms: { price: 5000, count: 45454, rate: 0.11, onboardingWorth: 5000 },
-    chat: { 1000: '3,000+', 2000: '6,500+', 5000: '16,000+', 10000: '33,000+' },
-    // Coupons that work on the agentive.co.in checkout, never more than 10%. They are kept
-    // as codeHash() of the code so the page never shows a code; add a new one the same way.
-    coupons: { d83748d81833a3ae: { pct: 10, label: '10% off' } }
+    chat: { 1000: '3,000+', 2000: '6,500+', 5000: '16,000+', 10000: '33,000+' }
   };
   var CONTACT = { phone: '80056 80053', web: 'agentive.co.in', hours: 'Mon–Sat, 10am–7pm' };
   var KEY = 'agentive-price-calc-v1';
@@ -734,7 +716,7 @@ body.present .present-x:hover{opacity:1}
     aiVoiceTier: 'starter', aiVoiceQty: 1,
     bcTier: 'blast', bcQty: 1,
     smsQty: 1, chatAmt: 5000, crmIntQty: 1, pitchMin: 100,
-    coupon: '',
+    discType: 'pct', discVal: 0, discLabel: '',
     gst: true,
     client: '', clientPhone: '', rep: '', validDays: 7
   };
@@ -782,19 +764,10 @@ body.present .present-x:hover{opacity:1}
     });
   }
   function validTill() { var d = new Date(today); d.setDate(d.getDate() + (Number(S.validDays) || 7)); return d; }
-  // Same clean-up the website checkout applies to a typed coupon.
-  function normCoupon(s) { return String(s || '').toUpperCase().replace(/[^A-Z0-9_-]/g, '').slice(0, 24); }
-  function codeHash(code) {
-    var s = 'agentive-quote:' + code, h1 = 0x811c9dc5, h2 = 5381;
-    for (var i = 0; i < s.length; i++) {
-      var ch = s.charCodeAt(i);
-      h1 ^= ch; h1 = Math.imul(h1, 0x01000193) >>> 0;
-      h2 = (Math.imul(h2, 33) + ch) >>> 0;
-    }
-    return ('0000000' + h1.toString(16)).slice(-8) + ('0000000' + h2.toString(16)).slice(-8);
+  function discLabel() {
+    var base = (S.discLabel || '').trim() || 'Special discount';
+    return S.discType === 'pct' ? base + ' (' + r2(S.discVal) + '%, one time)' : base + ' (one time)';
   }
-  // The quote never names the coupon, only the discount.
-  function couponLabel(c) { return 'Special discount (' + c.coupon.pct + '%, one time)'; }
 
   /* ---------- state rules ---------- */
   function sanitize() {
@@ -804,13 +777,15 @@ body.present .present-x:hover{opacity:1}
     if (!P.aiVoice[S.aiVoiceTier]) S.aiVoiceTier = 'starter';
     if (!P.broadcast[S.bcTier]) S.bcTier = 'blast';
     if (!P.chat[S.chatAmt]) S.chatAmt = 5000;
-    if (typeof S.coupon !== 'string' || !P.coupons[S.coupon]) S.coupon = '';
-    delete S.discType; delete S.discVal; delete S.discLabel;
+    if (S.discType !== 'pct' && S.discType !== 'flat') S.discType = 'pct';
+    S.discVal = Math.max(0, Number(S.discVal) || 0);
+    if (S.discType === 'pct') S.discVal = Math.min(100, S.discVal);
+    delete S.coupon;
     ['extraUsers', 'extraNumbers', 'pitchMin'].forEach(function (k) { S[k] = Math.max(0, Math.round(Number(S[k]) || 0)); });
     S.extraUsers = Math.min(P.maxExtraUsers, S.extraUsers);
     S.extraNumbers = Math.min(P.maxExtraNumbers, S.extraNumbers);
     ['aiVoiceQty', 'bcQty', 'smsQty', 'crmIntQty'].forEach(function (k) { S[k] = Math.max(1, Math.round(Number(S[k]) || 1)); });
-    ['client', 'clientPhone', 'rep'].forEach(function (k) { if (typeof S[k] !== 'string') S[k] = ''; });
+    ['client', 'clientPhone', 'rep', 'discLabel'].forEach(function (k) { if (typeof S[k] !== 'string') S[k] = ''; });
   }
 
   /* ---------- pricing ---------- */
@@ -896,31 +871,38 @@ body.present .present-x:hover{opacity:1}
     if (sel.sms) notes.push('DLT has a one-time telecom fee, paid directly to the operator.');
     if (!S.gst) notes.push('All prices exclude 18% GST.');
 
-    // Totals follow the website checkout exactly: the plan with its add-ons is one bill,
-    // every pack recharge is its own bill, and on each bill the coupon and the 18% GST
-    // are rounded to whole rupees. Dashboard add-ons get no coupon.
-    var coupon = S.coupon ? { pct: P.coupons[S.coupon].pct, label: P.coupons[S.coupon].label } : null;
+    // Totals follow the website checkout: the plan with its add-ons is one bill and every
+    // pack recharge is its own bill. On each bill the discount and the 18% GST are rounded
+    // to whole rupees, so a 10% discount gives the same total as the site's 10% coupon.
     var bills = [], planBill = 0;
     items.forEach(function (i) {
       if (i.bill === 'plan') planBill += i.amt;
-      else if (i.bill === 'unit') { for (var u = 0; u < i.qty; u++) bills.push({ amt: i.unit, cpn: true }); }
-      else bills.push({ amt: i.amt, cpn: false });
+      else if (i.bill === 'unit') { for (var u = 0; u < i.qty; u++) bills.push({ amt: i.unit }); }
+      else bills.push({ amt: i.amt });
     });
-    if (planBill) bills.unshift({ amt: planBill, cpn: true });
-    var subtotal = 0, discount = 0, gst = 0;
-    bills.forEach(function (b) {
-      var d = (coupon && b.cpn) ? Math.max(0, Math.min(Math.round(b.amt * coupon.pct / 100), b.amt - 1)) : 0;
-      subtotal += b.amt;
+    if (planBill) bills.unshift({ amt: planBill });
+    var subtotal = bills.reduce(function (s, b) { return s + b.amt; }, 0);
+    // A flat discount is shared across the bills in proportion to their size.
+    var flatLeft = S.discType === 'flat' ? Math.round(Math.min(S.discVal, subtotal)) : 0;
+    var flatAll = flatLeft;
+    var discount = 0, gst = 0;
+    bills.forEach(function (b, n) {
+      var d;
+      if (S.discType === 'pct') {
+        d = Math.min(b.amt, Math.round(b.amt * S.discVal / 100));
+      } else {
+        d = n === bills.length - 1 ? flatLeft : Math.round(flatAll * b.amt / subtotal);
+        d = Math.max(0, Math.min(d, b.amt, flatLeft));
+        flatLeft -= d;
+      }
       discount += d;
       if (S.gst) gst += Math.round(P.gst * (b.amt - d));
     });
     var taxable = subtotal - discount;
     var total = taxable + gst;
     var freeWorth = perks.reduce(function (s, p) { return s + (p.w || 0); }, 0);
-    var uncovered = coupon ? items.filter(function (i) { return i.bill === 'own'; }).map(function (i) { return i.short; }) : [];
-    if (coupon && uncovered.length) notes.unshift('The discount is not applied to the ' + uncovered.join(', ') + '. These are bought from the Agentive dashboard at standard prices.');
     if (discount > 0) notes.unshift('The discount is one time, on this bill only. Renewals are billed at standard prices.');
-    return { plan: plan, cyc: cyc, m: m, items: items, perks: perks, notes: notes, subtotal: subtotal, discount: discount, taxable: taxable, gst: gst, total: total, freeWorth: freeWorth, summary: summary, waFree: waFree, waOffer: waOffer, crmFree: crmFree, coupon: coupon };
+    return { plan: plan, cyc: cyc, m: m, items: items, perks: perks, notes: notes, subtotal: subtotal, discount: discount, taxable: taxable, gst: gst, total: total, freeWorth: freeWorth, summary: summary, waFree: waFree, waOffer: waOffer, crmFree: crmFree };
   }
 
   /* ---------- builder UI ---------- */
@@ -965,12 +947,16 @@ body.present .present-x:hover{opacity:1}
       $('#planFeat').innerHTML = feats.map(function (f) { return '<li>' + esc(f) + '</li>'; }).join('');
     }
 
-    $('#couponForm').hidden = !!c.coupon;
-    $('#couponOn').hidden = !c.coupon;
-    if (c.coupon) {
-      $('#couponName').textContent = 'Coupon applied';
-      $('#couponDesc').textContent = c.coupon.label + ' applied' + (c.discount > 0 ? ' · −' + inr(c.discount) + ' on this bill' : '');
+    var ch = $('#discChips');
+    if (ch.dataset.sig !== S.discType) {
+      var vals = S.discType === 'pct' ? [0, 5, 10, 15, 20] : [0, 500, 1000, 2000, 5000];
+      ch.innerHTML = vals.map(function (v) {
+        return '<button type="button" data-val="' + v + '">' + (v === 0 ? 'No discount' : (S.discType === 'pct' ? v + '%' : inr(v))) + '</button>';
+      }).join('');
+      ch.dataset.sig = S.discType;
     }
+    $('#discWrap').classList.toggle('pct', S.discType === 'pct');
+    $('#discAffix').textContent = S.discType === 'pct' ? '%' : '₹';
 
     $$('[data-key] > button[data-val]').forEach(function (b) {
       var on = String(S[b.parentElement.dataset.key]) === b.dataset.val;
@@ -989,9 +975,12 @@ body.present .present-x:hover{opacity:1}
     $$('input[data-key], select[data-key]').forEach(function (el) {
       if (el.closest('.step')) return;
       var k = el.dataset.key;
-      if (el === document.activeElement) return;
+      if (el === document.activeElement) {
+        if (k === 'discVal' && S.discType === 'pct' && parseFloat(el.value) > 100) el.value = S.discVal;
+        return;
+      }
       if (el.type === 'checkbox') el.checked = !!S[k];
-      else el.value = S[k];
+      else el.value = (k === 'discVal' && !S[k]) ? '' : S[k];
     });
 
     var m = c.m;
@@ -1058,7 +1047,7 @@ body.present .present-x:hover{opacity:1}
 
     h += '<div class="q-tot">';
     if (c.discount > 0 || S.gst) h += '<div class="q-row"><span>Subtotal</span><b>' + inr(c.subtotal) + '</b></div>';
-    if (c.discount > 0) h += '<div class="q-row disc"><span>' + esc(couponLabel(c)) + '</span><b>− ' + inr(c.discount) + '</b></div>';
+    if (c.discount > 0) h += '<div class="q-row disc"><span>' + esc(discLabel()) + '</span><b>− ' + inr(c.discount) + '</b></div>';
     if (S.gst) h += '<div class="q-row"><span>GST @ 18%</span><b>' + inr(c.gst) + '</b></div>';
     h += '<div class="q-grand"><div><div class="q-gl">' + (S.gst ? 'Total payable' : 'Total') + '</div><div class="q-gs">' + (S.gst ? 'Including 18% GST' : 'Plus 18% GST') + '</div></div><div class="q-gv">' + inr(c.total) + '</div></div>';
     h += '</div>';
@@ -1066,7 +1055,7 @@ body.present .present-x:hover{opacity:1}
     var saved = r2(c.discount + c.freeWorth);
     if (saved > 0) {
       var parts = [];
-      if (c.discount > 0) parts.push(inr(c.discount) + ' discount');
+      if (c.discount > 0) parts.push(inr(c.discount) + ' one-time discount');
       if (c.freeWorth > 0) parts.push(inr(c.freeWorth) + ' in free benefits');
       h += '<div class="q-save"><div class="q-save-ic">₹</div><div><b>You save ' + inr(saved) + ' on this bill</b><small>' + parts.join(' + ') + '</small></div></div>';
     }
@@ -1136,6 +1125,7 @@ body.present .present-x:hover{opacity:1}
     if (b.dataset.val !== undefined && b.parentElement && b.parentElement.dataset.key) {
       var key = b.parentElement.dataset.key, raw = b.dataset.val;
       var val = (raw !== '' && !isNaN(raw)) ? Number(raw) : raw;
+      if (key === 'discType' && val !== S.discType) S.discVal = 0;
       S[key] = val;
       update();
     }
@@ -1379,7 +1369,7 @@ body.present .present-x:hover{opacity:1}
     });
     L.push('');
     if (c.discount > 0 || S.gst) L.push('Subtotal: ' + inr(c.subtotal));
-    if (c.discount > 0) L.push(couponLabel(c) + ': −' + inr(c.discount));
+    if (c.discount > 0) L.push(discLabel() + ': −' + inr(c.discount));
     if (S.gst) L.push('GST @ 18%: ' + inr(c.gst));
     L.push('*Total: ' + inr(c.total) + (S.gst ? '' : ' + GST') + '*');
     if (c.perks.length) {
@@ -1423,35 +1413,12 @@ body.present .present-x:hover{opacity:1}
   $('#mShare').addEventListener('click', openSheet);
   $('#mView').addEventListener('click', function () { $('#quoteShell').scrollIntoView({ behavior: 'smooth', block: 'start' }); });
 
-  /* ---------- coupon ---------- */
-  function couponMsg(text, kind) {
-    var el = $('#couponMsg');
-    el.textContent = text;
-    el.className = 'coupon-msg' + (kind ? ' ' + kind : '');
-  }
-  function applyCoupon() {
-    var inp = $('#f-coupon'), code = normCoupon(inp.value);
-    if (!code) { couponMsg('Enter a coupon code.', 'err'); return; }
-    var key = codeHash(code);
-    if (!P.coupons[key]) { couponMsg('This coupon is not valid.', 'err'); return; }
-    S.coupon = key;
-    inp.value = '';
-    update();
-    couponMsg(calc.discount > 0
-      ? 'Coupon applied, ' + inr(calc.discount) + ' off. Total ' + inr(calc.total) + '.'
-      : 'Coupon applied.', 'ok');
-  }
-  $('#couponApply').addEventListener('click', applyCoupon);
-  $('#f-coupon').addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); applyCoupon(); } });
-  $('#couponRemove').addEventListener('click', function () { S.coupon = ''; couponMsg(''); update(); $('#f-coupon').focus(); });
-
   $('#resetBtn').addEventListener('click', function () {
     var rep = S.rep;
     S = clone(DEFAULTS);
     S.rep = rep;
     today = new Date();
     quoteNo = makeQuoteNo();
-    couponMsg('');
     update();
     window.scrollTo({ top: 0, behavior: 'smooth' });
     toast('New quote started');
