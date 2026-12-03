@@ -234,9 +234,11 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .q-empty b{font:600 15px/1.3 var(--head);color:var(--ink)}
 #quoteShell.capturing{width:480px;max-width:none;margin:0;padding:20px;background:#f1f5f9}
 
-/* ---------- PDF pages: A4 at 96 dpi, laid out offscreen then saved as images ---------- */
+/* ---------- PDF: one A4 page at 96 dpi, laid out offscreen then saved as an image.
+   --k (1 to 2.2) stretches the vertical spacing so the page fills from top to bottom;
+   --fs shrinks the type a little when a very long quote would not fit otherwise. ---------- */
 #pdfStage{position:absolute;left:-10000px;top:0;width:794px;pointer-events:none}
-.pd-page{position:relative;width:794px;height:1123px;overflow:hidden;padding:49px 53px 0;background:#fff;color:var(--ink);font:10pt/1.45 var(--body)}
+.pd-page{--k:1;--fs:1;position:relative;width:794px;height:1123px;overflow:hidden;padding:49px 53px 0;background:#fff;color:var(--ink);font:calc(10pt*var(--fs))/1.45 var(--body)}
 .pd-band{position:absolute;left:0;right:0;top:0;height:174px;background:linear-gradient(180deg,#eff6ff 0%,#ffffff 100%)}
 .pd-flow{position:relative}
 .pd-hd{display:flex;justify-content:space-between;align-items:flex-start}
@@ -248,61 +250,65 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .pd-kick{font:600 8pt/1 var(--head);letter-spacing:.2em;text-transform:uppercase;color:var(--blue)}
 .pd-qno{font:600 11pt/1.2 var(--head);color:var(--ink-2);margin-top:6px}
 .pd-qdt{font-size:8.5pt;color:var(--muted-2)}
-.pd-rule{height:2px;background:var(--blue);border-radius:2px;margin-top:10px}
-.pd-info{display:flex;margin-top:12px;border:1px solid var(--blue-100);border-radius:10px;background:#fff}
-.pd-info>div{flex:1;min-width:0;padding:9px 12px}
+.pd-rule{height:2px;background:var(--blue);border-radius:2px;margin-top:calc(10px*var(--k))}
+.pd-info{display:flex;margin-top:calc(12px*var(--k));border:1px solid var(--blue-100);border-radius:10px;background:#fff}
+.pd-info>div{flex:1;min-width:0;padding:calc(8px*var(--k)) 12px}
 .pd-info>div+div{border-left:1px solid var(--blue-100)}
-.pd-lbl{font:600 7pt/1.2 var(--head);letter-spacing:.12em;text-transform:uppercase;color:var(--muted-2)}
-.pd-val{font:600 10.5pt/1.3 var(--head);color:var(--ink);margin-top:3px;overflow-wrap:anywhere}
-.pd-sec{display:flex;align-items:center;gap:10px;margin:16px 0 8px;font:600 8pt/1 var(--head);letter-spacing:.16em;text-transform:uppercase;color:var(--blue-800);white-space:nowrap}
+.pd-lbl{font:600 calc(7pt*var(--fs))/1.2 var(--head);letter-spacing:.12em;text-transform:uppercase;color:var(--muted-2)}
+.pd-val{font:600 calc(10.5pt*var(--fs))/1.3 var(--head);color:var(--ink);margin-top:3px;overflow-wrap:anywhere}
+.pd-sec{display:flex;align-items:center;gap:10px;margin:calc(14px*var(--k)) 0 calc(7px*var(--k));font:600 calc(8pt*var(--fs))/1 var(--head);letter-spacing:.16em;text-transform:uppercase;color:var(--blue-800);white-space:nowrap}
 .pd-sec span{flex:1;height:0;border-top:1px dashed var(--blue-200)}
-.pd-thead,.pd-row{display:grid;grid-template-columns:42% 1fr 96px;gap:12px;padding:8px 10px}
-.pd-thead{background:#f8fafc;border-bottom:1px solid var(--line-2);font:600 7.5pt/1 var(--head);letter-spacing:.1em;text-transform:uppercase;color:var(--muted-2)}
+.pd-thead,.pd-row{display:grid;grid-template-columns:42% 1fr 96px;gap:12px;padding:7px 10px;align-items:center}
+.pd-thead{background:#f8fafc;border-bottom:1px solid var(--line-2);font:600 calc(7.5pt*var(--fs))/1 var(--head);letter-spacing:.1em;text-transform:uppercase;color:var(--muted-2)}
 .pd-thead span:last-child,.pd-amt{text-align:right}
-.pd-row{border-bottom:1px solid #eef2f7}
-.pd-in{font:600 10.5pt/1.3 var(--head);color:var(--ink)}
-.pd-id{font-size:8.5pt;line-height:1.45;color:var(--muted)}
-.pd-amt{font:600 10.5pt/1.3 var(--head);white-space:nowrap}
-.pd-sum{display:grid;grid-template-columns:1fr 290px;gap:14px;margin-top:12px;align-items:start}
-.pd-tr{display:flex;justify-content:space-between;gap:10px;padding:4px 2px;font-size:9.5pt;color:var(--muted)}
-.pd-tr b{font:600 10pt/1.4 var(--head);color:var(--ink-2);white-space:nowrap}
+.pd-row{padding-top:calc(7px*var(--k));padding-bottom:calc(7px*var(--k));border-bottom:1px solid #eef2f7}
+.pd-in{font:600 calc(10pt*var(--fs))/1.3 var(--head);color:var(--ink)}
+.pd-id{font-size:calc(8.3pt*var(--fs));line-height:1.4;color:var(--muted)}
+.pd-amt{font:600 calc(10pt*var(--fs))/1.3 var(--head);white-space:nowrap}
+.pd-sum{display:grid;grid-template-columns:1fr 290px;gap:14px;margin-top:calc(12px*var(--k));align-items:start}
+.pd-sl2>*+*{margin-top:calc(9px*var(--k))}
+.pd-tr{display:flex;justify-content:space-between;gap:10px;padding:calc(3.5px*var(--k)) 2px;font-size:calc(9.5pt*var(--fs));color:var(--muted)}
+.pd-tr b{font:600 calc(10pt*var(--fs))/1.4 var(--head);color:var(--ink-2);white-space:nowrap}
 .pd-tr.d,.pd-tr.d b{color:var(--green)}
-.pd-grand{display:flex;justify-content:space-between;align-items:center;margin-top:8px;padding:11px 14px;border-radius:12px;background:var(--blue);color:#fff}
-.pd-gl{font:600 10pt/1.2 var(--head);color:#fff}
-.pd-gs{font-size:7.5pt;color:#dbeafe;margin-top:2px}
-.pd-gv{font:700 19pt/1 var(--head);letter-spacing:-.02em;color:#fff;white-space:nowrap}
-.pd-save{padding:10px 12px;border-radius:10px;background:var(--green-50);border:1px solid var(--green-200)}
-.pd-save b{display:block;font:700 11pt/1.2 var(--head);color:var(--green)}
-.pd-save small{display:block;font-size:8.5pt;color:#0b6b4c;margin-top:2px}
-.pd-per{margin-top:10px;padding:10px 12px;border-radius:10px;border:1px solid var(--blue-100);background:var(--blue-50)}
-.pd-per b{display:block;font:600 10pt/1.3 var(--head);color:var(--blue-800)}
-.pd-per span{font-size:8.5pt;color:var(--muted)}
-.pd-free{display:grid;grid-template-columns:1fr 1fr;gap:6px 16px}
-.pd-f{display:flex;align-items:flex-start;gap:8px;font-size:9pt;color:var(--ink-2)}
+.pd-grand{display:flex;justify-content:space-between;align-items:center;margin-top:calc(7px*var(--k));padding:calc(10px*var(--k)) 14px;border-radius:12px;background:var(--blue);color:#fff}
+.pd-gl{font:600 calc(10pt*var(--fs))/1.2 var(--head);color:#fff}
+.pd-gs{font-size:calc(7.5pt*var(--fs));color:#dbeafe;margin-top:2px}
+.pd-gv{font:700 calc(19pt*var(--fs))/1 var(--head);letter-spacing:-.02em;color:#fff;white-space:nowrap}
+.pd-save{padding:calc(9px*var(--k)) 12px;border-radius:10px;background:var(--green-50);border:1px solid var(--green-200)}
+.pd-save b{display:block;font:700 calc(11pt*var(--fs))/1.2 var(--head);color:var(--green)}
+.pd-save small{display:block;font-size:calc(8.3pt*var(--fs));color:#0b6b4c;margin-top:2px}
+.pd-per{padding:calc(9px*var(--k)) 12px;border-radius:10px;border:1px solid var(--blue-100);background:var(--blue-50)}
+.pd-per b{display:block;font:600 calc(10pt*var(--fs))/1.3 var(--head);color:var(--blue-800)}
+.pd-per span{font-size:calc(8.3pt*var(--fs));color:var(--muted)}
+.pd-free{display:grid;grid-template-columns:1fr 1fr;gap:calc(5px*var(--k)) 16px}
+.pd-f{display:flex;align-items:flex-start;gap:8px;font-size:calc(8.8pt*var(--fs));color:var(--ink-2)}
 .pd-ck{flex:none;width:15px;height:15px;border-radius:50%;background:var(--green);color:#fff;font:700 8pt/15px var(--head);text-align:center;margin-top:1px}
-.pd-f .w{margin-left:auto;font:600 8.5pt/1.4 var(--head);color:var(--green);white-space:nowrap}
-.pd-notes{margin-top:12px;padding-top:8px;border-top:1px solid #eef2f7;font-size:8pt;line-height:1.55;color:var(--muted-2)}
-.pd-p2h{display:flex;justify-content:space-between;align-items:center;padding-bottom:9px;border-bottom:2px solid var(--blue)}
-.pd-p2h .logo-mark{width:30px;height:30px;border-radius:7px;background-size:25px 25px;box-shadow:none}
-.pd-p2h .pd-bn{font-size:14pt}
-.pd-title{font:600 17pt/1.15 var(--head);letter-spacing:-.02em;color:var(--ink);margin:14px 0 2px}
-.pd-sub{font-size:9.5pt;color:var(--muted)}
-.pd-prod{margin-top:12px;border:1px solid var(--line-2);border-radius:12px;padding:12px 14px}
-.pd-ph{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
-.pd-pn{font:600 12pt/1.25 var(--head);color:var(--ink)}
-.pd-pp{font:600 9pt/1.2 var(--head);color:var(--blue-800);background:var(--blue-50);border:1px solid var(--blue-100);border-radius:999px;padding:3px 9px;white-space:nowrap}
-.pd-pd{font-size:9pt;color:var(--muted);margin:3px 0 8px}
-.pd-feat{display:grid;grid-template-columns:1fr 1fr;gap:5px 18px;margin:0;padding:0;list-style:none}
-.pd-feat li{position:relative;padding-left:16px;font-size:9pt;line-height:1.4;color:var(--ink-2)}
-.pd-feat li::before{content:"";position:absolute;left:2px;top:4.5px;width:8px;height:4px;border-left:2px solid var(--blue);border-bottom:2px solid var(--blue);transform:rotate(-45deg)}
-.pd-bonus{margin-top:8px;padding:8px 10px;border-radius:8px;background:var(--green-50);border:1px solid var(--green-200);font-size:8.8pt;color:#0b6b4c}
+.pd-f .w{margin-left:auto;font:600 calc(8.3pt*var(--fs))/1.4 var(--head);color:var(--green);white-space:nowrap}
+.pd-cards{display:grid;grid-template-columns:1fr 1fr;gap:calc(10px*var(--k)) 12px}
+.pd-prod{border:1px solid var(--line-2);border-radius:12px;padding:calc(10px*var(--k)) 12px}
+.pd-prod.wide{grid-column:1/-1}
+.pd-ph{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.pd-pn{font:600 calc(10.5pt*var(--fs))/1.25 var(--head);color:var(--ink)}
+.pd-pp{font:600 calc(8.3pt*var(--fs))/1.2 var(--head);color:var(--blue-800);background:var(--blue-50);border:1px solid var(--blue-100);border-radius:999px;padding:2px 8px;white-space:nowrap}
+.pd-pd{font-size:calc(8.5pt*var(--fs));color:var(--muted);margin-top:2px}
+.pd-feat{display:grid;grid-template-columns:1fr;gap:calc(3px*var(--k)) 16px;margin:calc(6px*var(--k)) 0 0;padding:0;list-style:none}
+.pd-prod.wide .pd-feat{grid-template-columns:1fr 1fr}
+.pd-feat li{position:relative;padding-left:15px;font-size:calc(8.5pt*var(--fs));line-height:1.4;color:var(--ink-2)}
+.pd-feat li::before{content:"";position:absolute;left:2px;top:.42em;width:7px;height:4px;border-left:2px solid var(--blue);border-bottom:2px solid var(--blue);transform:rotate(-45deg)}
+.pd-bonus{margin-top:calc(7px*var(--k));padding:calc(6px*var(--k)) 9px;border-radius:8px;background:var(--green-50);border:1px solid var(--green-200);font-size:calc(8.2pt*var(--fs));line-height:1.4;color:#0b6b4c}
 .pd-bonus b{color:var(--green)}
 .pd-steps{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
-.pd-st{border:1px solid var(--blue-100);background:var(--blue-50);border-radius:10px;padding:9px 11px}
-.pd-st .n{font:700 8pt/1 var(--head);color:var(--blue);letter-spacing:.1em}
-.pd-st b{display:block;font:600 9.5pt/1.3 var(--head);margin-top:4px}
-.pd-st span{font-size:8.3pt;color:var(--muted)}
-.pd-terms{margin:0;padding-left:14px;font-size:8.3pt;line-height:1.6;color:var(--muted)}
+.pd-st{border:1px solid var(--blue-100);background:var(--blue-50);border-radius:10px;padding:calc(8px*var(--k)) 11px}
+.pd-st .n{font:700 calc(7.5pt*var(--fs))/1 var(--head);color:var(--blue);letter-spacing:.06em;white-space:nowrap}
+.pd-st b{display:block;font:600 calc(9.5pt*var(--fs))/1.3 var(--head);margin-top:4px}
+.pd-st span{font-size:calc(8pt*var(--fs));color:var(--muted)}
+.pd-line{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;margin-top:calc(12px*var(--k));padding:calc(8px*var(--k)) 12px;border-radius:10px;background:var(--blue-50);border:1px solid var(--blue-100);font:600 calc(8.8pt*var(--fs))/1.3 var(--head);color:var(--ink-2)}
+.pd-line b{color:var(--blue-800)}
+.pd-line span{display:inline-flex;align-items:center;gap:6px}
+.pd-line i{display:inline-block;width:16px;height:16px;border-radius:50%;background:var(--blue);color:#fff;font:700 7.5pt/16px var(--head);font-style:normal;text-align:center}
+.pd-terms{display:grid;grid-template-columns:1fr 1fr;gap:calc(3px*var(--k)) 26px;margin:0;padding:0;list-style:none;font-size:calc(8pt*var(--fs));line-height:1.5;color:var(--muted)}
+.pd-terms li{position:relative;padding-left:11px}
+.pd-terms li::before{content:"";position:absolute;left:1px;top:.62em;width:4px;height:4px;border-radius:50%;background:var(--muted-2)}
 .pd-foot{position:absolute;left:0;right:0;bottom:0;display:flex;justify-content:space-between;align-items:center;padding:10px 53px;background:linear-gradient(135deg,#171717 0%,#1c398e 100%);color:#e2e8f0;font-size:8.5pt;line-height:1.4}
 .pd-foot b{display:block;font:700 11pt/1.2 var(--head);color:#fff}
 .pd-foot .fl{font:600 7pt/1.2 var(--head);letter-spacing:.12em;text-transform:uppercase;color:#93c5fd}
@@ -1402,54 +1408,76 @@ body.present .present-x:hover{opacity:1}
     return cards;
   }
 
-  /* ---------- PDF: A4 pages, laid out offscreen and split where they fill up ---------- */
-  var PD_H = 1123, PD_LIMIT = 1123 - 64 - 22;
-  function pdNode(html) { var d = document.createElement('div'); d.innerHTML = html.trim(); return d.firstChild; }
-  function buildPdfPages(c, stage) {
-    stage.innerHTML = '';
-    var pages = [], flow = null, cont = '';
-    var client = (S.client || '').trim(), rep = (S.rep || '').trim();
-    function newPage(first) {
-      var pg = document.createElement('section');
-      pg.className = 'pd-page';
-      pg.id = 'pdPage' + (pages.length + 1);
-      pg.innerHTML = (first ? '<div class="pd-band"></div>' : '') + '<div class="pd-flow">' + (first
-        ? '<div class="pd-hd"><div class="pd-brand"><span class="logo-mark"></span><div><div class="pd-bn">Agentive</div><div class="pd-bt">Calls, WhatsApp and AI on one platform</div></div></div>' +
-          '<div class="pd-meta"><div class="pd-kick">Quotation</div><div class="pd-qno">' + quoteNo + '</div><div class="pd-qdt">' + fmtDate(today) + '</div></div></div><div class="pd-rule"></div>'
-        : '<div class="pd-p2h"><div class="pd-brand"><span class="logo-mark"></span><div class="pd-bn">Agentive</div></div><div class="pd-meta"><div class="pd-kick">Quotation</div><div class="pd-qno">' + quoteNo + '</div></div></div>' + cont) + '</div>';
-      stage.appendChild(pg);
-      pages.push(pg);
-      flow = pg.querySelector('.pd-flow');
-      flow.dataset.base = flow.children.length;
-    }
-    function add(html) {
-      var node = pdNode(html);
-      flow.appendChild(node);
-      var pg = flow.parentNode;
-      var bottom = node.getBoundingClientRect().bottom - pg.getBoundingClientRect().top;
-      if (bottom > PD_LIMIT && flow.children.length - 1 > Number(flow.dataset.base)) {
-        flow.removeChild(node);
-        newPage(false);
-        flow.appendChild(node);
+  /* ---------- PDF: always one A4 page, laid out offscreen ----------
+     The page is built at the richest level of detail that fits: a longer quote shows fewer
+     features per product, then leaves out the feature cards and go-live steps, then uses
+     slightly smaller type. Prices, free benefits, notes and terms are always kept. Then the
+     spacing is stretched (--k) and any room left is shared between the sections, so the page
+     reads evenly from top to bottom. */
+  var PD_H = 1123, PD_KMAX = 2.2, PD_LIMIT = PD_H - 64 - 22;
+  var PD_LEVELS = [
+    { cap: 99, bonus: 1, steps: 2, desc: 1, cards: 1, d2: 1, fs: 1 },
+    { cap: 8, bonus: 1, steps: 2, desc: 1, cards: 1, d2: 1, fs: 1 },
+    { cap: 6, bonus: 1, steps: 2, desc: 1, cards: 1, d2: 1, fs: 1 },
+    { cap: 6, bonus: 1, steps: 1, desc: 1, cards: 1, d2: 1, fs: 1 },
+    { cap: 6, bonus: 0, steps: 1, desc: 1, cards: 1, d2: 1, fs: 1 },
+    { cap: 5, bonus: 0, steps: 1, desc: 1, cards: 1, d2: 1, fs: 1 },
+    { cap: 4, bonus: 0, steps: 1, desc: 1, cards: 1, d2: 1, fs: 1 },
+    { cap: 3, bonus: 0, steps: 1, desc: 1, cards: 1, d2: 1, fs: 1 },
+    { cap: 2, bonus: 0, steps: 1, desc: 1, cards: 1, d2: 1, fs: 1 },
+    { cap: 0, bonus: 0, steps: 1, desc: 1, cards: 1, d2: 1, fs: 1 },
+    { cap: 0, bonus: 0, steps: 0, desc: 0, cards: 1, d2: 1, fs: .95 },
+    { cap: 0, bonus: 0, steps: 0, desc: 0, cards: 0, d2: 1, fs: .95 },
+    { cap: 0, bonus: 0, steps: 0, desc: 0, cards: 0, d2: 0, fs: .9 },
+    { cap: 0, bonus: 0, steps: 0, desc: 0, cards: 0, d2: 0, fs: .84 },
+    { cap: 0, bonus: 0, steps: 0, desc: 0, cards: 0, d2: 0, fs: .78 }
+  ];
+  function pdUsed(flow) {
+    var last = flow.lastElementChild;
+    return last ? last.getBoundingClientRect().bottom - flow.parentNode.getBoundingClientRect().top : 0;
+  }
+  function pdFit(pg) {
+    var flow = pg.querySelector('.pd-flow');
+    if (!flow.lastElementChild) return;
+    var lo = 1, hi = PD_KMAX;
+    pg.style.setProperty('--k', hi);
+    if (pdUsed(flow) > PD_LIMIT) {
+      for (var i = 0; i < 9; i++) {
+        var mid = (lo + hi) / 2;
+        pg.style.setProperty('--k', mid);
+        if (pdUsed(flow) <= PD_LIMIT) lo = mid; else hi = mid;
       }
+      pg.style.setProperty('--k', lo);
     }
-    var thead = '<div class="pd-thead"><span>Item</span><span>Details</span><span>Amount</span></div>';
-
-    // Page 1: the quote
-    newPage(true);
+    // Share what is left between the gaps above each section
+    var kids = Array.prototype.slice.call(flow.children), starts = [];
+    kids.forEach(function (n, i) { if (i && n.dataset.g !== kids[i - 1].dataset.g) starts.push(n); });
+    var free = PD_LIMIT - pdUsed(flow);
+    if (free > 2 && starts.length) {
+      var each = Math.floor(free / starts.length * 10) / 10;
+      starts.forEach(function (n) {
+        var sp = document.createElement('div');
+        sp.style.height = each + 'px';
+        flow.insertBefore(sp, n);
+      });
+    }
+  }
+  function buildPdfPages(c, stage) {
+    var client = (S.client || '').trim(), rep = (S.rep || '').trim();
     var info = [];
     if (client) info.push(['Prepared for', esc(client)]);
     if (c.plan) info.push(['Duration', c.cyc.days + ' days']);
     info.push(['Valid till', fmtDate(validTill())]);
     if (rep) info.push(['Prepared by', esc(rep)]);
-    add('<div class="pd-info">' + info.map(function (x) { return '<div><div class="pd-lbl">' + x[0] + '</div><div class="pd-val">' + x[1] + '</div></div>'; }).join('') + '</div>');
-    add('<div class="pd-sec">Quote details<span></span></div>');
-    cont = '<div class="pd-sec">Quote details (continued)<span></span></div>' + thead;
-    add(thead);
-    c.items.forEach(function (i) {
-      add('<div class="pd-row"><div class="pd-in">' + esc(i.name) + '</div><div class="pd-id">' + esc(i.d1 || '') + (i.d2 ? '<br>' + esc(i.d2) : '') + '</div><div class="pd-amt">' + inr(i.amt) + '</div></div>');
-    });
-    cont = '';
+    var cards = featureCards(c);
+    function sec(t) { return '<div class="pd-sec">' + t + '<span></span></div>'; }
+    function blk(g, inner) { return '<div data-g="' + g + '">' + inner + '</div>'; }
+
+    // Pieces that are the same at every level of detail
+    var head = '<div class="pd-hd" data-g="hd"><div class="pd-brand"><span class="logo-mark"></span><div><div class="pd-bn">Agentive</div><div class="pd-bt">Calls, WhatsApp and AI on one platform</div></div></div>' +
+      '<div class="pd-meta"><div class="pd-kick">Quotation</div><div class="pd-qno">' + quoteNo + '</div><div class="pd-qdt">' + fmtDate(today) + '</div></div></div>' +
+      '<div class="pd-rule" data-g="hd"></div>' +
+      blk('info', '<div class="pd-info">' + info.map(function (x) { return '<div><div class="pd-lbl">' + x[0] + '</div><div class="pd-val">' + x[1] + '</div></div>'; }).join('') + '</div>');
     var left = '';
     var saved = r2(c.discount + c.freeWorth);
     if (saved > 0) {
@@ -1467,49 +1495,54 @@ body.present .present-x:hover{opacity:1}
     if (c.discount > 0) tot += '<div class="pd-tr d"><span>' + esc(discLabel()) + '</span><b>− ' + inr(c.discount) + '</b></div>';
     if (S.gst) tot += '<div class="pd-tr"><span>GST @ 18%</span><b>' + inr(c.gst) + '</b></div>';
     tot += '<div class="pd-grand"><div><div class="pd-gl">' + (S.gst ? 'Total payable' : 'Total') + '</div><div class="pd-gs">' + (S.gst ? 'Including 18% GST' : 'Plus 18% GST') + '</div></div><div class="pd-gv">' + inr(c.total) + '</div></div>';
-    add('<div class="pd-sum"><div>' + left + '</div><div>' + tot + '</div></div>');
-    if (c.perks.length) {
-      add('<div><div class="pd-sec">Included free<span></span></div><div class="pd-free">' + c.perks.map(function (p) {
-        return '<div class="pd-f"><span class="pd-ck">✓</span><span>' + esc(p.t) + '</span>' + (p.w ? '<span class="w">worth ' + inr(p.w) + '</span>' : '') + '</div>';
-      }).join('') + '</div></div>');
-    }
-    add('<div class="pd-notes">' + c.notes.concat(['Full details of every product on this quote are on the next page.']).map(function (n) { return '• ' + esc(n); }).join('<br>') + '</div>');
+    var sum = blk('sum', '<div class="pd-sum"><div class="pd-sl2">' + left + '</div><div>' + tot + '</div></div>');
+    var free = c.perks.length ? blk('free', sec('Included free') + '<div class="pd-free">' + c.perks.map(function (p) {
+      return '<div class="pd-f"><span class="pd-ck">✓</span><span>' + esc(p.t) + '</span>' + (p.w ? '<span class="w">worth ' + inr(p.w) + '</span>' : '') + '</div>';
+    }).join('') + '</div>') : '';
+    // The quote's notes and the terms say several of the same things, so they share one list.
+    var terms = ['All prices are in Indian rupees. ' + (S.gst ? 'GST at 18% is added as shown above.' : 'Prices exclude 18% GST.'), 'This quote is valid till ' + fmtDate(validTill()) + '.']
+      .concat(c.notes.filter(function (n) { return !/exclude 18% GST/.test(n); }));
+    if (c.plan) terms.push('Your business number goes live after a quick KYC, a standard telecom requirement.');
+    var termsHtml = blk('terms', sec('Terms') + '<ul class="pd-terms">' + terms.map(function (t) { return '<li>' + esc(t) + '</li>'; }).join('') + '</ul>');
+    var foot = '<div class="pd-foot"><div><div class="fl">Call or WhatsApp</div><b>' + CONTACT.phone + '</b><div>' + CONTACT.web + ' · ' + CONTACT.hours + ' IST</div></div>' +
+      '<div class="pg">Quotation ' + quoteNo + '<br>Valid till ' + fmtDate(validTill()) + '</div></div>';
 
-    // Page 2 onward: what's included. A short quote keeps page 1 to itself, as in the approved
-    // sample; when the quote already ran onto a second page, the details go on below it if there is room.
-    var usedPx = flow.getBoundingClientRect().bottom - flow.parentNode.getBoundingClientRect().top;
-    if (pages.length === 1 || usedPx > PD_LIMIT - 320) newPage(false);
-    cont = '<div class="pd-title">What’s included (continued)</div>';
-    add('<div><div class="pd-title">What’s included</div><div class="pd-sub">' + (client ? 'Everything ' + esc(client) + ' gets with this quote, product by product.' : 'Everything in this quote, product by product.') + '</div></div>');
-    featureCards(c).forEach(function (k) {
-      add('<div class="pd-prod"><div class="pd-ph"><div class="pd-pn">' + esc(k.t) + '</div><div class="pd-pp">' + esc(k.p) + '</div></div><div class="pd-pd">' + esc(k.d) + '</div>' +
-        '<ul class="pd-feat">' + k.f.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul>' + (k.b ? '<div class="pd-bonus">' + k.b + '</div>' : '') + '</div>');
-    });
-    cont = '';
-    if (c.plan) {
-      add('<div><div class="pd-sec">How you go live<span></span></div><div class="pd-steps">' +
-        '<div class="pd-st"><div class="n">STEP 1 · ABOUT 4 MIN</div><b>Pay and verify</b><span>Pay by UPI or card, then verify your business in about 2 minutes.</span></div>' +
-        '<div class="pd-st"><div class="n">STEP 2 · ABOUT 1 MIN</div><b>Choose your number</b><span>Pick the number you like from the available series.</span></div>' +
-        '<div class="pd-st"><div class="n">STEP 3 · ABOUT 5 MIN</div><b>Add your team</b><span>Set your greeting and call menu, add teammates and start taking calls.</span></div></div></div>');
+    function build(lv) {
+      var h = [head, blk('items', sec('Quote details') +
+        '<div class="pd-thead"><span>Item</span><span>Details</span><span>Amount</span></div>' +
+        c.items.map(function (i) {
+          return '<div class="pd-row"><div class="pd-in">' + esc(i.name) + '</div><div class="pd-id">' + esc(i.d1 || '') + (lv.d2 && i.d2 ? '<br>' + esc(i.d2) : '') + '</div><div class="pd-amt">' + inr(i.amt) + '</div></div>';
+        }).join('')), sum, free];
+      if (lv.cards && cards.length) {
+        h.push(blk('dt', sec('What’s included') + '<div class="pd-cards">' + cards.map(function (k, n) {
+          var wide = cards.length === 1 || (n === cards.length - 1 && cards.length % 2 === 1);
+          var f = k.f.slice(0, lv.cap);
+          return '<div class="pd-prod' + (wide ? ' wide' : '') + '"><div class="pd-ph"><div class="pd-pn">' + esc(k.t) + '</div><div class="pd-pp">' + esc(k.p) + '</div></div>' +
+            (lv.desc ? '<div class="pd-pd">' + esc(k.d) + '</div>' : '') +
+            (f.length ? '<ul class="pd-feat">' + f.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul>' : '') +
+            (lv.bonus && k.b ? '<div class="pd-bonus">' + k.b + '</div>' : '') + '</div>';
+        }).join('') + '</div>'));
+      }
+      if (c.plan && lv.steps === 2) {
+        h.push(blk('steps', sec('How you go live') + '<div class="pd-steps">' +
+          '<div class="pd-st"><div class="n">STEP 1 · ABOUT 4 MIN</div><b>Pay and verify</b><span>Pay by UPI or card, then verify your business in about 2 minutes.</span></div>' +
+          '<div class="pd-st"><div class="n">STEP 2 · ABOUT 1 MIN</div><b>Choose your number</b><span>Pick the number you like from the available series.</span></div>' +
+          '<div class="pd-st"><div class="n">STEP 3 · ABOUT 5 MIN</div><b>Add your team</b><span>Set your greeting and call menu, add teammates and start taking calls.</span></div></div>'));
+      } else if (c.plan && lv.steps === 1) {
+        h.push(blk('steps', '<div class="pd-line"><b>Go live in about 10 minutes</b><span><i>1</i>Pay and verify</span><span><i>2</i>Choose your number</span><span><i>3</i>Add your team</span></div>'));
+      }
+      h.push(termsHtml);
+      stage.innerHTML = '<section class="pd-page" id="pdPage1" style="--fs:' + lv.fs + '"><div class="pd-band"></div><div class="pd-flow">' + h.join('') + '</div>' + foot + '</section>';
+      return stage.firstChild;
     }
-    var terms = ['All prices are in Indian rupees. ' + (S.gst ? 'GST at 18% is added as shown on the quote.' : 'Prices exclude 18% GST.')];
-    if (c.discount > 0) terms.push('The discount is one time, on this bill only. Renewals are billed at standard prices.');
-    terms.push('This quote is valid till ' + fmtDate(validTill()) + '.');
-    if (c.plan) {
-      terms.push('14-day money-back guarantee on the plan fee.');
-      terms.push('Your business number goes live after a quick KYC, a standard telecom requirement.');
-    }
-    if (c.plan && S.cycle === 'q') terms.push('Quarterly: outgoing 2 hrs/day for the whole account, resetting at midnight; top-up ₹20/hr.');
-    if (c.plan === 'phone' && S.cycle === 'm1') terms.push('The 1-month plan is a limited period offer. Extend later on a quarterly, half-yearly or yearly cycle.');
-    if (S.sel.sms) terms.push('DLT has a one-time telecom fee, paid directly to the operator.');
-    if (c.waFree || S.sel.wa) terms.push('WhatsApp template charges are billed by Meta at official rates, with zero markup.');
-    add('<div><div class="pd-sec">Terms<span></span></div><ul class="pd-terms">' + terms.map(function (t) { return '<li>' + esc(t) + '</li>'; }).join('') + '</ul></div>');
 
-    pages.forEach(function (pg, n) {
-      pg.appendChild(pdNode('<div class="pd-foot"><div><div class="fl">' + (n ? 'Questions? Call or WhatsApp' : 'Call or WhatsApp') + '</div><b>' + CONTACT.phone + '</b><div>' + CONTACT.web + ' · ' + CONTACT.hours + ' IST</div></div>' +
-        '<div class="pg">Quotation ' + quoteNo + '<br>Page ' + (n + 1) + ' of ' + pages.length + '</div></div>'));
-    });
-    return pages;
+    var pg;
+    for (var L = 0; L < PD_LEVELS.length; L++) {
+      pg = build(PD_LEVELS[L]);
+      if (pdUsed(pg.querySelector('.pd-flow')) <= PD_LIMIT) break;
+    }
+    pdFit(pg);
+    return [pg];
   }
 
   var pdfLibPromise = null;
@@ -1660,7 +1693,7 @@ body.present .present-x:hover{opacity:1}
       if (pdf) {
         img.onerror = null;
         img.src = out.preview;
-        cap.textContent = 'PDF · ' + out.pages + ' pages · ' + Math.max(1, Math.round(blob.size / 1024)) + ' KB · page 1 shown';
+        cap.textContent = 'PDF · ' + (out.pages === 1 ? '1 page' : out.pages + ' pages') + ' · ' + Math.max(1, Math.round(blob.size / 1024)) + ' KB';
         cap.hidden = false;
       } else {
         sheetUrl = URL.createObjectURL(blob);
