@@ -9,6 +9,7 @@ Quote calculator for the Agentive sales team. Pick the products and how long the
 - Open the link on a phone or computer. No login is needed.
 - Fill **Prepared by** once; the browser remembers it.
 - **Share quote image** makes a PNG of the quote. On a phone, Share sends it straight to WhatsApp. On a computer, copy it and paste it into WhatsApp Web.
+- **Download PDF** makes an A4 quote: page 1 is the quote, then "What's included" lists every product on the quote with its features, how you go live and the terms. Long quotes run onto more pages by themselves. On a phone, Share PDF sends it straight to WhatsApp.
 - **Send as text** opens WhatsApp with the quote typed out.
 - **Discount:** pick 5–20% or a flat ₹ amount, or type your own. It is one time, on this bill only. Discount and GST are rounded to whole rupees on each bill, as on the agentive.co.in checkout, so a 10% discount gives the same total as the website's 10% coupon.
 - On a phone, use the browser's **Add to Home Screen** to keep it like an app.
