@@ -798,6 +798,7 @@ body.present .present-x:hover{opacity:1}
   };
   var CONTACT = { phone: '80056 80053', web: 'agentive.co.in', hours: 'Mon–Sat, 10am–7pm' };
   var KEY = 'agentive-price-calc-v1';
+  var BUILD = 'b20261205'; // change with every release, so open copies of the page reload themselves
 
   var DEFAULTS = {
     sel: { phone: true, crm: false, aiVoice: false, chat: false, wa: false, broadcast: false, sms: false, dialer: false, crmInt: false, pitch: false },
@@ -1177,6 +1178,32 @@ body.present .present-x:hover{opacity:1}
     }
   }
 
+  /* Nor may it keep making quotes from an old copy of this page. When the page comes back
+     into view (at most every 10 minutes) it looks up the live version and, if a newer one is
+     out, reloads itself. The quote is kept in localStorage, so nothing is lost.
+     BUILD (at the top of the script) changes with every release. */
+  var lastUpdateCheck = Date.now();
+  function checkForUpdate() {
+    if (document.hidden || inViewer() || !/^https?:$/.test(location.protocol) || !window.fetch) return;
+    if (Date.now() - lastUpdateCheck < 10 * 60 * 1000) return;
+    lastUpdateCheck = Date.now();
+    fetch(location.pathname + '?check=' + Date.now(), { cache: 'no-store' })
+      .then(function (r) { return r.ok ? r.text() : ''; })
+      .then(function (t) {
+        var m = /var BUILD = '(b\d{8}[a-z]?)'/.exec(t);
+        if (!m || m[1] === BUILD || !$('#sheet').hidden) return;
+        try {
+          if (sessionStorage.getItem('agentive-calc-reload') === m[1]) return; // reloaded once already
+          sessionStorage.setItem('agentive-calc-reload', m[1]);
+        } catch (e) { return; }
+        location.reload();
+      })
+      .catch(function () {});
+  }
+  document.addEventListener('visibilitychange', checkForUpdate);
+  window.addEventListener('focus', checkForUpdate);
+  window.addEventListener('pageshow', function (e) { if (e.persisted) { lastUpdateCheck = 0; checkForUpdate(); } });
+
   function update() {
     refreshDate();
     sanitize();
@@ -1329,31 +1356,37 @@ body.present .present-x:hover{opacity:1}
     if (c.plan === 'phone') {
       cards.push({ t: 'Business Phone Plan · ' + cy.label, p: '₹999/month · 3 users',
         d: 'Your business number for the whole team, with every call recorded.',
-        f: ['1 dedicated virtual number, shared by the whole team', '3 users included; extra users at ₹349/month each', calls,
+        // The client's extra numbers come early, so a long quote that shortens the list keeps them.
+        f: ['1 dedicated virtual number, shared by the whole team'].concat(extraNums, ['3 users included; extra users at ₹349/month each', calls,
           'Call menu (IVR) with a recorded business greeting', 'Every call recorded, kept ' + (y ? 90 : 30) + ' days',
           'Missed-call alerts, and voicemail when you are busy or closed', 'Call reports: who called, who answered, how long',
           'iOS and Android apps plus a web panel', 'Call from your business number, or from your own SIM through the app',
-          'Either way, recordings and reports land in your dashboard'].concat(extraNums),
-        b: y ? '<b>Free with the Yearly plan:</b> WhatsApp Business API for 12 months (worth ₹11,964). Shared team inbox, broadcast campaigns and approved templates at Meta’s official rates, with zero markup.' : '' });
+          'Either way, recordings and reports land in your dashboard']) });
     }
     if (c.plan === 'crm') {
       cards.push({ t: 'All-in-One Phone + CRM Plan · ' + cy.label, p: '₹1,999/month · 3 users',
         d: 'Everything in the Business Phone Plan, plus a built-in CRM and the WhatsApp Business API.',
-        f: ['1 dedicated virtual number and 3 users; extra users at ₹549/month', calls,
+        f: ['1 dedicated virtual number and 3 users; extra users at ₹549/month'].concat(extraNums, [calls,
           'Built-in CRM for 10,000 leads; every caller saved as a lead', 'Missed-call follow-up by WhatsApp, SMS or email',
           'After-call WhatsApp: a thank you, a payment link or your catalogue', 'WhatsApp Business API: shared team inbox and chat assignment',
           'Broadcast campaigns and templates at official rates, zero markup', 'Multi-level IVR, sticky agent, Phone Bridge and number masking',
-          'Listen to live calls and coach your agent quietly', 'Every call recorded, kept ' + (y ? 180 : 60) + ' days'].concat(extraNums),
+          'Listen to live calls and coach your agent quietly', 'Every call recorded, kept ' + (y ? 180 : 60) + ' days']),
         b: h ? '<b>Free with Half-Yearly:</b> 1 CRM integration for 6 months (worth ₹4,494).'
           : y ? '<b>Free with Yearly:</b> Premium CRM integration (worth ₹8,988).' : '' });
     }
-    if (sel.wa && !c.waFree) {
-      cards.push({ t: c.waOffer ? 'WhatsApp Marketing Suite' : 'WhatsApp Business API', p: (c.waOffer ? '₹497/month · checkout offer' : '₹997/month'),
+    // WhatsApp gets its own card whenever it is on the quote, also when the plan includes it free.
+    if (sel.wa || c.waFree) {
+      var waWorth = inr(P.whatsapp * c.m);
+      cards.push({ t: c.waOffer ? 'WhatsApp Marketing Suite' : 'WhatsApp Business API',
+        p: c.waFree ? 'Free · ' + months(c.m) : (c.waOffer ? '₹497/month · checkout offer' : '₹997/month'),
         d: 'Your whole WhatsApp on the official API, with campaigns and a shared team inbox.',
         f: ['Keep your current WhatsApp number, or take a fresh one', 'Broadcast, scheduled and event-triggered campaigns',
           'Meta-approved templates with delivered, read and reply counts', 'Click-to-WhatsApp ads land straight in your chats',
           'Show your catalogue and share payment links in the chat', 'Shared team inbox; take over any chat in one tap',
-          'Works on the web and on the iOS and Android apps', 'Template charges billed by Meta at official rates, zero markup'] });
+          'Works on the web and on the iOS and Android apps', 'Template charges billed by Meta at official rates, zero markup'],
+        b: !c.waFree ? '' : c.plan === 'crm'
+          ? '<b>Included in your plan:</b> the WhatsApp Business API for ' + months(c.m) + ' (worth ' + waWorth + ').'
+          : '<b>Free with the Yearly plan:</b> the WhatsApp Business API for 12 months (worth ' + waWorth + ').' });
     }
     if (sel.aiVoice) {
       var g = S.aiVoiceTier === 'growth', a = P.aiVoice[S.aiVoiceTier], aq = S.aiVoiceQty;
@@ -1397,7 +1430,10 @@ body.present .present-x:hover{opacity:1}
         f: ['One price for the whole account, not per user', 'Works through your list for the team', 'Agents stop looking up and typing numbers between calls'] });
     }
     if (sel.crmInt) {
-      cards.push({ t: 'CRM Integration', p: '₹749/month each', d: 'Connect the tools you already use, so leads flow in automatically.',
+      // When the plan's free integration covers it, the price tag must not suggest a charge.
+      var intPaid = Math.max(0, S.crmIntQty - c.crmFree);
+      cards.push({ t: 'CRM Integration', p: !c.crmFree ? '₹749/month each' : intPaid ? '₹749/month each · 1 free' : 'Free with your plan',
+        d: 'Connect the tools you already use, so leads flow in automatically.',
         f: ['Zoho, Salesforce, HubSpot, Zendesk, Pipedrive, Odoo', 'LeadSquared, Freshsales, Bitrix24, Zapier, Make', 'Any tool with an API or webhook can be connected'],
         b: c.crmFree ? '<b>Included:</b> 1 integration is free with your plan.' : '' });
     }

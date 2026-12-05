@@ -17,3 +17,5 @@ Quote calculator for the Agentive sales team. Pick the products and how long the
 ## Updating prices
 
 All prices are in the `PRICES` block at the top of the script in `index.html`. They were copied from [agentive.co.in](https://agentive.co.in/business-phone#plans) on 1 Dec 2026 and exclude GST. Change a price there, commit and push; GitHub Pages updates the site within a couple of minutes.
+
+With every change, also bump `BUILD` near the top of the script. A tab left open, or the home-screen app, compares it with the live page when it comes back into view, and reloads itself when a newer version is out, so nobody keeps sending quotes from an old copy.
