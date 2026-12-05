@@ -780,7 +780,7 @@ body.present .present-x:hover{opacity:1}
     maxExtraUsers: 47,     // the website allows 50 users and 50 numbers in all
     maxExtraNumbers: 49,
     whatsapp: 997,         // add-on price on its own
-    whatsappCheckout: 497, // checkout offer with Business Phone (1 Month, Quarterly, Half-Yearly)
+    whatsappCheckout: 497, // bump offer, only with the Business Phone 1 Month plan
     autoDialer: 1497,
     crmIntegration: 749,
     premiumCrmYearlyWorth: 8988,
@@ -798,7 +798,7 @@ body.present .present-x:hover{opacity:1}
   };
   var CONTACT = { phone: '80056 80053', web: 'agentive.co.in', hours: 'Mon–Sat, 10am–7pm' };
   var KEY = 'agentive-price-calc-v1';
-  var BUILD = 'b20261205'; // change with every release, so open copies of the page reload themselves
+  var BUILD = 'b20261205a'; // change with every release, so open copies of the page reload themselves
 
   var DEFAULTS = {
     sel: { phone: true, crm: false, aiVoice: false, chat: false, wa: false, broadcast: false, sms: false, dialer: false, crmInt: false, pitch: false },
@@ -913,10 +913,11 @@ body.present .present-x:hover{opacity:1}
     }
 
     var waFree = plan === 'crm' || (plan === 'phone' && S.cycle === 'y');
-    // With Business Phone the website checkout sells WhatsApp at the ₹497 offer, on the same bill.
-    var waOffer = plan === 'phone' && !waFree;
+    // WhatsApp at ₹497 is a bump offer with the Business Phone 1 Month plan only, on the same bill.
+    // With every other term it is ₹997/month, bought on its own.
+    var waOffer = plan === 'phone' && S.cycle === 'm1';
     if (waFree) perks.push({ t: 'WhatsApp Business API · ' + months(m), w: P.whatsapp * m });
-    else if (sel.wa && waOffer) items.push({ name: 'WhatsApp Marketing Suite · ' + months(m), d1: inr(P.whatsappCheckout) + '/month × ' + months(m) + ' (checkout offer)', d2: 'Official API · team inbox · campaigns', amt: P.whatsappCheckout * m, bill: 'plan' });
+    else if (sel.wa && waOffer) items.push({ name: 'WhatsApp Marketing Suite · ' + months(m), d1: inr(P.whatsappCheckout) + ' for the 1st month (usual ' + inr(P.whatsapp) + ')', d2: 'Offer with the 1-month plan · official API', amt: P.whatsappCheckout * m, bill: 'plan' });
     else if (sel.wa) items.push({ name: 'WhatsApp Business API (' + months(m) + ')', d1: inr(P.whatsapp) + ' per month', d2: 'Official API · team inbox · campaigns', amt: P.whatsapp * m, bill: 'own', short: 'WhatsApp API on its own' });
 
     if (sel.dialer) items.push({ name: 'Auto dialer (' + months(m) + ')', d1: inr(P.autoDialer) + ' per month · whole account', amt: P.autoDialer * m, bill: 'own', short: 'auto dialer' });
@@ -956,6 +957,7 @@ body.present .present-x:hover{opacity:1}
     }
 
     if (plan === 'phone' && S.cycle === 'm1') notes.push('1-month plan is a limited period offer. Extend later on a quarterly, half-yearly or yearly cycle at the same monthly price.');
+    if (sel.wa && waOffer) notes.push('WhatsApp at ' + inr(P.whatsappCheckout) + ' is a one-time offer with the 1-month plan. After the first month it is ' + inr(P.whatsapp) + '/month.');
     if (plan && S.cycle === 'q') notes.push('Quarterly: outgoing 2 hrs/day for the whole account (resets at midnight), top-up ₹20/hr. Incoming is unlimited.');
     if (plan) notes.push('14-day money-back guarantee on the plan fee.');
     if (waFree || sel.wa) notes.push('WhatsApp template charges are billed by Meta at official rates, with zero markup.');
@@ -1005,7 +1007,7 @@ body.present .present-x:hover{opacity:1}
       b.classList.toggle('included', inc);
       b.setAttribute('aria-pressed', String(!!S.sel[k] || inc));
     });
-    $('#waTilePrice').textContent = c.waFree ? 'Free with your plan' : (c.waOffer ? '₹497/mo with Business Phone' : '₹997/mo');
+    $('#waTilePrice').textContent = c.waFree ? 'Free with your plan' : (c.waOffer ? '₹497 offer with 1-month plan' : '₹997/mo');
 
     $$('.cyc[data-cycle]').forEach(function (b) {
       var k = b.dataset.cycle, cy = P.cycles[k], dis = (k === 'm1' && c.plan === 'crm'), on = S.cycle === k;
@@ -1083,7 +1085,7 @@ body.present .present-x:hover{opacity:1}
     setCalc('wa', c.waFree
       ? '<span class="free">Included free with ' + (c.plan === 'crm' ? 'Phone + CRM' : 'the Yearly plan') + '</span> · worth ' + inr(P.whatsapp * m)
       : c.waOffer
-        ? '<span class="free">Checkout offer with Business Phone</span> · ' + inr(P.whatsappCheckout) + '/month × ' + months(m) + ' = <b>' + inr(P.whatsappCheckout * m) + '</b>'
+        ? '<span class="free">Offer with the 1-month plan</span> · usual ' + inr(P.whatsapp) + ' · <b>' + inr(P.whatsappCheckout * m) + '</b>'
         : inr(P.whatsapp) + '/month × ' + months(m) + ' = <b>' + inr(P.whatsapp * m) + '</b>');
     setCalc('dialer', inr(P.autoDialer) + '/month × ' + months(m) + ' = <b>' + inr(P.autoDialer * m) + '</b>');
     var paid = Math.max(0, S.crmIntQty - c.crmFree);
@@ -1378,7 +1380,7 @@ body.present .present-x:hover{opacity:1}
     if (sel.wa || c.waFree) {
       var waWorth = inr(P.whatsapp * c.m);
       cards.push({ t: c.waOffer ? 'WhatsApp Marketing Suite' : 'WhatsApp Business API',
-        p: c.waFree ? 'Free · ' + months(c.m) : (c.waOffer ? '₹497/month · checkout offer' : '₹997/month'),
+        p: c.waFree ? 'Free · ' + months(c.m) : (c.waOffer ? '₹497 · 1-month plan offer' : '₹997/month'),
         d: 'Your whole WhatsApp on the official API, with campaigns and a shared team inbox.',
         f: ['Keep your current WhatsApp number, or take a fresh one', 'Broadcast, scheduled and event-triggered campaigns',
           'Meta-approved templates with delivered, read and reply counts', 'Click-to-WhatsApp ads land straight in your chats',

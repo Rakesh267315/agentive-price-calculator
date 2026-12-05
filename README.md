@@ -12,6 +12,7 @@ Quote calculator for the Agentive sales team. Pick the products and how long the
 - **Download PDF** makes a one-page A4 quote: the items and totals, what is free, "What's included" for each product, how you go live and the terms, spread evenly from top to bottom. A longer quote shows fewer features per product so it still fits on one page; a very long one leaves out the feature cards and go-live steps and uses slightly smaller type. Prices, notes and terms are always kept. On a phone, Share PDF sends it straight to WhatsApp.
 - **Send as text** opens WhatsApp with the quote typed out.
 - **Discount:** pick 5–20% or a flat ₹ amount, or type your own. It is one time, on this bill only. Discount and GST are rounded to whole rupees on each bill, as on the agentive.co.in checkout, so a 10% discount gives the same total as the website's 10% coupon.
+- **WhatsApp Business API** is ₹997/month. Only with the Business Phone 1 Month plan is it ₹497 for that first month, as an offer; with Quarterly and Half-Yearly it stays ₹997/month. It is free with the Yearly plan and with Phone + CRM.
 - On a phone, use the browser's **Add to Home Screen** to keep it like an app.
 
 ## Updating prices
