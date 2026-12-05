@@ -188,7 +188,7 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .q-tag{font-size:11.5px;line-height:1.3;color:var(--muted-2);margin-top:3px}
 .q-meta{text-align:right;flex:none}
 .q-kicker{font:600 11px/1 var(--head);letter-spacing:.2em;text-transform:uppercase;color:var(--blue)}
-.q-no{font:600 13px/1.2 var(--head);color:var(--ink-2);margin-top:7px}
+.q-no{font:600 12px/1.2 var(--head);letter-spacing:-.02em;color:var(--ink-2);margin-top:7px}
 .q-date{font-size:12px;line-height:1.3;color:var(--muted-2);margin-top:2px}
 .q-for{display:flex;gap:10px;margin-top:16px;padding:11px 14px;background:#fff;border:1px solid var(--blue-100);border-radius:12px}
 .q-for>div{flex:1;min-width:0}
@@ -798,7 +798,7 @@ body.present .present-x:hover{opacity:1}
   };
   var CONTACT = { phone: '80056 80053', web: 'agentive.co.in', hours: 'Mon–Sat, 10am–7pm' };
   var KEY = 'agentive-price-calc-v1';
-  var BUILD = 'b20261205a'; // change with every release, so open copies of the page reload themselves
+  var BUILD = 'b20261205b'; // change with every release, so open copies of the page reload themselves
 
   var DEFAULTS = {
     sel: { phone: true, crm: false, aiVoice: false, chat: false, wa: false, broadcast: false, sms: false, dialer: false, crmInt: false, pitch: false },
@@ -818,13 +818,40 @@ body.present .present-x:hover{opacity:1}
 
   var S = load();
   var today = new Date();
-  var quoteNo = makeQuoteNo();
+  var quoteNo = '';   // set by syncQuoteNo() in update()
   var calc = null;
 
-  function makeQuoteNo() {
-    var d = new Date();
-    var p = function (n) { return String(n).padStart(2, '0'); };
-    return 'AGV-' + String(d.getFullYear()).slice(2) + p(d.getMonth() + 1) + p(d.getDate()) + '-' + p(d.getHours()) + p(d.getMinutes());
+  /* ---------- quote number ----------
+     Every quote gets its own number, AGV-YYMMDD-HHMMSS, from the second it was started.
+     While a quote is being made its number stays, so its image, PDF and WhatsApp text match.
+     Once the quote has gone out (image or PDF made, text sent, screenshot view, or the rep
+     switched to another app or tab), the next change makes it a new quote with a new number.
+     Opening the page, New quote and a new day always give a new number. The device keeps the
+     time of its newest number, so two tabs or two visits never give the same one. */
+  var LASTNO_KEY = 'agentive-quote-no-last';
+  var Q = { no: '', day: '', sig: '', out: false, last: 0 }; // sig: the quote as it went out
+  function newQuoteNo() {
+    var last = Q.last;
+    try { last = Math.max(last, Number(localStorage.getItem(LASTNO_KEY)) || 0); } catch (e) {}
+    var now = Date.now(), t = Math.max(now, last + 1000);
+    if (t - now > 6e5) t = now; // the clock was put back: follow the clock again
+    t = Math.floor(t / 1000) * 1000;
+    try { localStorage.setItem(LASTNO_KEY, String(t)); } catch (e) {}
+    var d = new Date(t), p = function (n) { return String(n).padStart(2, '0'); };
+    Q = {
+      no: 'AGV-' + String(d.getFullYear()).slice(2) + p(d.getMonth() + 1) + p(d.getDate()) + '-' + p(d.getHours()) + p(d.getMinutes()) + p(d.getSeconds()),
+      day: today.toDateString(), sig: '', out: false, last: t
+    };
+    quoteNo = Q.no;
+  }
+  function syncQuoteNo() {
+    if (!Q.no || Q.day !== today.toDateString() || (Q.out && Q.sig !== JSON.stringify(S))) newQuoteNo();
+    quoteNo = Q.no;
+  }
+  function quoteOut() {
+    if (!Q.no || Q.out) return;
+    Q.out = true;
+    Q.sig = JSON.stringify(S);
   }
   function load() {
     try {
@@ -1171,13 +1198,11 @@ body.present .present-x:hover{opacity:1}
     $('#quote').innerHTML = h;
   }
 
-  /* A tab left open on a phone must not show yesterday's date or quote number. */
+  /* A tab left open on a phone must not show yesterday's date or quote number
+     (syncQuoteNo gives a new day a new number). */
   function refreshDate() {
     var now = new Date();
-    if (now.toDateString() !== today.toDateString()) {
-      today = now;
-      quoteNo = makeQuoteNo();
-    }
+    if (now.toDateString() !== today.toDateString()) today = now;
   }
 
   /* Nor may it keep making quotes from an old copy of this page. When the page comes back
@@ -1209,6 +1234,7 @@ body.present .present-x:hover{opacity:1}
   function update() {
     refreshDate();
     sanitize();
+    syncQuoteNo();
     calc = compute();
     save();
     syncUI(calc);
@@ -1705,6 +1731,7 @@ body.present .present-x:hover{opacity:1}
   function openSheet(kind) {
     update();
     if (!calc || !calc.items.length) { toast('Pick a product first'); return; }
+    quoteOut();
     sheetKind = kind === 'pdf' ? 'pdf' : 'image';
     var pdf = sheetKind === 'pdf';
     var sheet = $('#sheet'), body = $('#sheetBody'), img = $('#sheetImg'), cap = $('#sheetCap');
@@ -1835,7 +1862,7 @@ body.present .present-x:hover{opacity:1}
   function present(on) {
     document.body.classList.toggle('present', on);
     window.scrollTo(0, 0);
-    if (on) toast('Take your screenshot now. Tap × to go back.', 2200);
+    if (on) { quoteOut(); toast('Take your screenshot now. Tap × to go back.', 2200); }
   }
   $('#presentBtn').addEventListener('click', function () { present(true); });
   $('#presentX').addEventListener('click', function () { present(false); });
@@ -1855,17 +1882,20 @@ body.present .present-x:hover{opacity:1}
     S = clone(DEFAULTS);
     S.rep = rep;
     today = new Date();
-    quoteNo = makeQuoteNo();
+    newQuoteNo();
     update();
     window.scrollTo({ top: 0, behavior: 'smooth' });
     toast('New quote started');
   });
 
-  document.addEventListener('visibilitychange', function () { if (!document.hidden) update(); });
+  // Leaving the page (to WhatsApp, say) may be to send a screenshot of the quote, so
+  // its number counts as used and the next change gets a new one.
+  document.addEventListener('visibilitychange', function () { if (document.hidden) quoteOut(); else update(); });
+  window.addEventListener('blur', quoteOut);
   window.addEventListener('pageshow', function (e) { if (e.persisted) update(); });
   window.addEventListener('focus', function () { update(); });
   // Runs before the link opens, so the WhatsApp text carries today's date.
-  $('#waBtn').addEventListener('click', function () { update(); });
+  $('#waBtn').addEventListener('click', function () { update(); quoteOut(); });
 
   update();
   getDownloads().then(function (ns) { downloadsNs = ns; });
