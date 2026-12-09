@@ -13,6 +13,8 @@ Quote calculator for the Agentive sales team. Pick the products and how long the
 - **Send as text** opens WhatsApp with the quote typed out.
 - **Discount:** pick 5–20% or a flat ₹ amount, or type your own. It is one time, on this bill only. Discount and GST are rounded to whole rupees on each bill, as on the agentive.co.in checkout, so a 10% discount gives the same total as the website's 10% coupon.
 - **Quote number:** every quote gets its own number, like AGV-261205-115907 (the date, then the time to the second). The image, PDF and text of one quote share it. Change anything after sharing, or tap **New quote**, and it becomes a new quote with a new number.
+- **Extra users and numbers for fewer months:** once you add extra users or numbers, pick under each how many months they are for, from 1 month up to the plan's term. The quote shows it, like "Extra user × 7 (3 months)".
+- **Extras only:** for a client who already has a plan. Pick their plan (Business Phone or Phone + CRM), then **Extras only** in step 3. Only the extra users and numbers go on the quote, each for 1 to 12 months, without the plan, its free benefits or the go-live steps.
 - **WhatsApp Business API** is ₹997/month. Only with the Business Phone 1 Month plan is it ₹497 for that first month, as an offer; with Quarterly and Half-Yearly it stays ₹997/month. It is free with the Yearly plan and with Phone + CRM.
 - On a phone, use the browser's **Add to Home Screen** to keep it like an app.
 
