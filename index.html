@@ -138,6 +138,9 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .step input:focus{background:var(--blue-50)}
 .step input::-webkit-outer-spin-button,.step input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
 .step.wide input{width:76px}
+.row.sub{border-top:0;margin-top:8px;padding-top:0}
+.msel{flex:none;width:134px;height:40px;border:1px solid var(--line);border-radius:12px;padding:0 32px 0 12px;font:600 14px/1 var(--head);color:var(--ink);-webkit-appearance:none;appearance:none;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23155dfc' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") right 12px center/14px no-repeat;outline:none;cursor:pointer;transition:border-color .15s,box-shadow .15s}
+.msel:focus{border-color:var(--blue);box-shadow:0 0 0 3px rgba(21,93,252,.15)}
 .opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
 .opts.four{grid-template-columns:repeat(4,minmax(0,1fr))}
 .opts button{position:relative;display:flex;flex-direction:column;gap:2px;text-align:left;border:1px solid var(--line);border-radius:12px;padding:10px 12px;background:#fff;transition:border-color .15s,background-color .15s,box-shadow .15s}
@@ -574,9 +577,17 @@ body.present .present-x:hover{opacity:1}
           <div class="row-l"><b>Extra users</b><span id="euPrice">₹349 per user / month</span></div>
           <div class="step" data-key="extraUsers" data-min="0" data-max="47"><button type="button" data-d="-1" aria-label="One less user">−</button><input type="number" inputmode="numeric" id="f-extraUsers" data-key="extraUsers" aria-label="Extra users"><button type="button" data-d="1" aria-label="One more user">+</button></div>
         </div>
+        <div class="row sub" id="euMonthsRow" hidden>
+          <div class="row-l"><b>Extra users for</b><span class="calc" data-calc="euMonths"></span></div>
+          <select class="msel" id="f-euMonths" data-key="euMonths" aria-label="Months for extra users"></select>
+        </div>
         <div class="row">
           <div class="row-l"><b>Extra virtual numbers</b><span>₹450 per number / month</span></div>
           <div class="step" data-key="extraNumbers" data-min="0" data-max="49"><button type="button" data-d="-1" aria-label="One less number">−</button><input type="number" inputmode="numeric" id="f-extraNumbers" data-key="extraNumbers" aria-label="Extra virtual numbers"><button type="button" data-d="1" aria-label="One more number">+</button></div>
+        </div>
+        <div class="row sub" id="enMonthsRow" hidden>
+          <div class="row-l"><b>Extra numbers for</b><span class="calc" data-calc="enMonths"></span></div>
+          <select class="msel" id="f-enMonths" data-key="enMonths" aria-label="Months for extra virtual numbers"></select>
         </div>
       </div>
 
@@ -798,12 +809,13 @@ body.present .present-x:hover{opacity:1}
   };
   var CONTACT = { phone: '80056 80053', web: 'agentive.co.in', hours: 'Mon–Sat, 10am–7pm' };
   var KEY = 'agentive-price-calc-v1';
-  var BUILD = 'b20261205b'; // change with every release, so open copies of the page reload themselves
+  var BUILD = 'b20261209'; // change with every release, so open copies of the page reload themselves
 
   var DEFAULTS = {
     sel: { phone: true, crm: false, aiVoice: false, chat: false, wa: false, broadcast: false, sms: false, dialer: false, crmInt: false, pitch: false },
     cycle: 'm1',
     extraUsers: 0, extraNumbers: 0,
+    euMonths: 0, enMonths: 0, // months for extra users / numbers; 0 = the plan's full term
     aiVoiceTier: 'starter', aiVoiceQty: 1,
     bcTier: 'blast', bcQty: 1,
     smsQty: 1, chatAmt: 5000, crmIntQty: 1, pitchMin: 100,
@@ -902,6 +914,12 @@ body.present .present-x:hover{opacity:1}
     ['extraUsers', 'extraNumbers', 'pitchMin'].forEach(function (k) { S[k] = Math.max(0, Math.round(Number(S[k]) || 0)); });
     S.extraUsers = Math.min(P.maxExtraUsers, S.extraUsers);
     S.extraNumbers = Math.min(P.maxExtraNumbers, S.extraNumbers);
+    // Extra users and numbers can be taken for fewer months than the plan. 0 means the full term,
+    // so a changed duration never leaves a hidden shorter term behind.
+    ['euMonths', 'enMonths'].forEach(function (k) {
+      var v = Math.max(0, Math.round(Number(S[k]) || 0));
+      S[k] = v >= P.cycles[S.cycle].months ? 0 : v;
+    });
     ['aiVoiceQty', 'bcQty', 'smsQty', 'crmIntQty'].forEach(function (k) { S[k] = Math.max(1, Math.round(Number(S[k]) || 1)); });
     ['client', 'clientPhone', 'rep', 'discLabel'].forEach(function (k) { if (typeof S[k] !== 'string') S[k] = ''; });
   }
@@ -922,11 +940,12 @@ body.present .present-x:hover{opacity:1}
       var calling = S.cycle === 'q' ? 'outgoing 2 hrs/day, incoming unlimited' : 'unlimited calling';
       var period = S.cycle === 'm1' ? '1st month' : cyc.label;
       items.push({ name: pl.name + ', ' + period + ' (' + pl.users + ' users)', d1: inr(pl.monthly) + '/month × ' + months(m) + ' · ' + cyc.days + ' days', d2: '1 number · ' + calling, amt: pl.monthly * m, bill: 'plan' });
+      var euM = S.euMonths || m, enM = S.enMonths || m;
       if (S.extraUsers > 0) {
-        items.push({ name: 'Extra user × ' + S.extraUsers + ' (' + months(m) + ')', d1: inr(pl.extraUser) + ' per user / month', amt: S.extraUsers * pl.extraUser * m, bill: 'plan' });
+        items.push({ name: 'Extra user × ' + S.extraUsers + ' (' + months(euM) + ')', d1: inr(pl.extraUser) + ' per user / month' + (euM < m ? ' × ' + months(euM) : ''), amt: S.extraUsers * pl.extraUser * euM, bill: 'plan' });
       }
       if (S.extraNumbers > 0) {
-        items.push({ name: 'Extra virtual number × ' + S.extraNumbers + ' (' + months(m) + ')', d1: inr(P.extraNumber) + ' per number / month', amt: S.extraNumbers * P.extraNumber * m, bill: 'plan' });
+        items.push({ name: 'Extra virtual number × ' + S.extraNumbers + ' (' + months(enM) + ')', d1: inr(P.extraNumber) + ' per number / month' + (enM < m ? ' × ' + months(enM) : ''), amt: S.extraNumbers * P.extraNumber * enM, bill: 'plan' });
       }
       perks.push({ t: 'Onboarding + 1:1 expert setup, one time', w: P.onboardingWorth });
       // Standard prices only: never per-user figures worked out after a discount.
@@ -1066,6 +1085,23 @@ body.present .present-x:hover{opacity:1}
         : ['Everything in Business Phone', 'Built-in CRM · 10,000 leads', 'WhatsApp Business API', 'Multi-level IVR', 'Live call listening', calling];
       $('#planFeat').innerHTML = feats.map(function (f) { return '<li>' + esc(f) + '</li>'; }).join('');
     }
+
+    // "For how many months" pickers under extra users and extra numbers
+    [['eu', 'extraUsers', c.plan ? P.plans[c.plan].extraUser : 0, 'user'], ['en', 'extraNumbers', P.extraNumber, 'number']].forEach(function (x) {
+      var row = $('#' + x[0] + 'MonthsRow'), sel = $('#f-' + x[0] + 'Months'), n = S[x[1]];
+      var show = !!c.plan && n > 0 && c.m > 1;
+      row.hidden = !show;
+      if (!show) return;
+      if (sel.dataset.sig !== String(c.m)) {
+        var o = '';
+        for (var i = 1; i < c.m; i++) o += '<option value="' + i + '">' + months(i) + '</option>';
+        sel.innerHTML = o + '<option value="0">' + months(c.m) + '</option>';
+        sel.dataset.sig = String(c.m);
+      }
+      sel.value = String(S[x[0] + 'Months']); // also when focused: new options would otherwise show "1 month"
+      var mm = S[x[0] + 'Months'] || c.m;
+      setCalc(x[0] + 'Months', (mm < c.m ? 'Plan is ' + months(c.m) + ' · ' : 'Full plan · ') + n + ' × ' + inr(x[2]) + ' × ' + mm + ' = <b>' + inr(n * x[2] * mm) + '</b>');
+    });
 
     var ch = $('#discChips');
     if (ch.dataset.sig !== S.discType) {
