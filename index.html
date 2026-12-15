@@ -592,7 +592,7 @@ body.present .present-x:hover{opacity:1}
         </div>
         <div class="row">
           <div class="row-l"><b>Extra virtual numbers</b><span>₹450 per number / month</span></div>
-          <div class="step" data-key="extraNumbers" data-min="0" data-max="49"><button type="button" data-d="-1" aria-label="One less number">−</button><input type="number" inputmode="numeric" id="f-extraNumbers" data-key="extraNumbers" aria-label="Extra virtual numbers"><button type="button" data-d="1" aria-label="One more number">+</button></div>
+          <div class="step" data-key="extraNumbers" data-min="0" data-max="200"><button type="button" data-d="-1" aria-label="One less number">−</button><input type="number" inputmode="numeric" id="f-extraNumbers" data-key="extraNumbers" aria-label="Extra virtual numbers"><button type="button" data-d="1" aria-label="One more number">+</button></div>
         </div>
         <div class="row sub" id="enMonthsRow" hidden>
           <div class="row-l"><b>Extra numbers for</b><span class="calc" data-calc="enMonths"></span></div>
@@ -797,8 +797,8 @@ body.present .present-x:hover{opacity:1}
       crm:   { name: 'All-in-One Phone + CRM Plan', monthly: 1999, users: 3, extraUser: 549 }
     },
     extraNumber: 450,
-    maxExtraUsers: 200,    // extra users can go up to 200; numbers stay at 50 in all
-    maxExtraNumbers: 49,
+    maxExtraUsers: 200,    // extra users can go up to 200
+    maxExtraNumbers: 200,  // extra virtual numbers can go up to 200
     whatsapp: 997,         // add-on price on its own
     whatsappCheckout: 497, // bump offer, only with the Business Phone 1 Month plan
     autoDialer: 1497,
