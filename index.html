@@ -14,7 +14,7 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" id="fontCss" media="print" onload="this.media='all'">
 <style>
 :root{
   --blue:#155dfc;--blue-700:#1447e6;--blue-800:#193cb8;--blue-900:#1c398e;
@@ -172,6 +172,7 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .field select{-webkit-appearance:none;appearance:none;padding-right:34px;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23737373' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") right 12px center/14px no-repeat}
 .field input:focus,.field select:focus{border-color:var(--blue);box-shadow:0 0 0 3px rgba(21,93,252,.15)}
 .inp-wrap{position:relative}
+.inp-wrap input{font:15px/1.5 var(--body);color:var(--text)}
 .inp-wrap .affix{position:absolute;top:50%;left:13px;transform:translateY(-50%);font:600 14px/1 var(--head);color:var(--muted-2);pointer-events:none}
 .inp-wrap input{padding-left:30px}
 .inp-wrap.pct .affix{left:auto;right:13px}
@@ -408,8 +409,17 @@ body.present .present-x:hover{opacity:1}
   .sheet-actions .btn{flex:none;width:100%}
   .sheet-hint{padding-bottom:calc(14px + env(safe-area-inset-bottom))}
 }
+/* Phones and tablets: iPhones zoom the page into any field under 16px, and controls need finger room */
+@media (pointer:coarse),(max-width:560px){
+  .field input,.field select,.step input,.msel{font-size:16px}
+  .pill-btn,.seg2 button,.chips button{min-height:44px}
+  .step button,.step input,.msel{height:44px}
+  .step button,.x{width:44px}
+  .x{height:44px}
+}
 @media (max-width:380px){
   .top-tag{display:none}
+  .mbar-t b.long{font-size:16px} /* a total in lakhs must not run into the buttons */
 }
 @media (prefers-reduced-motion:reduce){
   *{transition:none!important}
@@ -705,7 +715,7 @@ body.present .present-x:hover{opacity:1}
       </div>
     </section>
 
-    <p class="src-note">Prices as listed on <a href="https://agentive.co.in/business-phone#plans" target="_blank" rel="noopener">agentive.co.in</a>, checked 1 Dec 2026. All prices exclude GST.</p>
+    <p class="src-note">Prices as listed on <a href="https://agentive.co.in/business-phone#plans" target="_blank" rel="noopener">agentive.co.in</a>, checked 24 Dec 2026. All prices exclude GST.</p>
   </div>
 
   <aside class="side" aria-label="Quote preview">
@@ -780,7 +790,7 @@ body.present .present-x:hover{opacity:1}
   'use strict';
 
   /* =====================================================================
-     PRICES: from agentive.co.in, checked 1 Dec 2026. All exclude GST.
+     PRICES: from agentive.co.in, checked 24 Dec 2026. All exclude GST.
      When a price changes on the website, change it here.
      ===================================================================== */
   var P = {
@@ -818,7 +828,7 @@ body.present .present-x:hover{opacity:1}
   };
   var CONTACT = { phone: '80056 80053', web: 'agentive.co.in', hours: 'Mon–Sat, 10am–7pm' };
   var KEY = 'agentive-price-calc-v1';
-  var BUILD = 'b20261209a'; // change with every release, so open copies of the page reload themselves
+  var BUILD = 'b20261224'; // change with every release, so open copies of the page reload themselves
 
   var DEFAULTS = {
     sel: { phone: true, crm: false, aiVoice: false, chat: false, wa: false, broadcast: false, sms: false, dialer: false, crmInt: false, pitch: false },
@@ -1194,6 +1204,7 @@ body.present .present-x:hover{opacity:1}
     setCalc('pitch', num(S.pitchMin) + ' min × ' + inr(P.pitchPerMin) + ' = <b>' + inr(S.pitchMin * P.pitchPerMin) + '</b>');
 
     $('#mTotal').textContent = inr(c.total);
+    $('#mTotal').classList.toggle('long', c.total >= 1e5);
     $('#mGst').textContent = S.gst ? 'incl. 18% GST' : '+ GST';
     $$('.needs-items').forEach(function (b) {
       if (b.tagName === 'A') {
@@ -1395,26 +1406,70 @@ body.present .present-x:hover{opacity:1}
   }
 
   /* ---------- image ---------- */
-  var h2cPromise = null;
-  function loadH2C() {
-    if (window.html2canvas) return Promise.resolve(window.html2canvas);
-    if (!h2cPromise) {
-      h2cPromise = new Promise(function (resolve, reject) {
+  // Loads a tool from the CDN once. A failed or stuck download is dropped, so the next tap tries again.
+  var libs = {};
+  function loadLib(src, get) {
+    if (get()) return Promise.resolve(get());
+    if (!libs[src]) {
+      libs[src] = new Promise(function (resolve, reject) {
         var s = document.createElement('script');
-        s.src = 'https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js';
+        var fail = function () { clearTimeout(timer); delete libs[src]; s.remove(); reject(new Error('load')); };
+        var timer = setTimeout(fail, 30000);
+        s.src = src;
         s.async = true;
-        s.onload = function () { window.html2canvas ? resolve(window.html2canvas) : reject(new Error('load')); };
-        s.onerror = function () { h2cPromise = null; s.remove(); reject(new Error('load')); };
+        s.onload = function () { if (!get()) { fail(); return; } clearTimeout(timer); resolve(get()); };
+        s.onerror = fail;
         document.head.appendChild(s);
       });
     }
-    return h2cPromise;
+    return libs[src];
+  }
+  function loadH2C() {
+    return loadLib('https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js', function () { return window.html2canvas; });
+  }
+  function loadJsPDF() {
+    return loadLib('https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js', function () { return window.jspdf && window.jspdf.jsPDF; });
+  }
+  // The font stylesheet loads without holding up the page, so wait for it (4 seconds at most) before drawing a quote.
+  function fontsReady() {
+    var css = $('#fontCss');
+    var sheetIn = !css || css.media === 'all' ? Promise.resolve() : new Promise(function (resolve) {
+      css.addEventListener('load', resolve);
+      css.addEventListener('error', resolve);
+      setTimeout(resolve, 4000);
+    });
+    return sheetIn.then(function () {
+      if (!document.fonts || !document.fonts.ready) return;
+      void document.body.offsetWidth; // the new fonts start loading at the next layout
+      return document.fonts.ready.catch(function () {});
+    });
   }
 
-  function makeBlob() {
+  /* A finished image or PDF is kept while the quote stays the same, so sharing it again is instant.
+     The key is the whole quote; a file is only ever drawn from the quote it was asked for. */
+  var made = {}, pdfQueue = Promise.resolve();
+  function quoteKey() { return quoteNo + '|' + today.toDateString() + '|' + JSON.stringify(S); }
+  function getFile(kind) {
+    var key = quoteKey();
+    if (made[kind] && made[kind].key === key) return made[kind].job;
+    var job;
+    if (kind === 'pdf') {
+      // One at a time: PDFs share the offscreen stage
+      job = pdfQueue.then(function () { return makePdf(key); });
+      pdfQueue = job.catch(function () {});
+    } else {
+      job = makeBlob(key).then(function (blob) { return { blob: blob }; });
+    }
+    var entry = made[kind] = { key: key, job: job };
+    job.catch(function () { if (made[kind] === entry) made[kind] = null; });
+    return job;
+  }
+  function checkKey(key) { if (key !== quoteKey()) throw new Error('stale'); }
+
+  function makeBlob(key) {
     return loadH2C().then(function (h2c) {
-      var fontsReady = (document.fonts && document.fonts.ready) ? document.fonts.ready.catch(function () {}) : Promise.resolve();
-      return fontsReady.then(function () {
+      return fontsReady().then(function () {
+        checkKey(key);
         return h2c($('#quoteShell'), {
           scale: 3,
           backgroundColor: '#f1f5f9',
@@ -1703,21 +1758,6 @@ body.present .present-x:hover{opacity:1}
     return [pg];
   }
 
-  var pdfLibPromise = null;
-  function loadJsPDF() {
-    if (window.jspdf && window.jspdf.jsPDF) return Promise.resolve(window.jspdf.jsPDF);
-    if (!pdfLibPromise) {
-      pdfLibPromise = new Promise(function (resolve, reject) {
-        var s = document.createElement('script');
-        s.src = 'https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js';
-        s.async = true;
-        s.onload = function () { (window.jspdf && window.jspdf.jsPDF) ? resolve(window.jspdf.jsPDF) : reject(new Error('load')); };
-        s.onerror = function () { pdfLibPromise = null; s.remove(); reject(new Error('load')); };
-        document.head.appendChild(s);
-      });
-    }
-    return pdfLibPromise;
-  }
   function renderPdfPage(h2c, pg) {
     return h2c(pg, {
       scale: 2, backgroundColor: '#ffffff', logging: false, useCORS: true, scrollX: 0, scrollY: 0, windowWidth: 900,
@@ -1733,11 +1773,11 @@ body.present .present-x:hover{opacity:1}
       }
     });
   }
-  function makePdf() {
+  function makePdf(key) {
     return Promise.all([loadH2C(), loadJsPDF()]).then(function (libs) {
       var h2c = libs[0], JsPDF = libs[1];
-      var fontsReady = (document.fonts && document.fonts.ready) ? document.fonts.ready.catch(function () {}) : Promise.resolve();
-      return fontsReady.then(function () {
+      return fontsReady().then(function () {
+        checkKey(key);
         var stage = $('#pdfStage');
         var pages = buildPdfPages(calc, stage);
         var doc = new JsPDF({ orientation: 'portrait', unit: 'mm', format: 'a4', compress: true });
@@ -1822,10 +1862,12 @@ body.present .present-x:hover{opacity:1}
     $('#sheetHint').textContent = hint;
   }
 
+  var sheetJob = 0, sheetFrom = null; // sheetJob: only the newest request may fill or close the sheet
   function openSheet(kind) {
     update();
     if (!calc || !calc.items.length) { toast('Pick a product first'); return; }
     quoteOut();
+    var id = ++sheetJob;
     sheetKind = kind === 'pdf' ? 'pdf' : 'image';
     var pdf = sheetKind === 'pdf';
     var sheet = $('#sheet'), body = $('#sheetBody'), img = $('#sheetImg'), cap = $('#sheetCap');
@@ -1836,15 +1878,16 @@ body.present .present-x:hover{opacity:1}
     setSheetButtons(false);
     sheet.hidden = false;
     document.body.classList.add('noscroll');
+    sheetFrom = document.activeElement;
+    $('#sheetX').focus({ preventScroll: true });
 
     getDownloads().then(function (ns) {
       downloadsNs = ns;
       if (!sheet.hidden) setSheetButtons(!!sheetBlob);
     });
 
-    var job = pdf ? makePdf() : makeBlob().then(function (blob) { return { blob: blob }; });
-    job.then(function (out) {
-      if (sheet.hidden || sheetKind !== (pdf ? 'pdf' : 'image')) return;
+    getFile(sheetKind).then(function (out) {
+      if (id !== sheetJob) return;
       var blob = out.blob;
       sheetBlob = blob;
       if (sheetUrl) URL.revokeObjectURL(sheetUrl);
@@ -1867,6 +1910,7 @@ body.present .present-x:hover{opacity:1}
       body.classList.add('ready');
       setSheetButtons(true);
     }).catch(function (err) {
+      if (id !== sheetJob) return;
       if (window.console) console.error(err);
       closeSheet();
       toast(err && err.message === 'load'
@@ -1874,7 +1918,21 @@ body.present .present-x:hover{opacity:1}
         : (pdf ? 'Could not make the PDF here. Use Share quote image instead.' : 'Could not make the image here. Use Screenshot view instead.'), 4200);
     });
   }
-  function closeSheet() { $('#sheet').hidden = true; document.body.classList.remove('noscroll'); }
+  function closeSheet() {
+    sheetJob++;
+    $('#sheet').hidden = true;
+    document.body.classList.remove('noscroll');
+    if (sheetFrom && sheetFrom.focus) sheetFrom.focus({ preventScroll: true });
+    sheetFrom = null;
+  }
+  // Tab stays inside the open sheet
+  $('#sheet').addEventListener('keydown', function (e) {
+    if (e.key !== 'Tab') return;
+    var f = $$('button', this).filter(function (b) { return !b.hidden && !b.disabled; });
+    var first = f[0], last = f[f.length - 1], at = document.activeElement;
+    if (e.shiftKey && at === first) { e.preventDefault(); last.focus(); }
+    else if (!e.shiftKey && at === last) { e.preventDefault(); first.focus(); }
+  });
 
   $('#doShare').addEventListener('click', function () {
     if (!sheetBlob) return;
@@ -1994,7 +2052,11 @@ body.present .present-x:hover{opacity:1}
 
   update();
   getDownloads().then(function (ns) { downloadsNs = ns; });
-  (window.requestIdleCallback || function (fn) { setTimeout(fn, 1500); })(function () { loadH2C().catch(function () {}); });
+  (window.requestIdleCallback || function (fn) { setTimeout(fn, 1500); })(function () {
+    // Get both tools ready ahead of the first tap; on Data Saver the PDF tool waits until it is needed.
+    var saver = navigator.connection && navigator.connection.saveData;
+    loadH2C().then(function () { return saver ? null : loadJsPDF(); }).catch(function () {});
+  });
 })();
 </script>
 </body>
