@@ -387,6 +387,10 @@ body.present .present-x:hover{opacity:1}
   .mbar .btn{height:44px;padding:0 14px;font-size:14px}
   #toast{bottom:calc(92px + env(safe-area-inset-bottom,0px))}
 }
+/* Narrow tiles: the label on top must stay on one line, or it covers the tile's name */
+@media (min-width:1001px) and (max-width:1180px){
+  .cycles{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:16px}
+}
 @media (max-width:720px){
   .tiles{grid-template-columns:repeat(2,minmax(0,1fr))}
   .cycles{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:16px}
@@ -420,6 +424,18 @@ body.present .present-x:hover{opacity:1}
 @media (max-width:380px){
   .top-tag{display:none}
   .mbar-t b.long{font-size:16px} /* a total in lakhs must not run into the buttons */
+  .mbar-t b.crore{font-size:14px}
+  .q-gv.crore{font-size:22px}
+}
+/* Small phones: nothing may be wider than the screen or its margins */
+@media (max-width:374px){
+  .cyc-badge{right:6px;padding:5px 6px;letter-spacing:.1px}
+  .btn-row .btn{padding:0 10px;gap:6px;font-size:14px}
+}
+@media (max-width:345px){
+  .btn-row{grid-template-columns:minmax(0,1fr)}
+  .mbar{gap:8px}
+  .mbar .btn{padding:0 10px;font-size:13px}
 }
 @media (prefers-reduced-motion:reduce){
   *{transition:none!important}
@@ -541,7 +557,7 @@ body.present .present-x:hover{opacity:1}
     <section class="card" aria-labelledby="h-duration">
       <div class="sec-head">
         <span class="num">2</span>
-        <div><h2 id="h-duration">How long do they need it?</h2><p>Phone plans and monthly add-ons are billed for the whole period.</p></div>
+        <div><h2 id="h-duration">How long do they need it?</h2><p>Phone plans and monthly add-ons are billed for the whole period. Yearly can run up to <span id="maxYears">10</span> years.</p></div>
       </div>
       <div class="cycles">
         <button type="button" class="cyc c-m1" data-cycle="m1" aria-pressed="false">
@@ -571,6 +587,10 @@ body.present .present-x:hover{opacity:1}
           <span class="cyc-line in">↙ Unlimited incoming</span>
           <span class="cyc-price"></span>
         </button>
+      </div>
+      <div class="row" id="yearsRow" hidden>
+        <div class="row-l"><b>Number of years</b><span class="calc" data-calc="years"></span></div>
+        <select class="msel" id="f-years" data-key="years" aria-label="Number of years"></select>
       </div>
       <p class="hint">1 Month is for Business Phone only. *Quarterly outgoing is 2 hrs/day for the whole account, top-up ₹20/hr. Prepaid packs keep their own validity.</p>
     </section>
@@ -802,6 +822,7 @@ body.present .present-x:hover{opacity:1}
       h:  { label: 'Half-Yearly', days: 180, months: 6 },
       y:  { label: 'Yearly', days: 365, months: 12 }
     },
+    maxYears: 10,          // Yearly can be quoted for 1 to 10 years, at the same monthly price
     plans: {
       phone: { name: 'Business Phone Plan', monthly: 999, users: 3, extraUser: 349 },
       crm:   { name: 'All-in-One Phone + CRM Plan', monthly: 1999, users: 3, extraUser: 549 }
@@ -828,11 +849,12 @@ body.present .present-x:hover{opacity:1}
   };
   var CONTACT = { phone: '80056 80053', web: 'agentive.co.in', hours: 'Mon–Sat, 10am–7pm' };
   var KEY = 'agentive-price-calc-v1';
-  var BUILD = 'b20261224'; // change with every release, so open copies of the page reload themselves
+  var BUILD = 'b20261224a'; // change with every release, so open copies of the page reload themselves
 
   var DEFAULTS = {
     sel: { phone: true, crm: false, aiVoice: false, chat: false, wa: false, broadcast: false, sms: false, dialer: false, crmInt: false, pitch: false },
     cycle: 'm1',
+    years: 1, // with Yearly: for how many years
     extraUsers: 0, extraNumbers: 0,
     euMonths: 0, enMonths: 0, // months for extra users / numbers; 0 = the plan's full term
     planMode: 'new', // 'add' = Extras only: the client already has the plan
@@ -908,6 +930,15 @@ body.present .present-x:hover{opacity:1}
   function num(n) { return Math.round(n).toLocaleString('en-IN'); }
   function fmtDate(d) { return d.toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' }); }
   function months(m) { return m + ' month' + (m > 1 ? 's' : ''); }
+  // Terms over a year read as years: 60 is "5 years"
+  function span(m) { return m > 12 && m % 12 === 0 ? m / 12 + ' years' : months(m); }
+  // The duration as picked. Yearly for several years is the same monthly price for 12 months a year.
+  function cycleOf(k) {
+    var n = k === 'y' ? S.years : 1;
+    return n > 1 ? { label: n + ' Years', days: 365 * n, months: 12 * n } : P.cycles[k];
+  }
+  // "the Yearly plan" or "the 5-year plan"
+  function yearName(m) { return m > 12 ? m / 12 + '-year' : 'Yearly'; }
   function esc(s) {
     return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
       return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
@@ -924,6 +955,8 @@ body.present .present-x:hover{opacity:1}
     if (!P.cycles[S.cycle]) S.cycle = 'm1';
     if (S.sel.phone && S.sel.crm) S.sel.crm = false;
     if (S.sel.crm && S.cycle === 'm1') S.cycle = 'q';
+    // Only Yearly runs for several years. Any other duration sets it back to 1, so it never stays behind unseen.
+    S.years = S.cycle === 'y' ? Math.min(P.maxYears, Math.max(1, Math.round(Number(S.years) || 1))) : 1;
     if (!P.aiVoice[S.aiVoiceTier]) S.aiVoiceTier = 'starter';
     if (!P.broadcast[S.bcTier]) S.bcTier = 'blast';
     if (!P.chat[S.chatAmt]) S.chatAmt = 5000;
@@ -937,11 +970,12 @@ body.present .present-x:hover{opacity:1}
     // Extra users and numbers can be taken for fewer months than the plan. 0 means the full term,
     // so a changed duration never leaves a hidden shorter term behind.
     // With "Extras only" (the client already has the plan) they can run 1 to 12 months, whatever the duration.
+    // Over 12 months the choices are whole years.
     if (S.planMode !== 'add') S.planMode = 'new';
-    var cm = P.cycles[S.cycle].months, maxM = S.planMode === 'add' ? 12 : cm;
+    var cm = cycleOf(S.cycle).months, maxM = S.planMode === 'add' ? Math.max(12, cm) : cm;
     ['euMonths', 'enMonths'].forEach(function (k) {
       var v = Math.max(0, Math.round(Number(S[k]) || 0));
-      S[k] = v >= 1 && v <= maxM && v !== cm ? v : 0;
+      S[k] = v >= 1 && v <= maxM && v !== cm && (v <= 12 || v % 12 === 0) ? v : 0;
     });
     ['aiVoiceQty', 'bcQty', 'smsQty', 'crmIntQty'].forEach(function (k) { S[k] = Math.max(1, Math.round(Number(S[k]) || 1)); });
     ['client', 'clientPhone', 'rep', 'discLabel'].forEach(function (k) { if (typeof S[k] !== 'string') S[k] = ''; });
@@ -951,8 +985,9 @@ body.present .present-x:hover{opacity:1}
   function compute() {
     var sel = S.sel;
     var plan = sel.phone ? 'phone' : (sel.crm ? 'crm' : null);
-    var cyc = P.cycles[S.cycle];
+    var cyc = cycleOf(S.cycle);
     var m = cyc.months;
+    var long = m > 12, xm = long ? ' × ' + months(m) : ''; // over a year, every monthly price also shows its months
     var items = [], perks = [], notes = [];
     var summary = null;
 
@@ -965,13 +1000,13 @@ body.present .present-x:hover{opacity:1}
       var pl = P.plans[plan];
       var calling = S.cycle === 'q' ? 'outgoing 2 hrs/day, incoming unlimited' : 'unlimited calling';
       var period = S.cycle === 'm1' ? '1st month' : cyc.label;
-      if (!only) items.push({ name: pl.name + ', ' + period + ' (' + pl.users + ' users)', d1: inr(pl.monthly) + '/month × ' + months(m) + ' · ' + cyc.days + ' days', d2: '1 number · ' + calling, amt: pl.monthly * m, bill: 'plan', mo: m });
+      if (!only) items.push({ name: pl.name + ', ' + period + ' (' + pl.users + ' users)', d1: inr(pl.monthly) + '/month × ' + months(m) + (long ? '' : ' · ' + cyc.days + ' days'), d2: '1 number · ' + calling, amt: pl.monthly * m, bill: 'plan', mo: m });
       var onPlan = only ? 'Added to the current ' + pl.name : '';
       if (S.extraUsers > 0) {
-        items.push({ name: 'Extra user × ' + S.extraUsers + ' (' + months(euM) + ')', d1: inr(pl.extraUser) + ' per user / month' + (only || euM < m ? ' × ' + months(euM) : ''), d2: onPlan, amt: S.extraUsers * pl.extraUser * euM, bill: 'plan', mo: euM });
+        items.push({ name: 'Extra user × ' + S.extraUsers + ' (' + span(euM) + ')', d1: inr(pl.extraUser) + ' per user / month' + (only || long || euM < m ? ' × ' + months(euM) : ''), d2: onPlan, amt: S.extraUsers * pl.extraUser * euM, bill: 'plan', mo: euM });
       }
       if (S.extraNumbers > 0) {
-        items.push({ name: 'Extra virtual number × ' + S.extraNumbers + ' (' + months(enM) + ')', d1: inr(P.extraNumber) + ' per number / month' + (only || enM < m ? ' × ' + months(enM) : ''), d2: onPlan, amt: S.extraNumbers * P.extraNumber * enM, bill: 'plan', mo: enM });
+        items.push({ name: 'Extra virtual number × ' + S.extraNumbers + ' (' + span(enM) + ')', d1: inr(P.extraNumber) + ' per number / month' + (only || long || enM < m ? ' × ' + months(enM) : ''), d2: onPlan, amt: S.extraNumbers * P.extraNumber * enM, bill: 'plan', mo: enM });
       }
       if (!only) perks.push({ t: 'Onboarding + 1:1 expert setup, one time', w: P.onboardingWorth });
       // Standard prices only: never per-user figures worked out after a discount.
@@ -993,21 +1028,21 @@ body.present .present-x:hover{opacity:1}
     // WhatsApp at ₹497 is a bump offer with the Business Phone 1 Month plan only, on the same bill.
     // With every other term it is ₹997/month, bought on its own.
     var waOffer = !only && plan === 'phone' && S.cycle === 'm1';
-    if (waFree) { if (!only) perks.push({ t: 'WhatsApp Business API · ' + months(m), w: P.whatsapp * m }); } // Extras only: their plan already has it
+    if (waFree) { if (!only) perks.push({ t: 'WhatsApp Business API · ' + span(m), w: P.whatsapp * m }); } // Extras only: their plan already has it
     else if (sel.wa && waOffer) items.push({ name: 'WhatsApp Marketing Suite · ' + months(m), d1: inr(P.whatsappCheckout) + ' for the 1st month (usual ' + inr(P.whatsapp) + ')', d2: 'Offer with the 1-month plan · official API', amt: P.whatsappCheckout * m, bill: 'plan', mo: m });
-    else if (sel.wa) items.push({ name: 'WhatsApp Business API (' + months(m) + ')', d1: inr(P.whatsapp) + ' per month', d2: 'Official API · team inbox · campaigns', amt: P.whatsapp * m, bill: 'own', short: 'WhatsApp API on its own', mo: m });
+    else if (sel.wa) items.push({ name: 'WhatsApp Business API (' + span(m) + ')', d1: inr(P.whatsapp) + ' per month' + xm, d2: 'Official API · team inbox · campaigns', amt: P.whatsapp * m, bill: 'own', short: 'WhatsApp API on its own', mo: m });
 
-    if (sel.dialer) items.push({ name: 'Auto dialer (' + months(m) + ')', d1: inr(P.autoDialer) + ' per month · whole account', amt: P.autoDialer * m, bill: 'own', short: 'auto dialer', mo: m });
+    if (sel.dialer) items.push({ name: 'Auto dialer (' + span(m) + ')', d1: inr(P.autoDialer) + ' per month' + xm + ' · whole account', amt: P.autoDialer * m, bill: 'own', short: 'auto dialer', mo: m });
 
     var crmFree = (!only && plan === 'crm' && (S.cycle === 'h' || S.cycle === 'y')) ? 1 : 0;
     if (crmFree) {
       perks.push(S.cycle === 'y'
-        ? { t: 'Premium CRM integration · 12 months', w: P.premiumCrmYearlyWorth }
+        ? { t: 'Premium CRM integration · ' + span(m), w: P.premiumCrmYearlyWorth * m / 12 }
         : { t: 'CRM integration · 6 months', w: P.crmIntegration * 6 });
     }
     if (sel.crmInt) {
       var paid = Math.max(0, S.crmIntQty - crmFree);
-      if (paid > 0) items.push({ name: 'CRM integration × ' + paid + ' (' + months(m) + ')', d1: inr(P.crmIntegration) + ' per integration / month', d2: crmFree ? 'Plus 1 included free with your plan' : '', amt: paid * P.crmIntegration * m, bill: 'own', short: 'CRM integration', mo: m });
+      if (paid > 0) items.push({ name: 'CRM integration × ' + paid + ' (' + span(m) + ')', d1: inr(P.crmIntegration) + ' per integration / month' + xm, d2: crmFree ? 'Plus 1 included free with your plan' : '', amt: paid * P.crmIntegration * m, bill: 'own', short: 'CRM integration', mo: m });
     }
 
     if (sel.aiVoice) {
@@ -1074,10 +1109,10 @@ body.present .present-x:hover{opacity:1}
     if (discount > 0) notes.unshift('The discount is one time, on this bill only. Renewals are billed at standard prices.');
     // Duration on the quote: the plan's term; with Extras only, the extras' months when every monthly item agrees.
     var dur = null;
-    if (plan && !only) dur = { short: cyc.days + ' days', long: cyc.label + ' (' + cyc.days + ' days)' };
+    if (plan && !only) dur = long ? { short: span(m), long: span(m) + ' (' + months(m) + ')' } : { short: cyc.days + ' days', long: cyc.label + ' (' + cyc.days + ' days)' };
     else if (summary && summary.only) {
       var mos = items.filter(function (i) { return i.mo; }).map(function (i) { return i.mo; });
-      if (mos.every(function (x) { return x === mos[0]; })) dur = { short: months(mos[0]), long: months(mos[0]) };
+      if (mos.every(function (x) { return x === mos[0]; })) dur = { short: span(mos[0]), long: span(mos[0]) };
     }
     return { only: only, dur: dur, planName: plan ? P.plans[plan].name : '', plan: plan, cyc: cyc, m: m, items: items, perks: perks, notes: notes, subtotal: subtotal, discount: discount, taxable: taxable, gst: gst, total: total, freeWorth: freeWorth, summary: summary, waFree: waFree, waOffer: waOffer, crmFree: crmFree };
   }
@@ -1094,18 +1129,33 @@ body.present .present-x:hover{opacity:1}
     $('#waTilePrice').textContent = c.waFree ? (c.only ? 'Already in their plan' : 'Free with your plan') : (c.waOffer ? '₹497 offer with 1-month plan' : '₹997/mo');
 
     $$('.cyc[data-cycle]').forEach(function (b) {
-      var k = b.dataset.cycle, cy = P.cycles[k], dis = (k === 'm1' && c.plan === 'crm'), on = S.cycle === k;
+      var k = b.dataset.cycle, cy = cycleOf(k), dis = (k === 'm1' && c.plan === 'crm'), on = S.cycle === k;
       b.disabled = dis;
       b.classList.toggle('on', on);
       b.setAttribute('aria-pressed', String(on));
+      if (k === 'y') $('small', b).textContent = S.years > 1 ? span(cy.months) : cy.days + ' days';
       var pe = $('.cyc-price', b);
       if (c.plan && !c.only) {
         var pl = P.plans[c.plan];
         pe.innerHTML = dis ? '<em>Phone + CRM starts quarterly</em>' : '<b>' + inr(pl.monthly) + '</b><span>/month</span><em>Billed ' + inr(pl.monthly * cy.months) + ' + GST</em>';
       } else {
-        pe.innerHTML = dis ? '<em>Phone + CRM starts quarterly</em>' : '<em>' + months(cy.months) + (c.only ? ' for extras and add-ons' : ' of monthly add-ons') + '</em>';
+        pe.innerHTML = dis ? '<em>Phone + CRM starts quarterly</em>' : '<em>' + span(cy.months) + (c.only ? ' for extras and add-ons' : ' of monthly add-ons') + '</em>';
       }
     });
+
+    // "Number of years" under Yearly
+    var yr = $('#f-years');
+    if (!yr.dataset.max) {
+      var yo = '';
+      for (var y = 1; y <= P.maxYears; y++) yo += '<option value="' + y + '">' + y + ' year' + (y > 1 ? 's' : '') + '</option>';
+      yr.innerHTML = yo;
+      yr.dataset.max = $('#maxYears').textContent = P.maxYears;
+    }
+    yr.value = String(S.years);
+    $('#yearsRow').hidden = S.cycle !== 'y';
+    setCalc('years', c.plan && !c.only
+      ? inr(P.plans[c.plan].monthly) + '/month × ' + months(c.m) + ' = <b>' + inr(P.plans[c.plan].monthly * c.m) + '</b>'
+      : months(c.m) + (c.only ? ' for extras and add-ons' : ' of monthly add-ons'));
 
     var vis = { plan: !!c.plan, aiVoice: S.sel.aiVoice, chat: S.sel.chat, wa: S.sel.wa, broadcast: S.sel.broadcast, sms: S.sel.sms, dialer: S.sel.dialer, crmInt: S.sel.crmInt, pitch: S.sel.pitch };
     var any = false;
@@ -1129,20 +1179,20 @@ body.present .present-x:hover{opacity:1}
     // "For how many months" pickers under extra users and extra numbers
     [['eu', 'extraUsers', c.plan ? P.plans[c.plan].extraUser : 0, 'user'], ['en', 'extraNumbers', P.extraNumber, 'number']].forEach(function (x) {
       var row = $('#' + x[0] + 'MonthsRow'), sel = $('#f-' + x[0] + 'Months'), n = S[x[1]];
-      var maxM = c.only ? 12 : c.m, show = !!c.plan && n > 0 && maxM > 1;
+      var maxM = c.only ? Math.max(12, c.m) : c.m, show = !!c.plan && n > 0 && maxM > 1;
       row.hidden = !show;
       if (!show) return;
       var sig = maxM + ':' + c.m;
       if (sel.dataset.sig !== sig) {
         var o = '';
-        // The duration's own months are value 0, the default
-        for (var i = 1; i <= maxM; i++) o += '<option value="' + (i === c.m ? 0 : i) + '">' + months(i) + '</option>';
+        // The duration's own months are value 0, the default. After 12 months the list goes on in whole years.
+        for (var i = 1; i <= maxM; i += i < 12 ? 1 : 12) o += '<option value="' + (i === c.m ? 0 : i) + '">' + span(i) + '</option>';
         sel.innerHTML = o;
         sel.dataset.sig = sig;
       }
       sel.value = String(S[x[0] + 'Months']); // also when focused: new options would otherwise show "1 month"
       var mm = S[x[0] + 'Months'] || c.m;
-      setCalc(x[0] + 'Months', (c.only ? '' : mm < c.m ? 'Plan is ' + months(c.m) + ' · ' : 'Full plan · ') + n + ' × ' + inr(x[2]) + ' × ' + mm + ' = <b>' + inr(n * x[2] * mm) + '</b>');
+      setCalc(x[0] + 'Months', (c.only ? '' : mm < c.m ? 'Plan is ' + span(c.m) + ' · ' : 'Full plan · ') + n + ' × ' + inr(x[2]) + ' × ' + mm + ' = <b>' + inr(n * x[2] * mm) + '</b>');
     });
 
     var ch = $('#discChips');
@@ -1188,9 +1238,9 @@ body.present .present-x:hover{opacity:1}
     setCalc('broadcast', '<b>≈ ' + num(bc.minutes * S.bcQty) + ' min</b> · ' + inr(bc.price * S.bcQty));
     setCalc('sms', '<b>≈ ' + num(P.sms.count * S.smsQty) + ' SMS</b> · ' + inr(P.sms.price * S.smsQty));
     setCalc('wa', c.waFree && c.only
-      ? '<span class="free">Already in their ' + (c.plan === 'crm' ? 'Phone + CRM' : 'Yearly') + ' plan</span>'
+      ? '<span class="free">Already in their ' + (c.plan === 'crm' ? 'Phone + CRM' : yearName(c.m)) + ' plan</span>'
       : c.waFree
-      ? '<span class="free">Included free with ' + (c.plan === 'crm' ? 'Phone + CRM' : 'the Yearly plan') + '</span> · worth ' + inr(P.whatsapp * m)
+      ? '<span class="free">Included free with ' + (c.plan === 'crm' ? 'Phone + CRM' : 'the ' + yearName(c.m) + ' plan') + '</span> · worth ' + inr(P.whatsapp * m)
       : c.waOffer
         ? '<span class="free">Offer with the 1-month plan</span> · usual ' + inr(P.whatsapp) + ' · <b>' + inr(P.whatsappCheckout * m) + '</b>'
         : inr(P.whatsapp) + '/month × ' + months(m) + ' = <b>' + inr(P.whatsapp * m) + '</b>');
@@ -1205,6 +1255,7 @@ body.present .present-x:hover{opacity:1}
 
     $('#mTotal').textContent = inr(c.total);
     $('#mTotal').classList.toggle('long', c.total >= 1e5);
+    $('#mTotal').classList.toggle('crore', c.total >= 1e7);
     $('#mGst').textContent = S.gst ? 'incl. 18% GST' : '+ GST';
     $$('.needs-items').forEach(function (b) {
       if (b.tagName === 'A') {
@@ -1265,7 +1316,7 @@ body.present .present-x:hover{opacity:1}
     if (c.discount > 0 || S.gst) h += '<div class="q-row"><span>Subtotal</span><b>' + inr(c.subtotal) + '</b></div>';
     if (c.discount > 0) h += '<div class="q-row disc"><span>' + esc(discLabel()) + '</span><b>− ' + inr(c.discount) + '</b></div>';
     if (S.gst) h += '<div class="q-row"><span>GST @ 18%</span><b>' + inr(c.gst) + '</b></div>';
-    h += '<div class="q-grand"><div><div class="q-gl">' + (S.gst ? 'Total payable' : 'Total') + '</div><div class="q-gs">' + (S.gst ? 'Including 18% GST' : 'Plus 18% GST') + '</div></div><div class="q-gv">' + inr(c.total) + '</div></div>';
+    h += '<div class="q-grand"><div><div class="q-gl">' + (S.gst ? 'Total payable' : 'Total') + '</div><div class="q-gs">' + (S.gst ? 'Including 18% GST' : 'Plus 18% GST') + '</div></div><div class="q-gv' + (c.total >= 1e7 ? ' crore' : '') + '">' + inr(c.total) + '</div></div>';
     h += '</div>';
 
     var saved = r2(c.discount + c.freeWorth);
@@ -1517,13 +1568,14 @@ body.present .present-x:hover{opacity:1}
 
   /* ---------- PDF: product details, worded from agentive.co.in ---------- */
   function featureCards(c) {
-    var sel = S.sel, cards = [], cy = c.cyc, q = S.cycle === 'q', h = S.cycle === 'h', y = S.cycle === 'y';
+    var sel = S.sel, cards = [], cy = c.cyc, term = cy.label.replace(/ Years$/, '\u00a0Years'), // "5 Years" stays on one line
+      q = S.cycle === 'q', h = S.cycle === 'h', y = S.cycle === 'y';
     var calls = q ? 'Outgoing 2 hrs/day for the account (top-up ₹20/hr); incoming unlimited' : 'Unlimited incoming and outgoing calls, no per-minute charges';
     var extraNums = S.extraNumbers > 0 ? [S.extraNumbers + ' extra virtual number' + (S.extraNumbers > 1 ? 's' : '') + ' for campaigns, your AI agent or IVR'] : [];
     if (c.only && (S.extraUsers > 0 || S.extraNumbers > 0)) {
       var xp = P.plans[c.plan], xf = [];
-      if (S.extraUsers > 0) xf.push(S.extraUsers + ' more user' + (S.extraUsers > 1 ? 's' : '') + ' for ' + months(S.euMonths || c.m) + ', at ' + inr(xp.extraUser) + '/month each');
-      if (S.extraNumbers > 0) xf.push(S.extraNumbers + ' more virtual number' + (S.extraNumbers > 1 ? 's' : '') + ' for ' + months(S.enMonths || c.m) + ', at ' + inr(P.extraNumber) + '/month each');
+      if (S.extraUsers > 0) xf.push(S.extraUsers + ' more user' + (S.extraUsers > 1 ? 's' : '') + ' for ' + span(S.euMonths || c.m) + ', at ' + inr(xp.extraUser) + '/month each');
+      if (S.extraNumbers > 0) xf.push(S.extraNumbers + ' more virtual number' + (S.extraNumbers > 1 ? 's' : '') + ' for ' + span(S.enMonths || c.m) + ', at ' + inr(P.extraNumber) + '/month each');
       if (S.extraUsers > 0) xf.push('Each user works from the iOS and Android apps or the web panel');
       if (S.extraNumbers > 0) xf.push('Use the extra numbers for campaigns, your AI agent or IVR');
       cards.push({ t: S.extraUsers > 0 && S.extraNumbers > 0 ? 'Extra users and numbers' : S.extraUsers > 0 ? 'Extra users' : 'Extra virtual numbers',
@@ -1531,7 +1583,7 @@ body.present .present-x:hover{opacity:1}
         d: 'Added to the ' + xp.name + ' you already have.', f: xf });
     }
     if (c.plan === 'phone' && !c.only) {
-      cards.push({ t: 'Business Phone Plan · ' + cy.label, p: '₹999/month · 3 users',
+      cards.push({ t: 'Business Phone Plan · ' + term, p: '₹999/month · 3 users',
         d: 'Your business number for the whole team, with every call recorded.',
         // The client's extra numbers come early, so a long quote that shortens the list keeps them.
         f: ['1 dedicated virtual number, shared by the whole team'].concat(extraNums, ['3 users included; extra users at ₹349/month each', calls,
@@ -1541,7 +1593,7 @@ body.present .present-x:hover{opacity:1}
           'Either way, recordings and reports land in your dashboard']) });
     }
     if (c.plan === 'crm' && !c.only) {
-      cards.push({ t: 'All-in-One Phone + CRM Plan · ' + cy.label, p: '₹1,999/month · 3 users',
+      cards.push({ t: 'All-in-One Phone + CRM Plan · ' + term, p: '₹1,999/month · 3 users',
         d: 'Everything in the Business Phone Plan, plus a built-in CRM and the WhatsApp Business API.',
         f: ['1 dedicated virtual number and 3 users; extra users at ₹549/month'].concat(extraNums, [calls,
           'Built-in CRM for 10,000 leads; every caller saved as a lead', 'Missed-call follow-up by WhatsApp, SMS or email',
@@ -1549,21 +1601,22 @@ body.present .present-x:hover{opacity:1}
           'Broadcast campaigns and templates at official rates, zero markup', 'Multi-level IVR, sticky agent, Phone Bridge and number masking',
           'Listen to live calls and coach your agent quietly', 'Every call recorded, kept ' + (y ? 180 : 60) + ' days']),
         b: h ? '<b>Free with Half-Yearly:</b> 1 CRM integration for 6 months (worth ₹4,494).'
-          : y ? '<b>Free with Yearly:</b> Premium CRM integration (worth ₹8,988).' : '' });
+          : y ? '<b>Free with ' + (c.m > 12 ? 'the ' + yearName(c.m) + ' plan:</b> Premium CRM integration for ' + span(c.m) : 'Yearly:</b> Premium CRM integration') +
+            ' (worth ' + inr(P.premiumCrmYearlyWorth * c.m / 12) + ').' : '' });
     }
     // WhatsApp gets its own card whenever it is on the quote, also when the plan includes it free.
     if ((c.waFree && !c.only) || (sel.wa && !c.waFree)) {
       var waWorth = inr(P.whatsapp * c.m);
       cards.push({ t: c.waOffer ? 'WhatsApp Marketing Suite' : 'WhatsApp Business API',
-        p: c.waFree ? 'Free · ' + months(c.m) : (c.waOffer ? '₹497 · 1-month plan offer' : '₹997/month'),
+        p: c.waFree ? 'Free · ' + span(c.m) : (c.waOffer ? '₹497 · 1-month plan offer' : '₹997/month'),
         d: 'Your whole WhatsApp on the official API, with campaigns and a shared team inbox.',
         f: ['Keep your current WhatsApp number, or take a fresh one', 'Broadcast, scheduled and event-triggered campaigns',
           'Meta-approved templates with delivered, read and reply counts', 'Click-to-WhatsApp ads land straight in your chats',
           'Show your catalogue and share payment links in the chat', 'Shared team inbox; take over any chat in one tap',
           'Works on the web and on the iOS and Android apps', 'Template charges billed by Meta at official rates, zero markup'],
         b: !c.waFree ? '' : c.plan === 'crm'
-          ? '<b>Included in your plan:</b> the WhatsApp Business API for ' + months(c.m) + ' (worth ' + waWorth + ').'
-          : '<b>Free with the Yearly plan:</b> the WhatsApp Business API for 12 months (worth ' + waWorth + ').' });
+          ? '<b>Included in your plan:</b> the WhatsApp Business API for ' + span(c.m) + ' (worth ' + waWorth + ').'
+          : '<b>Free with the ' + yearName(c.m) + ' plan:</b> the WhatsApp Business API for ' + span(c.m) + ' (worth ' + waWorth + ').' });
     }
     if (sel.aiVoice) {
       var g = S.aiVoiceTier === 'growth', a = P.aiVoice[S.aiVoiceTier], aq = S.aiVoiceQty;
